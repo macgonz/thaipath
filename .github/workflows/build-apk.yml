@@ -26,6 +26,12 @@ jobs:
           pip install pillow
           mkdir -p resources
           python3 build.py
+      - name: Publish web app to the "gh-pages" branch (for iPhone/iPad)
+        run: |
+          cp -r www /tmp/site && cd /tmp/site && touch .nojekyll
+          git init -q -b gh-pages && git add -A
+          git -c user.name=github-actions -c user.email=actions@github.com commit -qm "Web app from ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" gh-pages
       - name: Create Android project
         run: |
           npm install
