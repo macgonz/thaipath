@@ -1,0 +1,23 @@
+{
+  "name": "thaipath",
+  "version": "1.0.0",
+  "description": "ThaiPath – learn Thai from beginner to expert (English & Tagalog). Fully offline.",
+  "private": true,
+  "scripts": {
+    "build": "python3 build.py",
+    "test": "node test/smoke.js",
+    "android": "python3 build.py && npx cap sync android && npx cap open android",
+    "ios": "python3 build.py && npx cap sync ios && npx cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/app": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/ios": "^7.0.0",
+    "@capacitor-community/text-to-speech": "^6.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0",
+    "@capacitor/assets": "^3.0.0"
+  }
+}

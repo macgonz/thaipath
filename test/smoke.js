@@ -1,0 +1,75 @@
+// Smoke test: load data + app with a tiny DOM stub, validate data, and generate every exercise type.
+const fs = require('fs'), path = require('path'), vm = require('vm');
+const root = path.join(__dirname, '..');
+const html = { innerHTML: '' };
+const store = {};
+const listeners = {};
+const ctx = {
+  console, setTimeout: (f) => 0, Date, Math, JSON, String, Number, Object, Array, Set, encodeURIComponent, decodeURIComponent, escape, unescape, btoa: (s) => Buffer.from(s, 'binary').toString('base64'), atob: (s) => Buffer.from(s, 'base64').toString('binary'),
+  localStorage: { getItem: (k) => store[k] || null, setItem: (k, v) => { store[k] = v; } },
+  location: { hash: '', protocol: 'file:' }, history: { back() {} },
+  navigator: {}, scrollTo() {},
+  document: { getElementById: (id) => (id === 'app' ? html : null), addEventListener: (t, f) => { listeners[t] = f; }, createElement: () => ({ remove() {} }), body: { appendChild() {} } },
+};
+ctx.window = ctx; ctx.addEventListener = (t, f) => { listeners['w' + t] = f; };
+vm.createContext(ctx);
+for (let i = 1; i <= 6; i++) vm.runInContext(fs.readFileSync(path.join(root, 'src/data/l' + i + '.js'), 'utf8'), ctx, { filename: 'l' + i + '.js' });
+vm.runInContext(fs.readFileSync(path.join(root, 'src/app.js'), 'utf8'), ctx, { filename: 'app.js' });
+
+const TP = ctx.__TP; let errs = 0; const err = (m) => { errs++; console.log('ERR', m); };
+console.log('levels', ctx.THAI_LEVELS.length, 'units', TP.ORDER.length, 'items', TP.ALL.length, 'sentences', TP.ORDER.reduce((a, u) => a + u.sents.length, 0));
+const uniq = new Set(TP.ALL.map((i) => i.th)); console.log('unique Thai entries', uniq.size);
+
+// data checks
+TP.ORDER.forEach((u) => {
+  if (!u.t || !u.t.en || !u.t.tl) err(u.id + ' missing title');
+  if (!u.n || u.n.en.length !== u.n.tl.length) err(u.id + ' notes en/tl count mismatch');
+  if (u.items.length < 4) err(u.id + ' too few items');
+  u.items.forEach((it) => {
+    if (!it.th || !it.ro || !it.en || !it.tl) err(u.id + ' incomplete item: ' + it.th);
+    if (/[a-z]/i.test(it.th) && !/^\d+$/.test(it.th)) err(u.id + ' latin in thai: ' + it.th);
+    if (/[฀-๿]/.test(it.ro)) err(u.id + ' thai in roman: ' + it.th);
+  });
+  u.sents.forEach((s) => { if (!s.ro || !s.en || !s.tl) err(u.id + ' incomplete sentence ' + s.th); if (s.tok.length < 2) err(u.id + ' sentence not tokenised ' + s.th); });
+  const ms = (u.n.en.join(' ') + u.n.tl.join(' ')).match(/\[\[[^\]]*$/); if (ms) err(u.id + ' unclosed [[');
+});
+// romanization diacritic sanity: syllable count vs marks
+let toneItems = 0; TP.ALL.forEach((i) => { if (TP.toneOf(i.ro)) toneItems++; });
+console.log('single-syllable tone items', toneItems);
+
+// tone rule table
+const tr = TP.toneRule;
+const expect = [[tr('M', 1, 0, ''), 'mid'], [tr('M', 0, 1, ''), 'low'], [tr('H', 1, 0, ''), 'rising'], [tr('L', 0, 1, ''), 'high'], [tr('L', 0, 0, ''), 'falling'], [tr('L', 1, 0, '่'), 'falling'], [tr('L', 1, 0, '้'), 'high'], [tr('H', 1, 0, '้'), 'falling'], [tr('M', 1, 0, '๋'), 'rising']];
+expect.forEach(([a, b], i) => { if (a !== b) err('toneRule case ' + i + ': ' + a + ' != ' + b); });
+
+// tone-rule check on single-syllable words whose spelling we can analyse simply is skipped; instead verify tone marks vs class for marked words
+const cls = {}; TP.ALL.filter((i) => /^[MHL]$/.test(i.x)).forEach((i) => { cls[i.th] = i.x; });
+if (Object.keys(cls).length !== 44) err('consonant count ' + Object.keys(cls).length);
+let checked = 0, bad = [];
+TP.ALL.forEach((it) => {
+  const tone = TP.toneOf(it.ro); if (!tone) return;
+  const w = it.th; const m = w.match(/[่้๊๋]/); if (!m) return;
+  // first consonant (skip leading vowels เแโใไ), handle ห/อ นำ
+  let s = w.replace(/^[เแโใไ]/, ''); let c = cls[s[0]]; if (!c) return;
+  if ((s[0] === 'ห') && 'งญนมยรลว'.includes(s[1])) c = 'H';
+  if (s[0] === 'อ' && s[1] === 'ย') c = 'M';
+  if (/^[กขคตปพ][รลว]/.test(s)) { /* cluster: class of first */ }
+  const exp = tr(c, 1, 0, m[0]); checked++;
+  if (exp !== tone) bad.push(w + ' ' + it.ro + ' got ' + tone + ' expected ' + exp);
+});
+console.log('tone-marked words checked', checked, 'mismatches', bad.length); bad.forEach((b) => console.log('  TONE?', b));
+
+// generate questions for every unit and mode
+const types = {};
+TP.ORDER.forEach((u) => { const qs = TP.buildQs([u], 30); if (qs.length < 10) err(u.id + ' only ' + qs.length + ' questions'); qs.forEach((q) => { types[q.type] = (types[q.type] || 0) + 1; if (q.opts && !q.opts.some((o) => o.ok)) err(u.id + ' no correct option ' + q.type); if (q.opts && new Set(q.opts.map((o) => JSON.stringify(o.o && o.o.th ? o.o.th + o.o.en : o.o))).size !== q.opts.length) err(u.id + ' duplicate options'); }); });
+console.log('question types generated', JSON.stringify(types));
+['practice', 'quiz', 'test', 'rule', 'cls'].forEach((m) => { const s = TP.startSes(m, m === 'test' ? 3 : m === 'rule' || m === 'cls' ? 0 : '2-1'); if (!s || !s.qs.length) err('session ' + m); });
+
+// render every route
+const routes = ['', 'level/1', 'level/6', 'unit/1-1', 'unit/2-5', 'review', 'script/cons', 'script/vowels', 'script/rules', 'script/drill', 'dict', 'progress', 'settings', 'run/practice/1-1', 'run/quiz/1-1', 'run/test/1', 'run/rule/0', 'run/cls/0'];
+const st = JSON.parse(store['thaipath.v1'] || '{}');
+store['thaipath.v1'] = JSON.stringify(Object.assign(st, { settings: { lang: 'both', roman: 'auto', rate: 0.8, onboarded: true, unlockAll: true } }));
+vm.runInContext(fs.readFileSync(path.join(root, 'src/app.js'), 'utf8'), ctx);
+routes.forEach((r) => { ctx.location.hash = '#/' + r; try { listeners.whashchange(); if (!html.innerHTML || html.innerHTML.length < 50) err('empty render ' + r); } catch (e) { err('render ' + r + ': ' + e.message); } });
+console.log(errs ? errs + ' error(s)' : 'ALL OK');
+process.exit(errs ? 1 : 0);
