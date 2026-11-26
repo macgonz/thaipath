@@ -5,7 +5,7 @@ name: Build APK
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, option-a]
 permissions:
   contents: write
 jobs:
@@ -27,6 +27,7 @@ jobs:
           mkdir -p resources
           python3 build.py
       - name: Publish web app to the "gh-pages" branch (for iPhone/iPad)
+        if: github.ref_name == 'main'
         run: |
           cp -r www /tmp/site && cd /tmp/site && touch .nojekyll
           git init -q -b gh-pages && git add -A
@@ -60,6 +61,7 @@ jobs:
       - name: Save APK to the "apk" branch (easy download)
         run: |
           mkdir out && cp ThaiPath.apk out/ && cd out
-          git init -q -b apk && git add ThaiPath.apk
+          B=apk; [ "${GITHUB_REF_NAME}" != "main" ] && B="apk-${GITHUB_REF_NAME}"
+          git init -q -b "$B" && git add ThaiPath.apk
           git -c user.name=github-actions -c user.email=actions@github.com commit -qm "APK from ${GITHUB_SHA::7}"
-          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" apk
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" "$B"

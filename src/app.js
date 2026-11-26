@@ -42,11 +42,8 @@ const T = {
     aiErr:'Ploy didn’t answer. Check your connection, then send again.', aiBusy:'Too many messages at once. Wait a moment, then send again.',
     aiSec:'AI conversation', aiKey:'Anthropic API key', aiKeyHelp:'Stored only on this device and sent only to Anthropic. Create one at console.anthropic.com.', aiVia:'Connected through Claude', aiNone:'Not connected', save:'Save', saved:'Saved',
     levelNow:'Speaking at level {n}',
-    pvShort:'Voice practice', pvTitle:'Practise by voice in the Claude app', pvSub:'Hands-free spoken practice using Claude’s own voice mode', pvLead:'Have a spoken conversation with Ploy using Claude’s voice mode. ThaiPath prepares the instructions for your level and situation; you paste them into a new Claude chat.',
-    pv1:'Copy Ploy’s instructions', pv1n:'Set for level {n} and the situation you picked.', pvCopy:'Copy instructions', pvCopied:'Copied', pvManual:'Copy didn’t work. The text is selected below; copy it by hand.',
-    pv2:'Open a new chat in Claude', pv2n:'Use the Claude app on your phone for the best voice.', pvOpen:'Open Claude',
-    pv3:'Paste and send', pv3n:'Ploy greets you in Thai.', pv4:'Turn on voice mode', pv4n:'Tap the voice button beside the message box and answer out loud. Say “slower” any time, or “stop” to get 3 phrases to practise.', pvSee:'See the instructions',
     inClaudeT:'Talk with Ploy opens in Claude', inClaudeP:'Conversation practice runs through your Claude account, so it opens in the Claude app or claude.ai. It needs internet. Lessons, review and the word list here work offline.', openClaude:'Open Talk in Claude',
+    panelT:'Talk with Ploy opens in a Claude panel', panelP:'It slides up inside ThaiPath and uses your Claude account. Sign in to Claude once in the panel; tap ✕ to come back to your lessons. Needs internet.', openClaude2:'Open Talk',
     connecting:'Connecting to Claude…', connectingP:'If this doesn’t change in a few seconds, reload the page.',
     bkTitle:'Backup and restore', bkLast:'Last backup', bkNever:'No backups yet', bkFileLast:'Last saved to a file', bkFileNever:'Never. Save a backup file to keep your progress if you uninstall the app or change phones.',
     bkNow:'Back up now', bkFile:'Save backup file', bkOpen:'Restore from file', bkAuto:'Automatic backups: daily, and after every passed quiz or level test',
@@ -98,11 +95,8 @@ const T = {
     aiErr:'Hindi sumagot si Ploy. Tingnan ang koneksyon, tapos ipadala ulit.', aiBusy:'Masyadong maraming mensahe. Maghintay sandali, tapos ipadala ulit.',
     aiSec:'AI conversation', aiKey:'Anthropic API key', aiKeyHelp:'Sa device na ito lang nakatago at sa Anthropic lang ipinapadala. Gumawa nito sa console.anthropic.com.', aiVia:'Konektado sa pamamagitan ng Claude', aiNone:'Hindi konektado', save:'I-save', saved:'Na-save',
     levelNow:'Nagsasalita sa antas {n}',
-    pvShort:'Pagsasanay sa boses', pvTitle:'Magsanay magsalita sa Claude app', pvSub:'Pagsasanay na hands-free gamit ang voice mode ng Claude', pvLead:'Makipag-usap nang pasalita kay Ploy gamit ang voice mode ng Claude. Inihahanda ng ThaiPath ang mga instruksyon ayon sa antas at sitwasyon mo; i-paste mo lang sa bagong chat sa Claude.',
-    pv1:'Kopyahin ang instruksyon para kay Ploy', pv1n:'Nakatakda sa antas {n} at sa sitwasyong pinili mo.', pvCopy:'Kopyahin ang instruksyon', pvCopied:'Nakopya', pvManual:'Hindi gumana ang pagkopya. Naka-select ang teksto sa ibaba; kopyahin ito nang mano-mano.',
-    pv2:'Magbukas ng bagong chat sa Claude', pv2n:'Gamitin ang Claude app sa telepono para sa pinakamagandang boses.', pvOpen:'Buksan ang Claude',
-    pv3:'I-paste at ipadala', pv3n:'Babatiin ka ni Ploy sa Thai.', pv4:'I-on ang voice mode', pv4n:'Pindutin ang voice button sa tabi ng message box at sumagot nang malakas. Sabihin ang “slower” anumang oras, o “stop” para makakuha ng 3 pariralang dapat sanayin.', pvSee:'Tingnan ang instruksyon',
     inClaudeT:'Bubukas sa Claude ang pakikipag-usap kay Ploy', inClaudeP:'Gumagamit ng Claude account mo ang pagsasanay sa pakikipag-usap, kaya bubukas ito sa Claude app o claude.ai. Kailangan ng internet. Gumagana offline dito ang mga aralin, repaso at listahan ng salita.', openClaude:'Buksan ang Talk sa Claude',
+    panelT:'Bubukas si Ploy sa Claude panel', panelP:'Lilitaw ito sa loob ng ThaiPath at gagamitin ang Claude account mo. Mag-sign in sa Claude nang isang beses sa panel; pindutin ang ✕ para bumalik sa mga aralin. Kailangan ng internet.', openClaude2:'Buksan ang Talk',
     connecting:'Kumokonekta sa Claude…', connectingP:'Kung hindi ito magbago sa ilang segundo, i-reload ang page.',
     bkTitle:'Backup at restore', bkLast:'Huling backup', bkNever:'Wala pang backup', bkFileLast:'Huling na-save sa file', bkFileNever:'Hindi pa. Mag-save ng backup file para hindi mawala ang progreso kapag in-uninstall ang app o nagpalit ng telepono.',
     bkNow:'Mag-backup ngayon', bkFile:'I-save ang backup file', bkOpen:'I-restore mula sa file', bkAuto:'Awtomatikong backup: araw-araw, at tuwing pumasa sa pagsusulit o level test',
@@ -357,7 +351,6 @@ function render() {
     case 'progress': html = viewProgress(); break;
     case 'prefs': html = viewPrefs(); break;
     case 'talk': html = r[1] ? viewChat(r[1]) : viewTalk(); break;
-    case 'voice': html = viewVoiceApp(r[1]); break;
     default: html = viewHome();
   }
   app.innerHTML = html;
@@ -695,6 +688,7 @@ function backupSection() {
 // ---------- AI conversation ----------
 const AI = { sample:null, dict:null, downloads:null };
 const CLAUDE_URL = 'https://claude.ai/artifact/EYHiAQrKuKrkx8Sd4stqF4';
+const capBrowser = () => window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Browser;
 const inClaude = () => !!(window.claude && typeof window.claude.use === 'function');
 const claudeLink = (sc) => CLAUDE_URL + '#talk' + (sc ? '-' + sc.id + '-' + curLevel() : '');
 try { if (window.claude && typeof window.claude.use === 'function') window.claude.use('downloads').then((d) => { AI.downloads = d || null; }).catch(() => {}); } catch (e) { /* not in Claude */ }
@@ -815,41 +809,13 @@ function sendMsg(text) {
   text = (text || '').trim(); if (!text || TALK.busy) return;
   TALK.msgs.push({ who:'me', text }); aiTurn();
 }
-function voicePrompt(sc) {
-  const lvl = curLevel(), lang = S.settings.lang === 'tl' ? 'Filipino' : S.settings.lang === 'both' ? 'English and Filipino' : 'English';
-  const words = knownWords().split(', ').filter((w) => /^[\u0E01-\u0E2E\u0E40-\u0E44]/.test(w)).slice(0, 25).join(', ');
-  const either = S.settings.lang === 'both' ? 'English or Filipino' : lang;
-  return 'Let’s practise Thai conversation out loud. Please be my conversation partner.\n\n' +
-    'You are Ploy (พลอย), a friendly woman from Bangkok. I am the learner. Situation: ' + sc.brief + '\n' +
-    'My Thai level: ' + lvl + ' of 6 (1 = beginner, 3 = everyday basics, 6 = near fluent). Words I know include: ' + words + '.\n\n' +
-    'How to talk with me:\n' +
-    '- Speak Thai only, slowly and clearly, in 1 or 2 short sentences per turn. You are female, so use ค่ะ / คะ.\n' +
-    (lvl <= 2 ? '- After each Thai sentence, say its meaning once in ' + lang + '.\n' : '- Only translate when I ask “what does that mean?”. Explain in ' + lang + '.\n') +
-    '- End every turn with a question so I can answer.\n' +
-    '- If I make a mistake, or answer in ' + either + ', say the natural Thai once, ask me to repeat it, then carry on.\n' +
-    '- If I say “slower”, speak more slowly. If I say “stop”, give me 3 useful phrases from our talk with their meanings in ' + lang + '.\n\n' +
-    'Start now with a greeting that fits the situation.';
-}
-function viewVoiceApp(id) {
-  const sc = SCENES.find((x) => x.id === id) || SCENES[0];
-  let b = '<p class="lead">' + esc(t('pvLead')) + '</p>';
-  b += '<h2 class="sec">' + esc(t('pickScene')) + '</h2><div class="chips">' + SCENES.map((x) => '<a class="pill' + (x === sc ? ' on' : '') + '" href="#voice-' + x.id + '">' + esc(tx(x.t)) + '</a>').join('') + '</div>';
-  b += '<ol class="steps">' +
-    '<li><div><b>' + esc(t('pv1')) + '</b><p class="note">' + esc(t('pv1n', { n:curLevel() })) + '</p><button class="btn tea" data-act="pvCopy">' + esc(t('pvCopy')) + '</button></div></li>' +
-    '<li><div><b>' + esc(t('pv2')) + '</b><p class="note">' + esc(t('pv2n')) + '</p><a class="btn line" href="https://claude.ai/new" target="_blank" rel="noopener">' + esc(t('pvOpen')) + '</a></div></li>' +
-    '<li><div><b>' + esc(t('pv3')) + '</b><p class="note">' + esc(t('pv3n')) + '</p></div></li>' +
-    '<li><div><b>' + esc(t('pv4')) + '</b><p class="note">' + esc(t('pv4n')) + '</p></div></li></ol>';
-  b += '<details class="bklog"><summary>' + esc(t('pvSee')) + '</summary><textarea id="pvtext" class="txt" readonly rows="12" style="font:14px/1.5 var(--ui);margin-top:8px">' + esc(voicePrompt(sc)) + '</textarea></details>';
-  return shell(t('pvShort'), b, { back:'talk' });
-}
 function claudeCard() {
-  return '<div class="offline"><h3>' + esc(t('inClaudeT')) + '</h3><p class="note">' + esc(t('inClaudeP')) + '</p><a class="btn tea" href="' + claudeLink(null) + '" target="_blank" rel="noopener">' + esc(t('openClaude')) + '</a></div>';
+  return '<div class="offline"><h3>' + esc(t(capBrowser() ? 'panelT' : 'inClaudeT')) + '</h3><p class="note">' + esc(t(capBrowser() ? 'panelP' : 'inClaudeP')) + '</p><a class="btn tea" href="' + claudeLink(null) + '" target="_blank" rel="noopener">' + esc(t('openClaude')) + '</a></div>';
 }
 function viewTalk() {
   const here = inClaude();
   let b = '<section class="ploy"><div class="face" lang="th">พ</div><div><b>' + esc(t('talkTitle')) + '</b><p>' + esc(t('talkSub')) + '</p></div></section>';
   if (!here) b += claudeCard();
-  b += '<a class="vcard" href="#voice-' + SCENES[0].id + '">' + ic('mic') + '<div><b>' + esc(t('pvTitle')) + '</b><span>' + esc(t('pvSub')) + '</span></div><span class="chev">' + ic('chev') + '</span></a>';
   b += '<h2 class="sec">' + esc(t('pickScene')) + '</h2><div class="scen">' + SCENES.map((s) => '<a href="' + (here ? '#talk-' + s.id : claudeLink(s)) + '"' + (here ? '' : ' target="_blank" rel="noopener"') + '><span class="ico" lang="th">' + esc(s.th) + '</span><div><div class="t">' + esc(tx(s.t)) + '</div><div class="d">' + esc(tx(s.d)) + '</div></div><span class="chev">' + ic('chev') + '</span></a>').join('') + '</div>';
   return shell(t('talk'), b);
 }
@@ -883,7 +849,7 @@ function viewChat(id) {
   if (voice) {
     const st = lis ? 'listening' : TALK.speaking ? 'speaking' : TALK.busy ? 'thinking' : 'idle';
     const label = { listening:t('listening'), speaking:t('speaking'), thinking:t('thinking'), idle:t('tapSpeak') }[st];
-    b += '<div class="voice">' + (sttOK() ? '' : '<p class="note">' + esc(t('noMic')) + '</p><a class="btn tea" href="#voice-' + sc.id + '">' + ic('mic') + esc(t('pvTitle')) + '</a>') +
+    b += '<div class="voice">' + (sttOK() ? '' : '<p class="note">' + esc(t('noMic')) + '</p>') +
       '<div id="vpartial" class="vpartial thw" aria-live="polite">' + esc(STT.partial) + '</div>' +
       '<button class="micbig ' + st + '" data-act="mic" data-m="voice" aria-label="' + esc(label) + '"' + (st === 'thinking' || !sttOK() ? ' disabled' : '') + '>' + ic('mic') + '</button>' +
       '<div class="vstate">' + esc(label) + '</div>' + sugg.replace('class="sugg"', 'class="sugg center"') +
@@ -901,6 +867,8 @@ function toast(msg) { const el = document.createElement('div'); el.className = '
 
 // ---------- events ----------
 document.addEventListener('click', (e) => {
+  const lk = e.target.closest('a[href^="https://claude.ai/"]');
+  if (lk && capBrowser()) { e.preventDefault(); capBrowser().open({ url:lk.href, toolbarColor:'#e0702a', presentationStyle:'popover' }).catch(() => toast(t('aiErr'))); return; }
   const el = e.target.closest('[data-act]'); if (!el) return;
   const a = el.dataset.act;
   if (a === 'reveal') { e.stopPropagation(); el.outerHTML = '<span class="ro">' + roColor(el.dataset.ro) + '</span>'; return; }
@@ -923,9 +891,6 @@ document.addEventListener('click', (e) => {
   if (a === 'tmode') { e.preventDefault(); if (STT.state === 'listening') sttStop(); S.settings.talkMode = el.dataset.v; save(); render(); return; }
   if (a === 'vlang') { S.settings.voiceLang = el.dataset.v; save(); render(); return; }
   if (a === 'saveKey') { const v = (document.getElementById('aik') || {}).value || ''; S.settings.aiKey = v.trim(); save(); toast(t('saved')); render(); return; }
-  if (a === 'pvCopy') { const ta = document.getElementById('pvtext'); const txt = ta ? ta.value : ''; const done = () => { toast(t('pvCopied')); el.textContent = t('pvCopied'); };
-    const CB = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Clipboard; if (CB) { CB.write({ string:txt }).then(done, () => toast(t('pvManual'))); return; }
-    try { navigator.clipboard.writeText(txt).then(done, () => { if (ta) { ta.closest('details').open = true; ta.select(); } toast(t('pvManual')); }); } catch (err) { if (ta) { ta.closest('details').open = true; ta.select(); } toast(t('pvManual')); } return; }
   if (a === 'bkNow') { toast(snapshot('manual') ? t('bkDone') : t('bkFull')); render(); return; }
   if (a === 'bkFile') { saveFile(); return; }
   if (a === 'bkAsk') { BK_CONFIRM = el.dataset.id; render(); return; }

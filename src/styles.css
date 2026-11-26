@@ -330,14 +330,3 @@ textarea.txt{min-height:72px;font:13px/1.4 ui-monospace,Menlo,monospace}
 .bklog li.bad span{color:var(--bad)}
 @media(max-width:420px){.bklog li{grid-template-columns:1fr}}
 
-/* practise by voice in Claude */
-.vcard{display:flex;align-items:center;gap:14px;margin:18px 0 0;padding:16px;border-radius:18px;background:var(--wash)}
-.vcard>svg{width:28px;height:28px;color:var(--tea-deep)}
-.vcard b{display:block}.vcard span{font-size:14px;color:var(--soft)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips .pill{font-size:14px;padding:9px 12px}
-.steps{list-style:none;counter-reset:s;margin:22px 0 10px;padding:0}
-.steps li{counter-increment:s;display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
-.steps li::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-weight:700;font-size:14px}
-.steps .note{margin:2px 0 10px}
-.steps b{font-size:16.5px}
