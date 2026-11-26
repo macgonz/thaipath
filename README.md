@@ -1,5 +1,7 @@
 # ThaiPath: Learn Thai (English & Tagalog)
 
+**v2:** redesigned interface, tone-coloured romanization, and a **Talk** tab to practise conversation with Ploy (AI), by chat or by voice. Talk needs internet and an Anthropic API key in Settings › AI conversation; everything else works offline.
+
 ThaiPath is an offline Thai course with 6 levels and 60 units. It goes from the 5 tones to royal vocabulary, dialects and proverbs.
 
 * **Content:** about 1,050 words and 187 example sentences. Every entry has Thai script, romanization with tone marks, English and Tagalog.

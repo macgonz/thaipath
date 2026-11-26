@@ -1,6 +1,6 @@
 // Smoke test: load data + app with a tiny DOM stub, validate data, and generate every exercise type.
 const fs = require('fs'), path = require('path'), vm = require('vm');
-const root = path.join(__dirname, '..');
+const root = require('path').join(__dirname, '..');
 const html = { innerHTML: '' };
 const store = {};
 const listeners = {};
@@ -66,10 +66,11 @@ console.log('question types generated', JSON.stringify(types));
 ['practice', 'quiz', 'test', 'rule', 'cls'].forEach((m) => { const s = TP.startSes(m, m === 'test' ? 3 : m === 'rule' || m === 'cls' ? 0 : '2-1'); if (!s || !s.qs.length) err('session ' + m); });
 
 // render every route
-const routes = ['', 'level/1', 'level/6', 'unit/1-1', 'unit/2-5', 'review', 'script/cons', 'script/vowels', 'script/rules', 'script/drill', 'dict', 'progress', 'settings', 'run/practice/1-1', 'run/quiz/1-1', 'run/test/1', 'run/rule/0', 'run/cls/0'];
+const routes = ['', 'level-1', 'level-6', 'unit-1-1', 'unit-2-5', 'unit-6-3', 'review', 'script-cons', 'script-vowels', 'script-rules', 'script-drill', 'words', 'progress', 'prefs', 'talk', 'talk-market', 'run-practice-1-1', 'run-quiz-1-10', 'run-test-1', 'run-rule-0', 'run-cls-0'];
 const st = JSON.parse(store['thaipath.v1'] || '{}');
 store['thaipath.v1'] = JSON.stringify(Object.assign(st, { settings: { lang: 'both', roman: 'auto', rate: 0.8, onboarded: true, unlockAll: true } }));
 vm.runInContext(fs.readFileSync(path.join(root, 'src/app.js'), 'utf8'), ctx);
-routes.forEach((r) => { ctx.location.hash = '#/' + r; try { listeners.whashchange(); if (!html.innerHTML || html.innerHTML.length < 50) err('empty render ' + r); } catch (e) { err('render ' + r + ': ' + e.message); } });
+routes.forEach((r) => { ctx.location.hash = '#' + r; try { listeners.whashchange(); if (!html.innerHTML || html.innerHTML.length < 50) err('empty render ' + r); } catch (e) { err('render ' + r + ': ' + e.message); } });
+const pr=TP.buildPrompt(); if(pr.length<500) err('prompt'); const pj=TP.parseAI('blah {"reply":{"th":"x"}} end'); if(pj.reply.th!=='x') err('parseAI'); if(!/tn falling/.test(TP.roColor('kâ'))) err('roColor');
 console.log(errs ? errs + ' error(s)' : 'ALL OK');
 process.exit(errs ? 1 : 0);
