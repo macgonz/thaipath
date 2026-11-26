@@ -21,10 +21,9 @@ Both download links always point to the latest build.
 * **Exercises:** meaning ↔ Thai, listening, naming the tone, consonant class, working out a tone from the rules, building sentences and matching.
 * **Progress:** you unlock the next unit by scoring 80% or more on its quiz. You can skip a whole level by scoring 85% or more on its level test.
 * **Review:** spaced-repetition flashcards, a script trainer (44 consonants, vowels, tone-rule table, drills) and a searchable word list.
-* **Talk with Ploy:** six situations (meeting people, the market, ordering food, taxi, work, free chat). Talk runs through **your Claude account**, so in the APK or iPhone app it opens in Claude.
+* **Talk with Ploy:** six situations (meeting people, the market, ordering food, taxi, work, free chat). Talk runs through **your Claude account**. In the Android app it opens in a Claude panel that slides up **inside ThaiPath**; tap ✕ to return to your lessons. You sign in to Claude once in the panel.
   * **Chat mode:** type in Thai or English and get gentle corrections, translations and suggested replies, matched to your level.
-  * **Voice mode:** a two-way spoken conversation. It works where the browser allows the microphone, such as Chrome on a computer.
-  * **Practise by voice in the Claude app:** ThaiPath copies Ploy's instructions for your level and situation. Paste them into a new Claude chat and use Claude's voice mode for hands-free speaking practice.
+  * **Voice mode:** a two-way spoken conversation, wherever the microphone is allowed.
 * **Backup and restore** (Settings):
   * automatic backups daily and after every passed quiz or level test;
   * safety backups before any restore, import or reset;
