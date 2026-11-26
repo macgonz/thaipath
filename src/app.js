@@ -44,7 +44,7 @@ const T = {
     levelNow:'Speaking at level {n}',
     inClaudeT:'Talk with Ploy opens in Claude', inClaudeP:'Conversation practice runs through your Claude account, so it opens in the Claude app or claude.ai. It needs internet. Lessons, review and the word list here work offline.', openClaude:'Open Talk in Claude',
     panelT:'Talk with Ploy opens in a Claude panel', panelP:'It slides up inside ThaiPath and uses your Claude account. Sign in to Claude once in the panel; tap ✕ to come back to your lessons. Needs internet.', openClaude2:'Open Talk',
-    accent:'Theme colour', ac_tea:'Thai tea', ac_lotus:'Lotus', ac_pandan:'Pandan', ac_andaman:'Andaman sea', ac_indigo:'Royal indigo', ac_mango:'Mango', ac_tamarind:'Tamarind', ac_orchid:'Orchid',
+    accent:'Theme colour', ac_tea:'Thai tea', ac_lotus:'Lotus', ac_pandan:'Pandan', ac_elephant:'Elephant blue', ac_indigo:'Royal indigo', ac_mango:'Mango', ac_tamarind:'Tamarind', ac_orchid:'Orchid',
     aiNoView:'Ploy can’t reach Claude in this view', aiHowTo:'Open the ThaiPath link inside claude.ai or the Claude app while you’re signed in to your own Claude account, then allow ThaiPath to use Claude when asked. Ploy uses the viewer’s own Claude account.',
     aiNotGranted:'ThaiPath wasn’t allowed to use Claude', aiDisabled:'Claude isn’t available for this account', aiSignIn:'Your Claude sign-in has expired. Sign in again, then reload.', aiLimit:'You’ve reached your Claude usage limit for now. Try again later.',
     aiOffline:'Talk needs internet. Connect, then send again. Lessons still work offline.', aiDaily:'Ploy has reached today’s free limit. Try again later or tomorrow.', aiServer:'Connected through the ThaiPath server (Google Gemini). Needs internet.',
@@ -59,7 +59,7 @@ const T = {
     e_restore:'Restored progress from the backup of {d}', e_file:'Saved backup file {f}', e_filefail:'Backup file not saved', e_importfile:'Imported progress from file {f}', e_importcode:'Imported progress from a text code', e_reset:'Deleted all progress', e_fail:'Backup failed: storage full',
     sumWords:'{w} words', sumUnits:'{u} units done',
     chatMode:'Chat', voiceMode:'Voice', tapSpeak:'Tap the mic and speak', listening:'Listening… tap to send', speaking:'Ploy is speaking. Tap to interrupt',
-    handsFree:'Hands-free: listen again after Ploy speaks', speakIn:'I’ll speak', noMic:'Voice input isn’t available in this view. It works in the installed app: Chrome on Android, Safari on iPhone and iPad, or Chrome on a computer.',
+    handsFree:'Hands-free: listen again after Ploy speaks', handsFreeShort:'Hands-free', speakIn:'I’ll speak', noMic:'Voice input isn’t available in this view. It works in the installed app: Chrome on Android, Safari on iPhone and iPad, or Chrome on a computer.',
     micDenied:'Microphone access was refused. Allow it in your browser or phone settings, then tap the mic again.', notHeard:'Didn’t catch that. Tap the mic and try again.', dictate:'Speak instead of typing'
   },
   tl: {
@@ -101,7 +101,7 @@ const T = {
     levelNow:'Nagsasalita sa antas {n}',
     inClaudeT:'Bubukas sa Claude ang pakikipag-usap kay Ploy', inClaudeP:'Gumagamit ng Claude account mo ang pagsasanay sa pakikipag-usap, kaya bubukas ito sa Claude app o claude.ai. Kailangan ng internet. Gumagana offline dito ang mga aralin, repaso at listahan ng salita.', openClaude:'Buksan ang Talk sa Claude',
     panelT:'Bubukas si Ploy sa Claude panel', panelP:'Lilitaw ito sa loob ng ThaiPath at gagamitin ang Claude account mo. Mag-sign in sa Claude nang isang beses sa panel; pindutin ang ✕ para bumalik sa mga aralin. Kailangan ng internet.', openClaude2:'Buksan ang Talk',
-    accent:'Kulay ng tema', ac_tea:'Thai tea', ac_lotus:'Lotus', ac_pandan:'Pandan', ac_andaman:'Dagat Andaman', ac_indigo:'Royal indigo', ac_mango:'Mangga', ac_tamarind:'Sampalok', ac_orchid:'Orkidyas',
+    accent:'Kulay ng tema', ac_tea:'Thai tea', ac_lotus:'Lotus', ac_pandan:'Pandan', ac_elephant:'Asul ng elepante', ac_indigo:'Royal indigo', ac_mango:'Mangga', ac_tamarind:'Sampalok', ac_orchid:'Orkidyas',
     aiNoView:'Hindi maabot ni Ploy ang Claude dito', aiHowTo:'Buksan ang ThaiPath link sa loob ng claude.ai o ng Claude app habang naka-sign in sa sarili mong Claude account, tapos payagan ang ThaiPath na gamitin ang Claude kapag tinanong. Ginagamit ni Ploy ang Claude account ng tumitingin.',
     aiNotGranted:'Hindi pinayagan ang ThaiPath na gamitin ang Claude', aiDisabled:'Hindi available ang Claude sa account na ito', aiSignIn:'Nag-expire ang sign-in mo sa Claude. Mag-sign in ulit, tapos i-reload.', aiLimit:'Naabot mo na ang limit ng paggamit ng Claude sa ngayon. Subukan ulit mamaya.',
     aiOffline:'Kailangan ng internet ang Talk. Kumonekta, tapos ipadala ulit. Gumagana pa rin offline ang mga aralin.', aiDaily:'Naabot na ni Ploy ang libreng limit ngayong araw. Subukan ulit mamaya o bukas.', aiServer:'Konektado sa ThaiPath server (Google Gemini). Kailangan ng internet.',
@@ -116,7 +116,7 @@ const T = {
     e_restore:'Na-restore ang progreso mula sa backup noong {d}', e_file:'Na-save ang backup file {f}', e_filefail:'Hindi na-save ang backup file', e_importfile:'Na-import ang progreso mula sa file {f}', e_importcode:'Na-import ang progreso mula sa text code', e_reset:'Binura lahat ng progreso', e_fail:'Hindi nag-backup: puno ang storage',
     sumWords:'{w} salita', sumUnits:'{u} tapos na yunit',
     chatMode:'Chat', voiceMode:'Boses', tapSpeak:'Pindutin ang mic at magsalita', listening:'Nakikinig… pindutin para ipadala', speaking:'Nagsasalita si Ploy. Pindutin para sumingit',
-    handsFree:'Hands-free: makinig ulit pagkatapos magsalita ni Ploy', speakIn:'Magsasalita ako sa', noMic:'Hindi magagamit ang boses dito. Gumagana ito sa naka-install na app: Chrome sa Android, Safari sa iPhone at iPad, o Chrome sa computer.',
+    handsFree:'Hands-free: makinig ulit pagkatapos magsalita ni Ploy', handsFreeShort:'Hands-free', speakIn:'Magsasalita ako sa', noMic:'Hindi magagamit ang boses dito. Gumagana ito sa naka-install na app: Chrome sa Android, Safari sa iPhone at iPad, o Chrome sa computer.',
     micDenied:'Hindi pinayagan ang mikropono. Payagan ito sa settings ng browser o telepono, tapos pindutin ulit ang mic.', notHeard:'Hindi kita narinig. Pindutin ang mic at subukan ulit.', dictate:'Magsalita sa halip na mag-type'
   }
 };
@@ -145,9 +145,9 @@ LEVELS.forEach((lv) => {
 
 // ---------- state ----------
 const SKEY = 'thaipath.v1';
-const DEF = () => ({ settings:{ lang:'en', roman:'auto', rate:0.8, unlockAll:false, onboarded:false, aiKey:'', talkMode:'chat', voiceLang:'th', handsFree:true, autoBackup:true, accent:'tea' }, units:{}, srs:{}, tested:{}, stats:{ days:{}, ok:0, n:0 } });
+const DEF = () => ({ settings:{ lang:'en', roman:'auto', rate:0.8, unlockAll:false, onboarded:false, aiKey:'', talkMode:'chat', voiceLang:'th', handsFree:true, autoBackup:true, accent:'elephant' }, units:{}, srs:{}, tested:{}, stats:{ days:{}, ok:0, n:0 } });
 let S = DEF();
-try { const raw = localStorage.getItem(SKEY); if (raw) S = Object.assign(DEF(), JSON.parse(raw)); S.settings = Object.assign(DEF().settings, S.settings); if (S.settings.lang === 'both') S.settings.lang = 'en'; } catch (e) { /* storage unavailable */ }
+try { const raw = localStorage.getItem(SKEY); if (raw) S = Object.assign(DEF(), JSON.parse(raw)); S.settings = Object.assign(DEF().settings, S.settings); if (S.settings.lang === 'both') S.settings.lang = 'en'; if (!S.settings.accentSet || S.settings.accent === 'andaman') S.settings.accent = 'elephant'; } catch (e) { /* storage unavailable */ }
 const save = () => { try { localStorage.setItem(SKEY, JSON.stringify(S)); } catch (e) { /* ignore */ } };
 
 const L = () => (S.settings.lang === 'tl' ? 'tl' : 'en');
@@ -212,6 +212,11 @@ const P = {
   mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>',
   eye:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>', chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'
 };
+const ELE = (cls, full) => '<svg class="' + cls + '" viewBox="0 0 512 512" aria-hidden="true">' + (full ? '<rect width="512" height="512" rx="112" fill="#1f7fc4"/>' : '') +
+  '<ellipse cx="160" cy="290" rx="86" ry="104" fill="#bcdcf5"/><ellipse cx="352" cy="290" rx="86" ry="104" fill="#bcdcf5"/><circle cx="256" cy="282" r="104" fill="#eef6fd"/>' +
+  '<path d="M256 340 C 256 400, 262 430, 312 432" fill="none" stroke="#eef6fd" stroke-width="54" stroke-linecap="round"/><circle cx="220" cy="270" r="13" fill="#1c2031"/><circle cx="292" cy="270" r="13" fill="#1c2031"/>' +
+  '<path d="M206 316 q-14 18 2 30 M306 316 q14 18 -2 30" stroke="#f3a9bf" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M256 112 L388 158 L256 204 L124 158 Z" fill="#1c2031"/>' +
+  '<path d="M190 182 V214 C 220 232, 292 232, 322 214 V182 L256 204 Z" fill="#2b3150"/><path d="M388 158 V226" stroke="#f6c64a" stroke-width="9" stroke-linecap="round"/><circle cx="388" cy="234" r="13" fill="#f6c64a"/></svg>';
 const ic = (n, cls) => '<svg class="i' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true">' + P[n] + '</svg>';
 
 // ---------- speech ----------
@@ -254,10 +259,10 @@ function grade(it, ok) {
 function streak() { let n = 0; const d = new Date(); if (!S.stats.days[dkey(d)]) d.setDate(d.getDate() - 1); while (S.stats.days[dkey(d)]) { n++; d.setDate(d.getDate() - 1); } return n; }
 
 // ---------- theme colour ----------
-const ACCENTS = [['tea', '#e0702a', '#ffffff'], ['lotus', '#d9466f', '#ffffff'], ['pandan', '#2e8b57', '#ffffff'], ['andaman', '#1f7fc4', '#ffffff'], ['indigo', '#3f3cbb', '#ffffff'], ['mango', '#e8a317', '#1c1404'], ['tamarind', '#8a5a3c', '#ffffff'], ['orchid', '#9b3fb5', '#ffffff']];
+const ACCENTS = [['elephant', '#1f7fc4', '#ffffff'], ['tea', '#e0702a', '#ffffff'], ['lotus', '#d9466f', '#ffffff'], ['pandan', '#2e8b57', '#ffffff'], ['indigo', '#3f3cbb', '#ffffff'], ['mango', '#e8a317', '#1c1404'], ['tamarind', '#8a5a3c', '#ffffff'], ['orchid', '#9b3fb5', '#ffffff']];
 function applyAccent() {
   const a = ACCENTS.find((x) => x[0] === S.settings.accent) || ACCENTS[0];
-  const root = document.documentElement; if (!root) return; if (a[0] === 'tea') delete root.dataset.accent; else root.dataset.accent = a[0];
+  const root = document.documentElement; if (!root) return; if (a[0] === 'elephant') delete root.dataset.accent; else root.dataset.accent = a[0];
   const m = document.querySelector('meta[name=theme-color]'); if (m) m.setAttribute('content', a[1]);
   try { const SB = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.StatusBar; if (SB) SB.setBackgroundColor({ color:'#ffffff' }); } catch (e) { /* ignore */ }
 }
@@ -346,10 +351,10 @@ function shell(title, body, opts) {
   const tab = (h, icon, k) => '<a href="#' + (h || 'home') + '" class="tab' + (sect === h ? ' on' : '') + '"' + (sect === h ? ' aria-current="page"' : '') + '>' + ic(icon) + '<span>' + esc(t(k)) + '</span></a>';
   const mode = S.settings.roman;
   return '<header class="top">' +
-    (opts.back != null ? '<a class="ib" href="#' + (opts.back || 'home') + '" aria-label="back">' + ic('back') + '</a><h1>' + esc(title) + '</h1>' : '<span class="mark">Thai<b>Path</b></span><h1></h1>') +
+    (opts.back != null ? '<a class="ib" href="#' + (opts.back || 'home') + '" aria-label="back">' + ic('back') + '</a><h1>' + esc(title) + '</h1>' : '<span class="mark">' + ELE('', true) + '<span>Thai<b>Path</b></span></span><h1></h1>') +
     '<button class="romtog" data-act="romanCycle" aria-label="' + esc(t('roman')) + '"><span class="' + (mode !== 'hidden' ? 'on' : '') + '">Aa</span><span class="th ' + (mode === 'hidden' ? 'on' : '') + '">ก</span></button>' +
     '<a class="ib" href="#prefs" aria-label="' + esc(t('prefs')) + '">' + ic('gear') + '</a></header>' +
-    '<main class="wrap">' + body + '</main>' +
+    '<main class="wrap' + (opts.mainClass ? ' ' + opts.mainClass : '') + '">' + body + '</main>' +
     '<nav class="nav">' + tab('', 'learn', 'learn') + tab('talk', 'talk', 'talk') + tab('review', 'review', 'review') + tab('script', 'script', 'script') + tab('words', 'words', 'words') + '</nav>';
 }
 
@@ -374,12 +379,12 @@ function render() {
   const q = document.getElementById('dq'); if (q) { q.value = DQ; wordSearch(); }
   if (SES && SES.autoplay) { SES.autoplay = false; setTimeout(() => speak(SES.autoplayText), 250); }
   const swOn = document.querySelector('.swatches .sw.on'); if (swOn) { const box = swOn.parentElement; box.scrollLeft = Math.max(0, swOn.offsetLeft - (box.clientWidth - swOn.offsetWidth) / 2); }
-  const ch = document.getElementById('chatend'); if (ch) ch.scrollIntoView({ block:'end' });
+  fitChat();
 }
 
 // ---------- views ----------
 function viewWelcome() {
-  return '<main class="welcome"><div class="hello" lang="th">สวัสดี</div><div class="ro" style="font-size:18px">' + roColor('sà-wàt-dii') + '</div><h1>' + esc(t('welcome')) + '</h1><p>' + esc(t('welcomeSub')) + '</p>' +
+  return '<main class="welcome">' + ELE('hero-ele', true) + '<div class="hello" lang="th">สวัสดี</div><div class="ro" style="font-size:18px">' + roColor('sà-wàt-dii') + '</div><h1>' + esc(t('welcome')) + '</h1><p>' + esc(t('welcomeSub')) + '</p>' +
     '<p style="color:var(--ink);font-weight:600;margin-top:26px">' + esc(t('chooseLang')) + '</p><div class="stack">' +
     '<button class="btn tea" data-act="onboard" data-v="en">English</button><button class="btn" data-act="onboard" data-v="tl">Filipino</button></div></main>';
 }
@@ -392,7 +397,7 @@ function viewHome() {
   if (nu) {
     const pool = nu.items.filter((i) => !i.x && i.th.length > 1 && !/[–]/.test(i.th));
     const w = (pool.length ? pool : nu.items)[Math.floor(Date.now() / DAY) % Math.max(1, (pool.length ? pool : nu.items).length)];
-    b += '<section class="field"><div class="lbl">' + esc(t('level')) + ' ' + nu.level + ', ' + esc(t('unit').toLowerCase()) + ' ' + (nu.idx + 1) + ': ' + esc(tx(nu.t)) + '</div>' +
+    b += '<section class="field">' + ELE('ele', false) + '<div class="lbl">' + esc(t('level')) + ' ' + nu.level + ', ' + esc(t('unit').toLowerCase()) + ' ' + (nu.idx + 1) + ': ' + esc(tx(nu.t)) + '</div>' +
       '<div class="word" lang="th" data-act="say" data-say="' + esc(sayOf(w)) + '">' + esc(w.th) + '</div><span class="ro">' + roColor(w.ro) + '</span><div class="mean">' + meanHTML(w) + '</div>' +
       '<div class="acts"><a class="btn onfield" href="#unit-' + nu.id + '">' + esc(nu.g === 0 && !S.units[nu.id] ? t('startHere') : t('continue')) + '</a>' +
       '<button class="btn ghostfield" data-act="say" data-say="' + esc(sayOf(w)) + '">' + ic('spk') + esc(t('listen')) + '</button></div></section>';
@@ -665,7 +670,7 @@ function viewProgress() {
 let RESET_ARM = false;
 function viewPrefs() {
   const opt = (k, v, label) => '<button class="pill' + (String(S.settings[k]) === String(v) ? ' on' : '') + '" data-act="set" data-k="' + k + '" data-v="' + v + '">' + esc(label) + '</button>';
-  let b = '<section class="pref"><h2>' + esc(t('accent')) + '</h2><div class="swatches" role="radiogroup" aria-label="' + esc(t('accent')) + '">' + ACCENTS.map((a) => '<button class="sw' + ((S.settings.accent || 'tea') === a[0] ? ' on' : '') + '" role="radio" aria-checked="' + ((S.settings.accent || 'tea') === a[0]) + '" data-act="accent" data-v="' + a[0] + '" aria-label="' + esc(t('ac_' + a[0])) + '" title="' + esc(t('ac_' + a[0])) + '"><i style="background:' + a[1] + ';color:' + a[2] + '">' + ic('check') + '</i></button>').join('') + '</div></section>';
+  let b = '<section class="pref"><h2>' + esc(t('accent')) + '</h2><div class="swatches" role="radiogroup" aria-label="' + esc(t('accent')) + '">' + ACCENTS.map((a) => '<button class="sw' + ((S.settings.accent || 'elephant') === a[0] ? ' on' : '') + '" role="radio" aria-checked="' + ((S.settings.accent || 'elephant') === a[0]) + '" data-act="accent" data-v="' + a[0] + '" aria-label="' + esc(t('ac_' + a[0])) + '" title="' + esc(t('ac_' + a[0])) + '"><i style="background:' + a[1] + ';color:' + a[2] + '">' + ic('check') + '</i></button>').join('') + '</div></section>';
   b += '<section class="pref"><h2>' + esc(t('teachLang')) + '</h2><div class="pills">' + opt('lang', 'en', t('langEn')) + opt('lang', 'tl', t('langTl')) + '</div></section>';
   b += '<section class="pref"><h2>' + esc(t('roman')) + '</h2><div class="pills col">' + opt('roman', 'auto', t('roman_auto')) + opt('roman', 'always', t('roman_always')) + opt('roman', 'hidden', t('roman_hidden')) + '</div><p class="note">' + esc(t('toneKey')) + '</p>' + toneLegend() + '</section>';
   b += '<section class="pref"><h2>' + esc(t('speed')) + ': <span id="rv">' + S.settings.rate + '</span>×</h2><input type="range" min="0.5" max="1.2" step="0.05" value="' + S.settings.rate + '" data-in="rate" aria-label="' + esc(t('speed')) + '"><button class="btn line" data-act="say" data-say="สวัสดีค่ะ ยินดีที่ได้รู้จัก">' + ic('spk') + esc(t('testVoice')) + '</button>' +
@@ -877,31 +882,35 @@ function viewChat(id) {
   }
   if (!TALK.msgs.length && !TALK.busy && !TALK.err) setTimeout(aiTurn, 0);
   const voice = S.settings.talkMode === 'voice', lis = STT.state === 'listening';
-  let b = '<div class="vbar"><nav class="seg" style="margin:12px 0 0;flex:none"><a href="#' + 'talk-' + sc.id + '" data-act="tmode" data-v="chat" class="' + (voice ? '' : 'on') + '">' + esc(t('chatMode')) + '</a><a href="#talk-' + sc.id + '" data-act="tmode" data-v="voice" class="' + (voice ? 'on' : '') + '">' + esc(t('voiceMode')) + '</a></nav>' +
-    '<p class="note" style="margin:12px 0 0">' + esc(t('levelNow', { n:curLevel() })) + ' · <a class="link" href="#talk">' + esc(t('newTopic')) + '</a></p></div><div class="chat' + (voice ? ' slim' : '') + '">' + TALK.msgs.map(msgHTML).join('');
+  const langSeg = '<span class="vlang" role="group" aria-label="' + esc(t('speakIn')) + '"><button data-act="vlang" data-v="th" class="' + (S.settings.voiceLang !== 'en' ? 'on' : '') + '" lang="th" aria-label="' + esc(t('speakIn')) + ' ไทย">ไทย</button><button data-act="vlang" data-v="en" class="' + (S.settings.voiceLang === 'en' ? 'on' : '') + '" aria-label="' + esc(t('speakIn')) + ' English">EN</button></span>';
+  let b = '<div class="chatbar"><nav class="seg"><a href="#talk-' + sc.id + '" data-act="tmode" data-v="chat" class="' + (voice ? '' : 'on') + '">' + esc(t('chatMode')) + '</a><a href="#talk-' + sc.id + '" data-act="tmode" data-v="voice" class="' + (voice ? 'on' : '') + '">' + esc(t('voiceMode')) + '</a></nav>' + (sttOK() ? langSeg : '') + '</div>';
+  b += '<div class="chat" id="chatpane" aria-live="polite"><p class="lvl">' + esc(t('levelNow', { n:curLevel() })) + ' · <a class="link" href="#talk">' + esc(t('newTopic')) + '</a></p>' + TALK.msgs.map(msgHTML).join('');
   if (TALK.busy) b += '<div class="typing">' + esc(t('thinking')) + ' <i></i><i></i><i></i></div>';
-  b += '<span id="chatend"></span></div>';
   if (TALK.err) b += '<p class="err" role="alert">' + esc(TALK.err) + (TALK.msgs.length && TALK.msgs[TALK.msgs.length - 1].who === 'me' && !TALK.busy ? ' <button class="link" data-act="aiRetry">' + esc(t('tryAgain')) + '</button>' : '') + '</p>';
-  const last = [...TALK.msgs].reverse().find((m) => m.who === 'ai');
-  const sugg = last && last.next && last.next.length && !TALK.busy && !lis && TALK.msgs[TALK.msgs.length - 1] === last ? '<div class="sugg">' + last.next.map((x, i) => '<button data-act="sugg" data-i="' + i + '"><span class="thw" lang="th">' + esc(x.th) + '</span>' + esc(S.settings.lang === 'tl' ? x.tl || x.en : x.en) + '</button>').join('') + '</div>' : '';
-  const langSeg = '<span class="vlang" role="group" aria-label="' + esc(t('speakIn')) + '">' + esc(t('speakIn')) + ' <button data-act="vlang" data-v="th" class="' + (S.settings.voiceLang !== 'en' ? 'on' : '') + '" lang="th">ไทย</button><button data-act="vlang" data-v="en" class="' + (S.settings.voiceLang === 'en' ? 'on' : '') + '">EN</button></span>';
+  b += '<span id="chatend"></span></div>';
   if (voice) {
     const st = lis ? 'listening' : TALK.speaking ? 'speaking' : TALK.busy ? 'thinking' : 'idle';
     const label = { listening:t('listening'), speaking:t('speaking'), thinking:t('thinking'), idle:t('tapSpeak') }[st];
-    b += '<div class="voice">' + (sttOK() ? '' : '<p class="note">' + esc(t('noMic')) + '</p>') +
-      '<div id="vpartial" class="vpartial thw" aria-live="polite">' + esc(STT.partial) + '</div>' +
-      '<button class="micbig ' + st + '" data-act="mic" data-m="voice" aria-label="' + esc(label) + '"' + (st === 'thinking' || !sttOK() ? ' disabled' : '') + '>' + ic('mic') + '</button>' +
-      '<div class="vstate">' + esc(label) + '</div>' + sugg.replace('class="sugg"', 'class="sugg center"') +
-      '<div class="vopts">' + langSeg + '<label class="toggle small"><input type="checkbox" data-chk="handsFree"' + (S.settings.handsFree !== false ? ' checked' : '') + '> ' + esc(t('handsFree')) + '</label></div></div>';
+    b += '<div class="dock2 voice2">' + (sttOK() ? '<div id="vpartial" class="vpartial thw" aria-live="polite">' + esc(STT.partial || label) + '</div>' : '<p class="note">' + esc(t('noMic')) + '</p>') +
+      '<div class="vrow"><span></span><button class="micbig ' + st + '" data-act="mic" data-m="voice" aria-label="' + esc(label) + '"' + (st === 'thinking' || !sttOK() ? ' disabled' : '') + '>' + ic('mic') + '</button>' +
+      '<label class="toggle small hf"><input type="checkbox" data-chk="handsFree"' + (S.settings.handsFree !== false ? ' checked' : '') + '> ' + esc(t('handsFreeShort')) + '</label></div></div>';
   } else {
-    b += '<div class="composer">' + sugg + '<div class="inrow">' +
+    b += '<div class="dock2"><div class="inrow">' +
       (sttOK() ? '<button class="micsm' + (lis ? ' listening' : '') + '" data-act="mic" data-m="dictate" aria-label="' + esc(t('dictate')) + '">' + ic('mic') + '</button>' : '') +
-      '<textarea id="msgin" rows="1" placeholder="' + esc(lis ? t('listening') : t('typeHere')) + '" aria-label="' + esc(t('typeHere')) + '">' + esc(TALK.draft || '') + '</textarea><button class="send" data-act="send" aria-label="' + esc(t('send')) + '"' + (TALK.busy ? ' disabled' : '') + '>' + ic('send') + '</button></div>' +
-      (sttOK() ? '<div class="vopts" style="margin-top:6px">' + langSeg + '</div>' : '') + '</div>';
+      '<textarea id="msgin" rows="1" placeholder="' + esc(lis ? t('listening') : t('typeHere')) + '" aria-label="' + esc(t('typeHere')) + '">' + esc(TALK.draft || '') + '</textarea><button class="send" data-act="send" aria-label="' + esc(t('send')) + '"' + (TALK.busy ? ' disabled' : '') + '>' + ic('send') + '</button></div></div>';
   }
-  return shell(tx(sc.t), b, { back:'talk' });
+  return shell(tx(sc.t), b, { back:'talk', mainClass:'chatpage' });
 }
 
+// Talk: fixed frame between the header and the tab bar; the conversation scrolls and shows the latest reply.
+function fitChat() {
+  const pane = document.getElementById('chatpane'); if (!pane) return;
+  const top = document.querySelector('.top'), nav = document.querySelector('.nav'), root = document.documentElement.style;
+  if (top) root.setProperty('--toph', top.offsetHeight + 'px'); if (nav) root.setProperty('--navh', nav.offsetHeight + 'px');
+  pane.scrollTop = pane.scrollHeight;
+}
+window.addEventListener('resize', fitChat);
+if (window.visualViewport) window.visualViewport.addEventListener('resize', fitChat);
 function toast(msg) { const el = document.createElement('div'); el.className = 'toast'; el.setAttribute('role', 'status'); el.textContent = msg; document.body.appendChild(el); setTimeout(() => el.remove(), 1900); }
 
 // ---------- events ----------
@@ -930,7 +939,7 @@ document.addEventListener('click', (e) => {
   if (a === 'tmode') { e.preventDefault(); if (STT.state === 'listening') sttStop(); S.settings.talkMode = el.dataset.v; save(); render(); return; }
   if (a === 'vlang') { S.settings.voiceLang = el.dataset.v; save(); render(); return; }
   if (a === 'saveKey') { const v = (document.getElementById('aik') || {}).value || ''; S.settings.aiKey = v.trim(); save(); toast(t('saved')); render(); return; }
-  if (a === 'accent') { S.settings.accent = el.dataset.v; save(); applyAccent(); render(); return; }
+  if (a === 'accent') { S.settings.accent = el.dataset.v; S.settings.accentSet = true; save(); applyAccent(); render(); return; }
   if (a === 'bkNow') { toast(snapshot('manual') ? t('bkDone') : t('bkFull')); render(); return; }
   if (a === 'bkFile') { saveFile(); return; }
   if (a === 'bkAsk') { BK_CONFIRM = el.dataset.id; render(); return; }

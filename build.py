@@ -6,7 +6,6 @@ Outputs:
   dist/ThaiPath.html         -> single standalone file (open directly in a browser)
 """
 import json, os, shutil
-from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, 'src')
@@ -73,55 +72,15 @@ with open(os.path.join(WWW, 'index.html'), 'w', encoding='utf-8') as f:
 with open(os.path.join(DIST, 'ThaiPath.html'), 'w', encoding='utf-8') as f:
     f.write(page(False))
 
-# ---- icons ----
-def font(size):
-    for p in ['/usr/share/fonts/truetype/noto/NotoSansThai-Bold.ttf', '/usr/share/fonts/opentype/noto/NotoSansThai-Bold.ttf',
-              '/usr/share/fonts/truetype/tlwg/Garuda-Bold.ttf', '/usr/share/fonts/truetype/thai/Garuda-Bold.ttf',
-              '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf']:
-        if os.path.exists(p):
-            try:
-                return ImageFont.truetype(p, size), p
-            except Exception:
-                pass
-    return ImageFont.load_default(), None
-
-def icon(size, maskable=False):
-    s = size * 4
-    im = Image.new('RGBA', (s, s), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    pad = 0 if maskable else int(s * 0.04)
-    rad = 0 if maskable else int(s * 0.22)
-    # gradient background
-    top, bot = (224, 112, 42), (200, 92, 30)
-    grad = Image.new('RGBA', (s, s))
-    gd = ImageDraw.Draw(grad)
-    for y in range(s):
-        t = y / s
-        gd.line([(0, y), (s, y)], fill=tuple(int(top[i] + (bot[i] - top[i]) * t) for i in range(3)) + (255,))
-    mask = Image.new('L', (s, s), 0)
-    ImageDraw.Draw(mask).rounded_rectangle([pad, pad, s - pad, s - pad], radius=rad, fill=255)
-    im.paste(grad, (0, 0), mask)
-    # gold sun disc
-    r = int(s * 0.30)
-    cx, cy = s // 2, int(s * 0.50)
-    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(255, 255, 255, 60))
-    f, path = font(int(s * (0.40 if maskable else 0.46)))
-    txt = 'ก' if path and 'DejaVu' not in path else 'T'
-    bb = d.textbbox((0, 0), txt, font=f)
-    w, h = bb[2] - bb[0], bb[3] - bb[1]
-    d.text((cx - w / 2 - bb[0], cy - h / 2 - bb[1]), txt, font=f, fill=(255, 255, 255, 255))
-    return im.resize((size, size), Image.LANCZOS)
-
-for n in (192, 512):
-    icon(n).save(os.path.join(WWW, 'icons', f'icon-{n}.png'))
-    icon(n, True).save(os.path.join(WWW, 'icons', f'maskable-{n}.png'))
-icon(180, True).convert('RGB').save(os.path.join(WWW, 'icons', 'apple-touch-icon.png'))
-icon(1024, True).convert('RGB').save(os.path.join(ROOT, 'resources', 'icon.png')) if os.path.isdir(os.path.join(ROOT, 'resources')) else None
+# ---- icons (elephant artwork, pre-rendered in assets/) ----
+ASSETS = os.path.join(ROOT, 'assets')
+for name in ['icon-192.png', 'icon-512.png', 'maskable-192.png', 'maskable-512.png', 'apple-touch-icon.png']:
+    shutil.copy(os.path.join(ASSETS, name), os.path.join(WWW, 'icons', name))
 
 # ---- manifest ----
 manifest = {
     'name': 'ThaiPath – Learn Thai', 'short_name': 'ThaiPath', 'id': '/', 'start_url': './index.html', 'scope': './',
-    'display': 'standalone', 'orientation': 'any', 'background_color': '#ffffff', 'theme_color': '#e0702a',
+    'display': 'standalone', 'orientation': 'any', 'background_color': '#ffffff', 'theme_color': '#1f7fc4',
     'description': 'Learn Thai step by step, from beginner to expert. English & Tagalog. Works offline.',
     'lang': 'en', 'categories': ['education'],
     'icons': [
