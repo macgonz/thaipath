@@ -1,6 +1,6 @@
 # ThaiPath: Learn Thai (English & Filipino)
 
-ThaiPath is a Thai course for beginners through to near-fluent learners. Lessons are explained in English, Filipino or both.
+ThaiPath is a Thai course for beginners through to near-fluent learners. Lessons are explained in English or Filipino.
 The lessons work fully offline. The **Talk** tab lets you practise real conversations with Ploy, an AI partner, by typing or by voice.
 
 ## Download
@@ -21,9 +21,11 @@ Both download links always point to the latest build.
 * **Exercises:** meaning ↔ Thai, listening, naming the tone, consonant class, working out a tone from the rules, building sentences and matching.
 * **Progress:** you unlock the next unit by scoring 80% or more on its quiz. You can skip a whole level by scoring 85% or more on its level test.
 * **Review:** spaced-repetition flashcards, a script trainer (44 consonants, vowels, tone-rule table, drills) and a searchable word list.
-* **Talk with Ploy:** six situations (meeting people, the market, ordering food, taxi, work, free chat). Talk runs through **your Claude account**. In the Android app it opens in a Claude panel that slides up **inside ThaiPath**; tap ✕ to return to your lessons. You sign in to Claude once in the panel.
+* **Talk with Ploy:** six situations (meeting people, the market, ordering food, taxi, work, free chat), inside the app. It needs internet, and no account is needed.
   * **Chat mode:** type in Thai or English and get gentle corrections, translations and suggested replies, matched to your level.
-  * **Voice mode:** a two-way spoken conversation, wherever the microphone is allowed.
+  * **Voice mode:** a two-way spoken conversation using the phone's Thai speech recognition and voice, with a hands-free option.
+  * Powered by Google Gemini through a small Cloudflare server (see `server/README.md`). The API key is stored only in Cloudflare.
+* **Theme colour:** 8 colours to choose from in Settings.
 * **Backup and restore** (Settings):
   * automatic backups daily and after every passed quiz or level test;
   * safety backups before any restore, import or reset;
@@ -58,5 +60,5 @@ Each vocabulary line has this format: `Thai|romanization|English|Filipino`. Sent
 
 1. Create a private **release** signing key and store it as GitHub secrets. Never commit it.
 2. Build a signed `.aab` (release bundle) instead of the test APK.
-3. Decide how other learners will reach Talk. Today it uses the owner's Claude account, so each learner needs their own Claude access, or a small server would be needed later.
+3. Check the Talk server's free daily allowance is enough for your number of learners. If not, switch Gemini to the paid tier in Google AI Studio.
 4. In the Play Console, add the store listing, screenshots, a privacy policy, a content rating and the data-safety form.
