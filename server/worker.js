@@ -4,15 +4,16 @@
 // Settings (Cloudflare › your worker › Settings › Variables and Secrets):
 //   GEMINI_KEY  (Secret, required)  your Gemini API key from aistudio.google.com
 //   MODELS      (Text, optional)    models to try in order, comma-separated.
-//                                   Default: gemini-3.5-flash, gemini-2.5-flash, gemini-flash-latest,
-//                                            gemini-3.1-flash-lite, gemini-2.5-flash-lite, gemini-flash-lite-latest
+//                                   Default: gemini-2.5-flash-lite, gemini-3.1-flash-lite, gemini-flash-lite-latest,
+//                                            gemini-2.5-flash, gemini-3.5-flash, gemini-flash-latest
 //   (MODEL from older versions still works: it is tried first.)
 //
 // The app calls:  POST https://<your-worker>.workers.dev/chat   body: {"prompt": "..."}
 // It answers:     {"text": "...", "model": "..."}   or   {"error": "..."} with an HTTP error status.
 // Open https://<your-worker>.workers.dev/test in a browser to check the setup.
 
-const DEFAULT_MODELS = ['gemini-3.5-flash', 'gemini-2.5-flash', 'gemini-flash-latest', 'gemini-3.1-flash-lite', 'gemini-2.5-flash-lite', 'gemini-flash-lite-latest'];
+// Fast models first (Flash-Lite answers without a thinking step), bigger Flash models as backups.
+const DEFAULT_MODELS = ['gemini-2.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-flash-lite-latest', 'gemini-2.5-flash', 'gemini-3.5-flash', 'gemini-flash-latest'];
 const CORS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
@@ -32,16 +33,21 @@ async function ask(env, prompt, wantJson) {
   const tried = [];
   let limited = false;
   for (const model of models(env)) {
-    let r;
-    try {
-      r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent', {
+    const call = (thinking) => {
+      const gc = wantJson ? { temperature: 0.8, maxOutputTokens: 2048, responseMimeType: 'application/json' } : { maxOutputTokens: 200 };
+      if (thinking) gc.thinkingConfig = thinking;
+      return fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent', {
         method: 'POST',
         headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
-        body: JSON.stringify({
-          contents: [{ role: 'user', parts: [{ text: prompt }] }],
-          generationConfig: wantJson ? { temperature: 0.8, maxOutputTokens: 4096, responseMimeType: 'application/json' } : { maxOutputTokens: 200 },
-        }),
+        body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: gc }),
       });
+    };
+    // Keep thinking to a minimum: it is what makes replies slow.
+    const thinking = /lite/.test(model) ? null : /2\.5/.test(model) ? { thinkingBudget: 0 } : { thinkingLevel: 'low' };
+    let r;
+    try {
+      r = await call(thinking);
+      if (r.status === 400 && thinking) r = await call(null); // this model doesn't accept that setting: ask normally
     } catch (e) { tried.push({ model, error: 'unreachable' }); continue; }
     if (r.ok) {
       const d = await r.json();
