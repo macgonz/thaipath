@@ -44,7 +44,11 @@ const T = {
     levelNow:'Speaking at level {n}',
     inClaudeT:'Talk with Ploy opens in Claude', inClaudeP:'Conversation practice runs through your Claude account, so it opens in the Claude app or claude.ai. It needs internet. Lessons, review and the word list here work offline.', openClaude:'Open Talk in Claude',
     panelT:'Talk with Ploy opens in a Claude panel', panelP:'It slides up inside ThaiPath and uses your Claude account. Sign in to Claude once in the panel; tap ✕ to come back to your lessons. Needs internet.', openClaude2:'Open Talk',
-    connecting:'Connecting to Claude…', connectingP:'If this doesn’t change in a few seconds, reload the page.',
+    accent:'Theme colour', ac_tea:'Thai tea', ac_lotus:'Lotus', ac_pandan:'Pandan', ac_andaman:'Andaman sea', ac_indigo:'Royal indigo', ac_mango:'Mango', ac_tamarind:'Tamarind', ac_orchid:'Orchid',
+    aiNoView:'Ploy can’t reach Claude in this view', aiHowTo:'Open the ThaiPath link inside claude.ai or the Claude app while you’re signed in to your own Claude account, then allow ThaiPath to use Claude when asked. Ploy uses the viewer’s own Claude account.',
+    aiNotGranted:'ThaiPath wasn’t allowed to use Claude', aiDisabled:'Claude isn’t available for this account', aiSignIn:'Your Claude sign-in has expired. Sign in again, then reload.', aiLimit:'You’ve reached your Claude usage limit for now. Try again later.',
+    aiOffline:'Talk needs internet. Connect, then send again. Lessons still work offline.', aiDaily:'Ploy has reached today’s free limit. Try again later or tomorrow.', aiServer:'Connected through the ThaiPath server (Google Gemini). Needs internet.',
+    connecting:'Connecting to Claude…', connectingP:'This takes a few seconds.',
     bkTitle:'Backup and restore', bkLast:'Last backup', bkNever:'No backups yet', bkFileLast:'Last saved to a file', bkFileNever:'Never. Save a backup file to keep your progress if you uninstall the app or change phones.',
     bkNow:'Back up now', bkFile:'Save backup file', bkOpen:'Restore from file', bkAuto:'Automatic backups: daily, and after every passed quiz or level test',
     bkSnaps:'Backups on this device', bkSnapsNote:'Kept on this phone only. The newest 20 are kept.', bkRestore:'Restore', bkSure:'Replace your current progress with this backup?', bkYes:'Yes, restore', bkCancel:'Cancel',
@@ -97,7 +101,11 @@ const T = {
     levelNow:'Nagsasalita sa antas {n}',
     inClaudeT:'Bubukas sa Claude ang pakikipag-usap kay Ploy', inClaudeP:'Gumagamit ng Claude account mo ang pagsasanay sa pakikipag-usap, kaya bubukas ito sa Claude app o claude.ai. Kailangan ng internet. Gumagana offline dito ang mga aralin, repaso at listahan ng salita.', openClaude:'Buksan ang Talk sa Claude',
     panelT:'Bubukas si Ploy sa Claude panel', panelP:'Lilitaw ito sa loob ng ThaiPath at gagamitin ang Claude account mo. Mag-sign in sa Claude nang isang beses sa panel; pindutin ang ✕ para bumalik sa mga aralin. Kailangan ng internet.', openClaude2:'Buksan ang Talk',
-    connecting:'Kumokonekta sa Claude…', connectingP:'Kung hindi ito magbago sa ilang segundo, i-reload ang page.',
+    accent:'Kulay ng tema', ac_tea:'Thai tea', ac_lotus:'Lotus', ac_pandan:'Pandan', ac_andaman:'Dagat Andaman', ac_indigo:'Royal indigo', ac_mango:'Mangga', ac_tamarind:'Sampalok', ac_orchid:'Orkidyas',
+    aiNoView:'Hindi maabot ni Ploy ang Claude dito', aiHowTo:'Buksan ang ThaiPath link sa loob ng claude.ai o ng Claude app habang naka-sign in sa sarili mong Claude account, tapos payagan ang ThaiPath na gamitin ang Claude kapag tinanong. Ginagamit ni Ploy ang Claude account ng tumitingin.',
+    aiNotGranted:'Hindi pinayagan ang ThaiPath na gamitin ang Claude', aiDisabled:'Hindi available ang Claude sa account na ito', aiSignIn:'Nag-expire ang sign-in mo sa Claude. Mag-sign in ulit, tapos i-reload.', aiLimit:'Naabot mo na ang limit ng paggamit ng Claude sa ngayon. Subukan ulit mamaya.',
+    aiOffline:'Kailangan ng internet ang Talk. Kumonekta, tapos ipadala ulit. Gumagana pa rin offline ang mga aralin.', aiDaily:'Naabot na ni Ploy ang libreng limit ngayong araw. Subukan ulit mamaya o bukas.', aiServer:'Konektado sa ThaiPath server (Google Gemini). Kailangan ng internet.',
+    connecting:'Kumokonekta sa Claude…', connectingP:'Ilang segundo lang ito.',
     bkTitle:'Backup at restore', bkLast:'Huling backup', bkNever:'Wala pang backup', bkFileLast:'Huling na-save sa file', bkFileNever:'Hindi pa. Mag-save ng backup file para hindi mawala ang progreso kapag in-uninstall ang app o nagpalit ng telepono.',
     bkNow:'Mag-backup ngayon', bkFile:'I-save ang backup file', bkOpen:'I-restore mula sa file', bkAuto:'Awtomatikong backup: araw-araw, at tuwing pumasa sa pagsusulit o level test',
     bkSnaps:'Mga backup sa device na ito', bkSnapsNote:'Nasa teleponong ito lang. Itinatago ang 20 pinakabago.', bkRestore:'I-restore', bkSure:'Palitan ang kasalukuyang progreso ng backup na ito?', bkYes:'Oo, i-restore', bkCancel:'Kanselahin',
@@ -137,9 +145,9 @@ LEVELS.forEach((lv) => {
 
 // ---------- state ----------
 const SKEY = 'thaipath.v1';
-const DEF = () => ({ settings:{ lang:'en', roman:'auto', rate:0.8, unlockAll:false, onboarded:false, aiKey:'', talkMode:'chat', voiceLang:'th', handsFree:true, autoBackup:true }, units:{}, srs:{}, tested:{}, stats:{ days:{}, ok:0, n:0 } });
+const DEF = () => ({ settings:{ lang:'en', roman:'auto', rate:0.8, unlockAll:false, onboarded:false, aiKey:'', talkMode:'chat', voiceLang:'th', handsFree:true, autoBackup:true, accent:'tea' }, units:{}, srs:{}, tested:{}, stats:{ days:{}, ok:0, n:0 } });
 let S = DEF();
-try { const raw = localStorage.getItem(SKEY); if (raw) S = Object.assign(DEF(), JSON.parse(raw)); S.settings = Object.assign(DEF().settings, S.settings); } catch (e) { /* storage unavailable */ }
+try { const raw = localStorage.getItem(SKEY); if (raw) S = Object.assign(DEF(), JSON.parse(raw)); S.settings = Object.assign(DEF().settings, S.settings); if (S.settings.lang === 'both') S.settings.lang = 'en'; } catch (e) { /* storage unavailable */ }
 const save = () => { try { localStorage.setItem(SKEY, JSON.stringify(S)); } catch (e) { /* ignore */ } };
 
 const L = () => (S.settings.lang === 'tl' ? 'tl' : 'en');
@@ -244,6 +252,15 @@ function grade(it, ok) {
   save();
 }
 function streak() { let n = 0; const d = new Date(); if (!S.stats.days[dkey(d)]) d.setDate(d.getDate() - 1); while (S.stats.days[dkey(d)]) { n++; d.setDate(d.getDate() - 1); } return n; }
+
+// ---------- theme colour ----------
+const ACCENTS = [['tea', '#e0702a', '#ffffff'], ['lotus', '#d9466f', '#ffffff'], ['pandan', '#2e8b57', '#ffffff'], ['andaman', '#1f7fc4', '#ffffff'], ['indigo', '#3f3cbb', '#ffffff'], ['mango', '#e8a317', '#1c1404'], ['tamarind', '#8a5a3c', '#ffffff'], ['orchid', '#9b3fb5', '#ffffff']];
+function applyAccent() {
+  const a = ACCENTS.find((x) => x[0] === S.settings.accent) || ACCENTS[0];
+  const root = document.documentElement; if (!root) return; if (a[0] === 'tea') delete root.dataset.accent; else root.dataset.accent = a[0];
+  const m = document.querySelector('meta[name=theme-color]'); if (m) m.setAttribute('content', a[1]);
+  try { const SB = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.StatusBar; if (SB) SB.setBackgroundColor({ color:'#ffffff' }); } catch (e) { /* ignore */ }
+}
 
 // ---------- backups ----------
 const BKEY = 'thaipath.backups', LKEY = 'thaipath.backuplog', MAXSNAP = 20;
@@ -356,6 +373,7 @@ function render() {
   app.innerHTML = html;
   const q = document.getElementById('dq'); if (q) { q.value = DQ; wordSearch(); }
   if (SES && SES.autoplay) { SES.autoplay = false; setTimeout(() => speak(SES.autoplayText), 250); }
+  const swOn = document.querySelector('.swatches .sw.on'); if (swOn) { const box = swOn.parentElement; box.scrollLeft = Math.max(0, swOn.offsetLeft - (box.clientWidth - swOn.offsetWidth) / 2); }
   const ch = document.getElementById('chatend'); if (ch) ch.scrollIntoView({ block:'end' });
 }
 
@@ -363,7 +381,7 @@ function render() {
 function viewWelcome() {
   return '<main class="welcome"><div class="hello" lang="th">สวัสดี</div><div class="ro" style="font-size:18px">' + roColor('sà-wàt-dii') + '</div><h1>' + esc(t('welcome')) + '</h1><p>' + esc(t('welcomeSub')) + '</p>' +
     '<p style="color:var(--ink);font-weight:600;margin-top:26px">' + esc(t('chooseLang')) + '</p><div class="stack">' +
-    '<button class="btn tea" data-act="onboard" data-v="en">English</button><button class="btn" data-act="onboard" data-v="tl">Filipino</button><button class="btn line" data-act="onboard" data-v="both">English + Filipino</button></div></main>';
+    '<button class="btn tea" data-act="onboard" data-v="en">English</button><button class="btn" data-act="onboard" data-v="tl">Filipino</button></div></main>';
 }
 
 const ring = (pct, label) => { const C = 2 * Math.PI * 20; return '<span class="ring"><svg viewBox="0 0 48 48"><circle class="bg" cx="24" cy="24" r="20"/><circle class="fg" cx="24" cy="24" r="20" stroke-dasharray="' + (C * pct / 100).toFixed(1) + ' ' + C.toFixed(1) + '"/></svg><span>' + label + '</span></span>'; };
@@ -647,11 +665,12 @@ function viewProgress() {
 let RESET_ARM = false;
 function viewPrefs() {
   const opt = (k, v, label) => '<button class="pill' + (String(S.settings[k]) === String(v) ? ' on' : '') + '" data-act="set" data-k="' + k + '" data-v="' + v + '">' + esc(label) + '</button>';
-  let b = '<section class="pref"><h2>' + esc(t('teachLang')) + '</h2><div class="pills">' + opt('lang', 'en', t('langEn')) + opt('lang', 'tl', t('langTl')) + opt('lang', 'both', t('langBoth')) + '</div></section>';
+  let b = '<section class="pref"><h2>' + esc(t('accent')) + '</h2><div class="swatches" role="radiogroup" aria-label="' + esc(t('accent')) + '">' + ACCENTS.map((a) => '<button class="sw' + ((S.settings.accent || 'tea') === a[0] ? ' on' : '') + '" role="radio" aria-checked="' + ((S.settings.accent || 'tea') === a[0]) + '" data-act="accent" data-v="' + a[0] + '" aria-label="' + esc(t('ac_' + a[0])) + '" title="' + esc(t('ac_' + a[0])) + '"><i style="background:' + a[1] + ';color:' + a[2] + '">' + ic('check') + '</i></button>').join('') + '</div></section>';
+  b += '<section class="pref"><h2>' + esc(t('teachLang')) + '</h2><div class="pills">' + opt('lang', 'en', t('langEn')) + opt('lang', 'tl', t('langTl')) + '</div></section>';
   b += '<section class="pref"><h2>' + esc(t('roman')) + '</h2><div class="pills col">' + opt('roman', 'auto', t('roman_auto')) + opt('roman', 'always', t('roman_always')) + opt('roman', 'hidden', t('roman_hidden')) + '</div><p class="note">' + esc(t('toneKey')) + '</p>' + toneLegend() + '</section>';
   b += '<section class="pref"><h2>' + esc(t('speed')) + ': <span id="rv">' + S.settings.rate + '</span>×</h2><input type="range" min="0.5" max="1.2" step="0.05" value="' + S.settings.rate + '" data-in="rate" aria-label="' + esc(t('speed')) + '"><button class="btn line" data-act="say" data-say="สวัสดีค่ะ ยินดีที่ได้รู้จัก">' + ic('spk') + esc(t('testVoice')) + '</button>' +
     '<p class="note ' + (hasTTS() ? 'okc' : 'badc') + '">' + (hasTTS() ? esc(t('voiceOk')) + ' ' + esc(thVoice ? thVoice.name : 'device') : esc(t('voiceNone'))) + '</p>' + (hasTTS() ? '' : '<p class="note">' + esc(t('voiceHelp')) + '</p>') + '</section>';
-  b += '<section class="pref"><h2>' + esc(t('aiSec')) + '</h2>' + (inClaude() ? '<p class="note ' + (AI.sample ? 'okc' : '') + '">' + esc(AI.sample ? t('aiVia') : t('connecting')) + '</p>' : '<p class="note">' + esc(t('inClaudeP')) + '</p><a class="btn line" href="' + claudeLink(null) + '" target="_blank" rel="noopener">' + esc(t('openClaude')) + '</a>') + '</section>';
+  b += '<section class="pref"><h2>' + esc(t('aiSec')) + '</h2>' + (viaServer() ? '<p class="note okc">' + esc(t('aiServer')) + '</p>' : inClaude() ? '<p class="note ' + (AI.sample ? 'okc' : '') + '">' + esc(AI.sample ? t('aiVia') : AI.state === 'pending' ? t('connecting') : t('aiNoView')) + '</p>' : '<p class="note">' + esc(t('inClaudeP')) + '</p><a class="btn line" href="' + claudeLink(null) + '" target="_blank" rel="noopener">' + esc(t('openClaude')) + '</a>') + '</section>';
     (AI.sample ? '' : '<label class="note" for="aik">' + esc(t('aiKey')) + '</label><input id="aik" class="txt" type="password" autocomplete="off" value="' + esc(S.settings.aiKey) + '" placeholder="sk-ant-…"><p class="note">' + esc(t('aiKeyHelp')) + '</p><button class="btn line" data-act="saveKey">' + esc(t('save')) + '</button>') + '</section>';
   b += '<section class="pref"><label class="toggle"><input type="checkbox" data-chk="unlockAll"' + (S.settings.unlockAll ? ' checked' : '') + '> ' + esc(t('unlockAll')) + '</label></section>';
   b += backupSection();
@@ -688,12 +707,24 @@ function backupSection() {
 // ---------- AI conversation ----------
 const AI = { sample:null, dict:null, downloads:null };
 const CLAUDE_URL = 'https://claude.ai/artifact/EYHiAQrKuKrkx8Sd4stqF4';
+// ThaiPath Talk server (Cloudflare Worker + Google Gemini). Empty = not set up yet.
+const TALK_SERVER = (window.THAIPATH_TALK_SERVER || '').replace(/\/+$/, '');
+const viaServer = () => !!TALK_SERVER && !inClaude();
 const capBrowser = () => window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Browser;
 const inClaude = () => !!(window.claude && typeof window.claude.use === 'function');
 const claudeLink = (sc) => CLAUDE_URL + '#talk' + (sc ? '-' + sc.id + '-' + curLevel() : '');
 try { if (window.claude && typeof window.claude.use === 'function') window.claude.use('downloads').then((d) => { AI.downloads = d || null; }).catch(() => {}); } catch (e) { /* not in Claude */ }
-try { if (window.claude && typeof window.claude.use === 'function') window.claude.use('sample').then((s) => { AI.sample = s || null; if (['talk', 'prefs'].includes(route()[0])) render(); }).catch(() => {}); } catch (e) { /* not in Claude */ }
-const aiReady = () => !!AI.sample;
+AI.state = 'pending';
+const aiDone = (st) => { if (AI.state === 'pending') { AI.state = st; if (['talk', 'prefs'].includes(route()[0])) render(); } };
+try {
+  if (window.claude && typeof window.claude.use === 'function') {
+    window.claude.use('sample').then((s) => { AI.sample = s || null; aiDone(s ? 'ready' : 'none'); }, () => aiDone('none'));
+    setTimeout(() => aiDone('none'), 12000);
+  } else AI.state = 'none';
+} catch (e) { AI.state = 'none'; }
+const aiReady = () => !!AI.sample || viaServer();
+const AI_ERR = { not_granted:'aiNotGranted', sampling_disabled:'aiDisabled', session_expired:'aiSignIn', capability_disabled:'aiNoView', not_declared:'aiNoView' };
+function aiErrText(e) { const c = e && e.code; if (c === 'offline') return t('aiOffline'); if (c === 'rate_limited') return t(e.reason === 'usage_limit' ? 'aiLimit' : e.reason === 'daily' ? 'aiDaily' : 'aiBusy'); if (AI_ERR[c]) { if (c !== 'session_expired') AI.blocked = c; return t(AI_ERR[c]); } return t('aiErr'); }
 const TALK = { sc:null, msgs:[], busy:false, err:'' };
 function curLevel() { if (TALK.lvl) return TALK.lvl; const nu = nextUnit(); return nu ? nu.level : 6; }
 function knownWords() {
@@ -717,12 +748,17 @@ function buildPrompt(sc) {
 }
 async function askAI(prompt) {
   if (AI.sample) { const r = await AI.sample(prompt, { cache:false, modelTier:'default' }); return r.text; }
-  if (!S.settings.aiKey) throw { code:'nokey' };
-  const res = await fetch('https://api.anthropic.com/v1/messages', { method:'POST', headers:{ 'content-type':'application/json', 'x-api-key':S.settings.aiKey, 'anthropic-version':'2023-06-01', 'anthropic-dangerous-direct-browser-access':'true' },
-    body:JSON.stringify({ model:'claude-haiku-5-5', max_tokens:700, messages:[{ role:'user', content:prompt }] }) });
-  if (res.status === 429) throw { code:'rate_limited' };
-  if (!res.ok) throw { code:'http' + res.status };
-  const d = await res.json(); return (d.content || []).map((c) => c.text || '').join('');
+  if (viaServer()) {
+    if (navigator.onLine === false) throw { code:'offline' };
+    let res;
+    try { res = await fetch(TALK_SERVER + '/chat', { method:'POST', headers:{ 'content-type':'application/json', 'x-thaipath':'v2' }, body:JSON.stringify({ prompt }) }); }
+    catch (e) { throw { code:'offline' }; }
+    if (res.status === 429) throw { code:'rate_limited', reason:'daily' };
+    if (!res.ok) throw { code:'upstream_error' };
+    const d = await res.json(); if (!d.text) throw { code:'upstream_error' };
+    return d.text;
+  }
+  throw { code:'sampling_disabled' };
 }
 function parseAI(txt) { const a = txt.indexOf('{'), b = txt.lastIndexOf('}'); if (a < 0 || b < a) throw { code:'parse' }; return JSON.parse(txt.slice(a, b + 1)); }
 // ---------- voice input (speech to text) ----------
@@ -801,7 +837,7 @@ async function aiTurn() {
     TALK.msgs.push({ who:'ai', th:String(r.th || ''), ro:String(r.ro || ''), en:String(r.en || ''), tl:String(r.tl || ''), next:Array.isArray(out.next) ? out.next.slice(0, 3) : [] });
     tally(true); save();
     TALK.reply = String(r.th || '');
-  } catch (e) { TALK.err = e && e.code === 'rate_limited' ? t('aiBusy') : t('aiErr'); }
+  } catch (e) { TALK.err = aiErrText(e); }
   TALK.busy = false; render();
   if (TALK.reply) { const x = TALK.reply; TALK.reply = ''; afterReply(x); }
 }
@@ -813,7 +849,7 @@ function claudeCard() {
   return '<div class="offline"><h3>' + esc(t(capBrowser() ? 'panelT' : 'inClaudeT')) + '</h3><p class="note">' + esc(t(capBrowser() ? 'panelP' : 'inClaudeP')) + '</p><a class="btn tea" href="' + claudeLink(null) + '" target="_blank" rel="noopener">' + esc(t('openClaude')) + '</a></div>';
 }
 function viewTalk() {
-  const here = inClaude();
+  const here = inClaude() || viaServer();
   let b = '<section class="ploy"><div class="face" lang="th">พ</div><div><b>' + esc(t('talkTitle')) + '</b><p>' + esc(t('talkSub')) + '</p></div></section>';
   if (!here) b += claudeCard();
   b += '<h2 class="sec">' + esc(t('pickScene')) + '</h2><div class="scen">' + SCENES.map((s) => '<a href="' + (here ? '#talk-' + s.id : claudeLink(s)) + '"' + (here ? '' : ' target="_blank" rel="noopener"') + '><span class="ico" lang="th">' + esc(s.th) + '</span><div><div class="t">' + esc(tx(s.t)) + '</div><div class="d">' + esc(tx(s.d)) + '</div></div><span class="chev">' + ic('chev') + '</span></a>').join('') + '</div>';
@@ -833,9 +869,12 @@ function msgHTML(m, i) {
 function viewChat(id) {
   const parts = String(id).split('-'); const sc = SCENES.find((s) => s.id === parts[0]); if (!sc) return viewTalk();
   if (+parts[1] >= 1 && +parts[1] <= 6) TALK.lvl = +parts[1];
-  if (!inClaude()) return shell(tx(sc.t), claudeCard().replace(claudeLink(null), claudeLink(sc)), { back:'talk' });
+  if (!inClaude() && !viaServer()) return shell(tx(sc.t), claudeCard().replace(claudeLink(null), claudeLink(sc)), { back:'talk' });
   if (TALK.sc !== sc) { TALK.sc = sc; TALK.msgs = []; TALK.err = ''; TALK.busy = false; }
-  if (!aiReady()) return shell(tx(sc.t), '<div class="offline"><h3>' + esc(t('connecting')) + '</h3><p class="note">' + esc(t('connectingP')) + '</p></div>', { back:'talk' });
+  if (!aiReady() || AI.blocked) {
+    const pending = AI.state === 'pending' && !AI.blocked;
+    return shell(tx(sc.t), '<div class="offline" role="status"><h3>' + esc(pending ? t('connecting') : AI.blocked ? t(AI_ERR[AI.blocked]) : t('aiNoView')) + '</h3><p class="note">' + esc(pending ? t('connectingP') : t('aiHowTo')) + '</p></div>', { back:'talk' });
+  }
   if (!TALK.msgs.length && !TALK.busy && !TALK.err) setTimeout(aiTurn, 0);
   const voice = S.settings.talkMode === 'voice', lis = STT.state === 'listening';
   let b = '<div class="vbar"><nav class="seg" style="margin:12px 0 0;flex:none"><a href="#' + 'talk-' + sc.id + '" data-act="tmode" data-v="chat" class="' + (voice ? '' : 'on') + '">' + esc(t('chatMode')) + '</a><a href="#talk-' + sc.id + '" data-act="tmode" data-v="voice" class="' + (voice ? 'on' : '') + '">' + esc(t('voiceMode')) + '</a></nav>' +
@@ -891,6 +930,7 @@ document.addEventListener('click', (e) => {
   if (a === 'tmode') { e.preventDefault(); if (STT.state === 'listening') sttStop(); S.settings.talkMode = el.dataset.v; save(); render(); return; }
   if (a === 'vlang') { S.settings.voiceLang = el.dataset.v; save(); render(); return; }
   if (a === 'saveKey') { const v = (document.getElementById('aik') || {}).value || ''; S.settings.aiKey = v.trim(); save(); toast(t('saved')); render(); return; }
+  if (a === 'accent') { S.settings.accent = el.dataset.v; save(); applyAccent(); render(); return; }
   if (a === 'bkNow') { toast(snapshot('manual') ? t('bkDone') : t('bkFull')); render(); return; }
   if (a === 'bkFile') { saveFile(); return; }
   if (a === 'bkAsk') { BK_CONFIRM = el.dataset.id; render(); return; }
@@ -928,6 +968,7 @@ try { const CA = window.Capacitor && window.Capacitor.Plugins && window.Capacito
 if ('serviceWorker' in navigator && /^https?:/.test(location.protocol) && !window.Capacitor && window.top === window.self) navigator.serviceWorker.register('sw.js').catch(() => {});
 
 window.__TP = { snapshot, autoBackup, applyBackup, lsGet, sumOf, ORDER, ALL, toneOf, toneRule, buildQs, availTypes, startSes, buildPrompt:() => buildPrompt(SCENES[1]), parseAI, roColor };
+applyAccent();
 autoBackup('daily');
 render();
 }

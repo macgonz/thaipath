@@ -49,8 +49,12 @@ def bundle_fonts():
         print('Font bundling skipped (offline?):', e)
         return None
 
+TALK_URL_FILE = os.path.join(ROOT, 'server', 'url.txt')
+TALK_SERVER = open(TALK_URL_FILE).read().strip() if os.path.exists(TALK_URL_FILE) else ''
+
 def page(pwa):
-    h = tpl.replace('/*CSS*/', css).replace('/*DATA*/', data.replace('</script', '<\\/script')).replace('/*APP*/', app.replace('</script', '<\\/script'))
+    cfg = 'window.THAIPATH_TALK_SERVER=' + json.dumps(TALK_SERVER) + ';\n'
+    h = tpl.replace('/*CSS*/', css).replace('/*DATA*/', cfg + '/*DATA*/', 1).replace('/*DATA*/', data.replace('</script', '<\\/script')).replace('/*APP*/', app.replace('</script', '<\\/script'))
     return h.replace('<!--PWA-->', PWA_TAGS if pwa else '')
 
 # fresh output folders

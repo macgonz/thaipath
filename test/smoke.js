@@ -9,7 +9,7 @@ const ctx = {
   localStorage: { getItem: (k) => store[k] || null, setItem: (k, v) => { store[k] = v; } },
   location: { hash: '', protocol: 'file:' }, history: { back() {} },
   navigator: {}, scrollTo() {},
-  document: { getElementById: (id) => (id === 'app' ? html : null), addEventListener: (t, f) => { listeners[t] = f; }, createElement: () => ({ remove() {} }), body: { appendChild() {} } },
+  document: { documentElement: { dataset: {} }, querySelector: () => null, getElementById: (id) => (id === 'app' ? html : null), addEventListener: (t, f) => { listeners[t] = f; }, createElement: () => ({ remove() {} }), body: { appendChild() {} } },
 };
 ctx.window = ctx; ctx.addEventListener = (t, f) => { listeners['w' + t] = f; };
 vm.createContext(ctx);
