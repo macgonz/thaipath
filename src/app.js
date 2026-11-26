@@ -974,7 +974,12 @@ document.addEventListener('change', (e) => { if (e.target.id === 'bkin') { openF
 window.addEventListener('hashchange', () => { if (route()[0] !== 'talk' || !route()[1]) { if (STT.state === 'listening') sttStop(); TALK.speaking = false; } });
 
 try { const CA = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App; if (CA) CA.addListener('backButton', () => { if (location.hash && location.hash !== '#home') history.back(); else CA.exitApp(); }); } catch (e) { /* ignore */ }
-if ('serviceWorker' in navigator && /^https?:/.test(location.protocol) && !window.Capacitor && window.top === window.self) navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator && /^https?:/.test(location.protocol) && !window.Capacitor && window.top === window.self) {
+  const hadSW = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('sw.js', { updateViaCache:'none' }).then((reg) => { reg.update().catch(() => {}); }).catch(() => {});
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadSW && !reloaded) { reloaded = true; location.reload(); } });
+}
 
 window.__TP = { snapshot, autoBackup, applyBackup, lsGet, sumOf, ORDER, ALL, toneOf, toneRule, buildQs, availTypes, startSes, buildPrompt:() => buildPrompt(SCENES[1]), parseAI, roColor };
 applyAccent();

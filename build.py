@@ -11,7 +11,10 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, 'src')
 WWW = os.path.join(ROOT, 'www')
 DIST = os.path.join(ROOT, 'dist')
-VERSION = '2.1.0'
+VERSION = '2.2.0'
+# A unique stamp per build, so phones notice every update.
+import time
+BUILD = (os.environ.get('GITHUB_SHA') or str(int(time.time())))[:10]
 
 def read(p):
     with open(os.path.join(SRC, p), encoding='utf-8') as f:
@@ -94,14 +97,23 @@ with open(os.path.join(WWW, 'manifest.webmanifest'), 'w', encoding='utf-8') as f
     json.dump(manifest, f, ensure_ascii=False, indent=2)
 
 # ---- service worker (cache-first, fully offline after first visit) ----
-sw = (f"""const CACHE = 'thaipath-{VERSION}';
+sw = (f"""// ThaiPath offline helper. Build {VERSION}-{BUILD}
+const CACHE = 'thaipath-{VERSION}-{BUILD}';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'].concat(%s);
 self.addEventListener('install', e => {{ e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting())); }});
 self.addEventListener('activate', e => {{ e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); }});
 self.addEventListener('fetch', e => {{
-  if (e.request.method !== 'GET') return;
-  e.respondWith(caches.match(e.request, {{ ignoreSearch: true }}).then(r => r || fetch(e.request).then(res => {{
-    const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); return res;
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const page = req.mode === 'navigate' || /\/(index\.html)?$/.test(new URL(req.url).pathname);
+  if (page) {{
+    // The app page: always try the internet first so updates show at once; use the saved copy when offline.
+    e.respondWith(fetch(req, {{ cache: 'no-store' }}).then(res => {{ const copy = res.clone(); caches.open(CACHE).then(c => c.put('./index.html', copy)); return res; }})
+      .catch(() => caches.match('./index.html')));
+    return;
+  }}
+  e.respondWith(caches.match(req, {{ ignoreSearch: true }}).then(r => r || fetch(req).then(res => {{
+    const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); return res;
   }}).catch(() => caches.match('./index.html'))));
 }});
 """) % json.dumps((['./fonts/fonts.css'] + ['./' + x for x in FONT_FILES]) if FONT_FILES else [])
