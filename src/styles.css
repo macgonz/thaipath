@@ -302,3 +302,42 @@ textarea.txt{min-height:72px;font:13px/1.4 ui-monospace,Menlo,monospace}
 .micsm.listening{background:var(--ink);color:var(--paper);box-shadow:0 0 0 4px color-mix(in srgb,var(--tea) 45%,transparent)}
 .sugg.center{justify-content:flex-start;max-width:100%}
 .chat.slim .bub .thw{font-size:19px}
+
+/* backup & restore */
+.bkstat{margin:0 0 14px;display:grid;gap:10px}
+.bkstat div{display:grid;gap:1px}
+.bkstat dt{font-size:13.5px;color:var(--soft)}
+.bkstat dd{margin:0;font-weight:600}
+.bkstat dd span{display:block;font-weight:400;font-size:13.5px;color:var(--soft)}
+.bkstat dd.warn{font-weight:500;color:var(--lotus-ink);background:var(--lotus);padding:8px 12px;border-radius:10px;font-size:14.5px}
+.bkbtns{display:flex;flex-wrap:wrap;gap:8px}
+.bkbtns .btn{flex:1 1 150px;cursor:pointer}
+.bkh{font-size:15px;margin:22px 0 4px}
+.snaps{list-style:none;margin:6px 0 8px;padding:0;border-top:1px solid var(--line)}
+.snaps li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.snaps .sm{flex:1;display:grid;font-size:13.5px;color:var(--soft)}
+.snaps .sm b{font-size:15px;color:var(--ink);font-weight:600}
+.btn.sm2{min-height:40px;padding:0 14px;font-size:14px}
+.sure{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--wash);padding:10px 12px;border-radius:12px}
+.sure p{flex-basis:100%;margin:0 0 2px;font-size:14.5px}
+.sure .btn{min-height:42px;font-size:14.5px}
+.bklog{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.bklog summary{cursor:pointer;font-weight:600;padding:6px 0;min-height:32px}
+.bklog ol{list-style:none;margin:6px 0 0;padding:0;max-height:340px;overflow:auto}
+.bklog li{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.bklog time{color:var(--soft);white-space:nowrap;font-size:13px}
+.bklog em{display:block;font-style:normal;color:var(--soft);font-size:13px}
+.bklog li.bad span{color:var(--bad)}
+@media(max-width:420px){.bklog li{grid-template-columns:1fr}}
+
+/* practise by voice in Claude */
+.vcard{display:flex;align-items:center;gap:14px;margin:18px 0 0;padding:16px;border-radius:18px;background:var(--wash)}
+.vcard>svg{width:28px;height:28px;color:var(--tea-deep)}
+.vcard b{display:block}.vcard span{font-size:14px;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips .pill{font-size:14px;padding:9px 12px}
+.steps{list-style:none;counter-reset:s;margin:22px 0 10px;padding:0}
+.steps li{counter-increment:s;display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-weight:700;font-size:14px}
+.steps .note{margin:2px 0 10px}
+.steps b{font-size:16.5px}

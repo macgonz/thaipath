@@ -12,7 +12,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, 'src')
 WWW = os.path.join(ROOT, 'www')
 DIST = os.path.join(ROOT, 'dist')
-VERSION = '2.0.0'
+VERSION = '2.1.0'
 
 def read(p):
     with open(os.path.join(SRC, p), encoding='utf-8') as f:

@@ -40,12 +40,12 @@ s: `พระมหากษัตริย์·เสด็จ·ไป·เช�
 n: { en: [
 'Formal Thai builds words from **Pali/Sanskrit** parts, like English uses Latin and Greek. Learn the parts and you can guess thousands of words.',
 '**-ศาสตร์** (-sàat) = science or -ology. **-ภาพ** (-pâap) = state or -ity. **-กรรม** (-gam) = activity or -ery. **มหา-** = great.',
-'Tagalog shares some of these Sanskrit roots: [[ครู|kruu]] = **guro**, [[ทุกข์|túk]] (suffering) ≈ **dukha**, [[กรรม|gam]] = **karma**, [[ภาษา|paa-sǎa]] ≈ Malay **bahasa**.',
+'Filipino shares some of these Sanskrit roots: [[ครู|kruu]] = **guro**, [[ทุกข์|túk]] (suffering) ≈ **dukha**, [[กรรม|gam]] = **karma**, [[ภาษา|paa-sǎa]] ≈ Malay **bahasa**.',
 'Spelling note: these words keep their original letters, so they often contain rare consonants (ษ ศ ฐ ณ ธ ภ) and silent ์.'
 ], tl: [
 'Bumubuo ang pormal na Thai ng salita mula sa bahaging **Pali/Sanskrit**, gaya ng Latin at Griyego sa Ingles. Alamin ang mga bahagi at mahuhulaan mo ang libu-libong salita.',
 '**-ศาสตร์** (-sàat) = agham o -lohiya. **-ภาพ** (-pâap) = kalagayan. **-กรรม** (-gam) = gawain. **มหา-** = dakila.',
-'May kaparehong ugat na Sanskrit ang Tagalog: [[ครู|kruu]] = **guro**, [[ทุกข์|túk]] (pagdurusa) ≈ **dukha**, [[กรรม|gam]] = **karma**, [[ภาษา|paa-sǎa]] ≈ Malay na **bahasa**.',
+'May kaparehong ugat na Sanskrit ang Filipino: [[ครู|kruu]] = **guro**, [[ทุกข์|túk]] (pagdurusa) ≈ **dukha**, [[กรรม|gam]] = **karma**, [[ภาษา|paa-sǎa]] ≈ Malay na **bahasa**.',
 'Tala sa baybay: pinananatili ng mga salitang ito ang orihinal na titik, kaya madalas may bihirang katinig (ษ ศ ฐ ณ ธ ภ) at tahimik na ์.'
 ] },
 v: `วิทยาศาสตร์|wít-tá-yaa-sàat|science|agham

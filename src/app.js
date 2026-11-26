@@ -20,28 +20,43 @@ const T = {
     tryAgain:'Try again', backUnit:'Back to the lesson', nextUnit:'Next unit', home:'Home', drills:'Drills',
     due:'cards to review', reviewNow:'Review now', noDue:'Nothing to review right now.', reviewExtra:'Practise anyway', deckEmpty:'Your deck is empty. Finish a practice or quiz to add words.',
     showAnswer:'Show answer', again:'Again', hard:'Hard', good:'Good', easy:'Easy', reviewDone:'Review finished', inDeck:'in deck', mastered:'mastered', boxes:'Cards by memory strength',
-    searchPh:'Search in Thai, English or Tagalog', results:'results',
+    searchPh:'Search in Thai, English or Filipino', results:'results',
     streak:'day streak', streakS:'days', wordsLearned:'words in deck', accuracy:'accuracy', unitsDone:'units done', today:'answers today', seeProgress:'Progress', last28:'Last 4 weeks',
-    teachLang:'Teaching language', langEn:'English', langTl:'Tagalog', langBoth:'Both',
+    teachLang:'Teaching language', langEn:'English', langTl:'Filipino', langBoth:'Both',
     roman:'Romanization', roman_auto:'Auto: shown in Levels 1–2, then tap to show', roman_always:'Always show', roman_hidden:'Hide until tapped',
     speed:'Speech speed', testVoice:'Test the Thai voice', voiceOk:'Thai voice found:', voiceNone:'No Thai voice on this device yet.',
     voiceHelp:'iPhone/iPad: Settings › Accessibility › Spoken Content › Voices › Thai › download “Kanya”. Android: Settings › Languages › Text-to-speech › Google › Install voice data › Thai.',
     unlockAll:'Open all units (for teachers and review)', sync:'Move progress to another device', syncHelp:'Copy the code here, then paste it into Import on the other device.',
     exportBtn:'Copy progress code', importBtn:'Import', importPh:'Paste a progress code', imported:'Progress imported', badCode:'That code isn’t valid. Copy it again and paste the whole thing.', copied:'Copied', reset:'Delete all progress', resetConfirm:'Delete all progress on this device? Tap again to confirm.',
-    welcome:'Learn Thai, one sound at a time', welcomeSub:'From your first สวัสดี to reading the news. Lessons work offline; conversation practice uses the internet.', chooseLang:'Explain lessons in',
-    readTl:'Basahin sa Tagalog', readEn:'Read in English', consonants:'Consonants', vowels:'Vowels', toneRules:'Tone rules',
+    welcome:'Learn Thai, one sound at a time', welcomeSub:'From your first สวัสดี to reading the news. Lessons work offline; conversation practice runs in Claude.', chooseLang:'Explain lessons in',
+    readTl:'Basahin sa Filipino', readEn:'Read in English', consonants:'Consonants', vowels:'Vowels', toneRules:'Tone rules',
     clsDrill:'Consonant classes', ruleDrill:'Tone rules', drillDesc:'10 quick questions',
     rulesIntro:'A syllable’s tone comes from three things: the class of its first consonant, whether it is live or dead, and its tone mark.', liveH:'Live', deadSH:'Dead, short', deadLH:'Dead, long', examples:'Tap to hear',
     yourPath:'Your path', wordToday:'From your current unit', toneKey:'Colours show the tone of each syllable',
     install:'Install on your device', installText:'iPhone/iPad in Safari: Share › Add to Home Screen. Android in Chrome: menu › Install app.',
     // talk
-    talkTitle:'Talk with Ploy', talkSub:'Ploy is a friendly Bangkok local. She speaks at your level, corrects you gently and suggests what to say next. Needs internet.',
+    talkTitle:'Talk with Ploy', talkSub:'Ploy is a friendly Bangkok local. She speaks at your level, corrects you gently and suggests what to say next. Chat or speak.',
     pickScene:'Choose a situation', typeHere:'Type in Thai or English', send:'Send', showMeaning:'Meaning', listen:'Listen',
     tryThis:'More natural:', looksGood:'Natural Thai. Nice.', newTopic:'New situation', thinking:'Ploy is typing',
     aiOff:'Conversation needs internet and an AI connection', aiOffText:'Add an Anthropic API key in Settings › AI conversation. Lessons, review and the dictionary keep working offline.', openPrefs:'Open settings',
     aiErr:'Ploy didn’t answer. Check your connection, then send again.', aiBusy:'Too many messages at once. Wait a moment, then send again.',
     aiSec:'AI conversation', aiKey:'Anthropic API key', aiKeyHelp:'Stored only on this device and sent only to Anthropic. Create one at console.anthropic.com.', aiVia:'Connected through Claude', aiNone:'Not connected', save:'Save', saved:'Saved',
     levelNow:'Speaking at level {n}',
+    pvShort:'Voice practice', pvTitle:'Practise by voice in the Claude app', pvSub:'Hands-free spoken practice using Claude’s own voice mode', pvLead:'Have a spoken conversation with Ploy using Claude’s voice mode. ThaiPath prepares the instructions for your level and situation; you paste them into a new Claude chat.',
+    pv1:'Copy Ploy’s instructions', pv1n:'Set for level {n} and the situation you picked.', pvCopy:'Copy instructions', pvCopied:'Copied', pvManual:'Copy didn’t work. The text is selected below; copy it by hand.',
+    pv2:'Open a new chat in Claude', pv2n:'Use the Claude app on your phone for the best voice.', pvOpen:'Open Claude',
+    pv3:'Paste and send', pv3n:'Ploy greets you in Thai.', pv4:'Turn on voice mode', pv4n:'Tap the voice button beside the message box and answer out loud. Say “slower” any time, or “stop” to get 3 phrases to practise.', pvSee:'See the instructions',
+    inClaudeT:'Talk with Ploy opens in Claude', inClaudeP:'Conversation practice runs through your Claude account, so it opens in the Claude app or claude.ai. It needs internet. Lessons, review and the word list here work offline.', openClaude:'Open Talk in Claude',
+    connecting:'Connecting to Claude…', connectingP:'If this doesn’t change in a few seconds, reload the page.',
+    bkTitle:'Backup and restore', bkLast:'Last backup', bkNever:'No backups yet', bkFileLast:'Last saved to a file', bkFileNever:'Never. Save a backup file to keep your progress if you uninstall the app or change phones.',
+    bkNow:'Back up now', bkFile:'Save backup file', bkOpen:'Restore from file', bkAuto:'Automatic backups: daily, and after every passed quiz or level test',
+    bkSnaps:'Backups on this device', bkSnapsNote:'Kept on this phone only. The newest 20 are kept.', bkRestore:'Restore', bkSure:'Replace your current progress with this backup?', bkYes:'Yes, restore', bkCancel:'Cancel',
+    bkMore:'Show all {n}', bkLog:'Backup log', bkLogEmpty:'Nothing logged yet.', bkCode:'Copy progress as a text code', bkCodeHelp:'Paste the code into Import on another device.',
+    bkDone:'Backup saved', bkRestored:'Progress restored', bkFileSaved:'Backup file saved', bkFileFail:'Backup file wasn’t saved. Try again, or copy the text code instead.', bkBadFile:'That file isn’t a ThaiPath backup. Choose a file named ThaiPath-backup-….json.',
+    bkFull:'Backup failed: this device’s storage for the app is full. Save a backup file instead.',
+    r_daily:'Automatic daily backup', r_quiz:'Automatic backup after a passed quiz', r_test:'Automatic backup after a passed level test', r_manual:'Manual backup', r_before_restore:'Safety backup before restoring', r_before_import:'Safety backup before importing', r_before_reset:'Safety backup before deleting progress',
+    e_restore:'Restored progress from the backup of {d}', e_file:'Saved backup file {f}', e_filefail:'Backup file not saved', e_importfile:'Imported progress from file {f}', e_importcode:'Imported progress from a text code', e_reset:'Deleted all progress', e_fail:'Backup failed: storage full',
+    sumWords:'{w} words', sumUnits:'{u} units done',
     chatMode:'Chat', voiceMode:'Voice', tapSpeak:'Tap the mic and speak', listening:'Listening… tap to send', speaking:'Ploy is speaking. Tap to interrupt',
     handsFree:'Hands-free: listen again after Ploy speaks', speakIn:'I’ll speak', noMic:'Voice input isn’t available in this view. It works in the installed app: Chrome on Android, Safari on iPhone and iPad, or Chrome on a computer.',
     micDenied:'Microphone access was refused. Allow it in your browser or phone settings, then tap the mic again.', notHeard:'Didn’t catch that. Tap the mic and try again.', dictate:'Speak instead of typing'
@@ -62,27 +77,42 @@ const T = {
     tryAgain:'Subukan muli', backUnit:'Bumalik sa aralin', nextUnit:'Susunod na yunit', home:'Home', drills:'Drill',
     due:'kard na irerepaso', reviewNow:'Magrepaso', noDue:'Wala pang irerepaso.', reviewExtra:'Magsanay pa rin', deckEmpty:'Wala pang laman ang deck mo. Tapusin ang isang pagsasanay o pagsusulit para madagdagan.',
     showAnswer:'Ipakita ang sagot', again:'Ulitin', hard:'Mahirap', good:'Ayos', easy:'Madali', reviewDone:'Tapos ang repaso', inDeck:'sa deck', mastered:'kabisado', boxes:'Mga kard ayon sa tibay ng alaala',
-    searchPh:'Maghanap sa Thai, Ingles o Tagalog', results:'resulta',
+    searchPh:'Maghanap sa Thai, Ingles o Filipino', results:'resulta',
     streak:'araw na sunod-sunod', streakS:'araw', wordsLearned:'salita sa deck', accuracy:'katumpakan', unitsDone:'tapos na yunit', today:'sagot ngayon', seeProgress:'Progreso', last28:'Huling 4 na linggo',
-    teachLang:'Wika ng pagtuturo', langEn:'English', langTl:'Tagalog', langBoth:'Pareho',
+    teachLang:'Wika ng pagtuturo', langEn:'English', langTl:'Filipino', langBoth:'Pareho',
     roman:'Romanisasyon', roman_auto:'Auto: makikita sa Antas 1–2, tapos pindutin para makita', roman_always:'Laging ipakita', roman_hidden:'Itago hanggang pindutin',
     speed:'Bilis ng boses', testVoice:'Subukan ang boses na Thai', voiceOk:'May boses na Thai:', voiceNone:'Wala pang boses na Thai sa device na ito.',
     voiceHelp:'iPhone/iPad: Settings › Accessibility › Spoken Content › Voices › Thai › i-download ang “Kanya”. Android: Settings › Languages › Text-to-speech › Google › Install voice data › Thai.',
     unlockAll:'Buksan lahat ng yunit (para sa guro at repaso)', sync:'Ilipat ang progreso sa ibang device', syncHelp:'Kopyahin ang code dito, tapos i-paste sa Import sa kabilang device.',
     exportBtn:'Kopyahin ang progress code', importBtn:'I-import', importPh:'I-paste ang progress code', imported:'Na-import ang progreso', badCode:'Hindi tama ang code. Kopyahin ulit at i-paste nang buo.', copied:'Nakopya', reset:'Burahin lahat ng progreso', resetConfirm:'Burahin lahat ng progreso sa device na ito? Pindutin ulit para kumpirmahin.',
     welcome:'Matuto ng Thai, isang tunog sa bawat hakbang', welcomeSub:'Mula sa unang สวัสดี hanggang sa pagbabasa ng balita. Gumagana offline ang mga aralin; kailangan ng internet ang pakikipag-usap.', chooseLang:'Ipaliwanag ang aralin sa',
-    readTl:'Basahin sa Tagalog', readEn:'Read in English', consonants:'Katinig', vowels:'Patinig', toneRules:'Tuntunin ng tono',
+    readTl:'Basahin sa Filipino', readEn:'Read in English', consonants:'Katinig', vowels:'Patinig', toneRules:'Tuntunin ng tono',
     clsDrill:'Klase ng katinig', ruleDrill:'Tuntunin ng tono', drillDesc:'10 mabilis na tanong',
     rulesIntro:'Ang tono ng pantig ay galing sa tatlong bagay: ang klase ng unang katinig, kung buhay o patay ito, at ang tone mark.', liveH:'Buhay', deadSH:'Patay, maikli', deadLH:'Patay, mahaba', examples:'Pindutin para marinig',
     yourPath:'Ang landas mo', wordToday:'Mula sa kasalukuyang yunit', toneKey:'Ipinapakita ng kulay ang tono ng bawat pantig',
     install:'I-install sa device', installText:'iPhone/iPad sa Safari: Share › Add to Home Screen. Android sa Chrome: menu › Install app.',
-    talkTitle:'Makipag-usap kay Ploy', talkSub:'Si Ploy ay magiliw na taga-Bangkok. Nagsasalita siya ayon sa antas mo, itinatama ka nang malumanay, at nagmumungkahi ng susunod mong sasabihin. Kailangan ng internet.',
+    talkTitle:'Makipag-usap kay Ploy', talkSub:'Si Ploy ay magiliw na taga-Bangkok. Nagsasalita siya ayon sa antas mo, itinatama ka nang malumanay, at nagmumungkahi ng susunod mong sasabihin. Mag-chat o magsalita.',
     pickScene:'Pumili ng sitwasyon', typeHere:'Mag-type sa Thai o Ingles', send:'Ipadala', showMeaning:'Kahulugan', listen:'Pakinggan',
     tryThis:'Mas natural:', looksGood:'Natural na Thai. Galing.', newTopic:'Bagong sitwasyon', thinking:'Nagta-type si Ploy',
     aiOff:'Kailangan ng internet at AI connection para makipag-usap', aiOffText:'Maglagay ng Anthropic API key sa Settings › AI conversation. Gumagana pa rin offline ang aralin, repaso at diksiyonaryo.', openPrefs:'Buksan ang settings',
     aiErr:'Hindi sumagot si Ploy. Tingnan ang koneksyon, tapos ipadala ulit.', aiBusy:'Masyadong maraming mensahe. Maghintay sandali, tapos ipadala ulit.',
     aiSec:'AI conversation', aiKey:'Anthropic API key', aiKeyHelp:'Sa device na ito lang nakatago at sa Anthropic lang ipinapadala. Gumawa nito sa console.anthropic.com.', aiVia:'Konektado sa pamamagitan ng Claude', aiNone:'Hindi konektado', save:'I-save', saved:'Na-save',
     levelNow:'Nagsasalita sa antas {n}',
+    pvShort:'Pagsasanay sa boses', pvTitle:'Magsanay magsalita sa Claude app', pvSub:'Pagsasanay na hands-free gamit ang voice mode ng Claude', pvLead:'Makipag-usap nang pasalita kay Ploy gamit ang voice mode ng Claude. Inihahanda ng ThaiPath ang mga instruksyon ayon sa antas at sitwasyon mo; i-paste mo lang sa bagong chat sa Claude.',
+    pv1:'Kopyahin ang instruksyon para kay Ploy', pv1n:'Nakatakda sa antas {n} at sa sitwasyong pinili mo.', pvCopy:'Kopyahin ang instruksyon', pvCopied:'Nakopya', pvManual:'Hindi gumana ang pagkopya. Naka-select ang teksto sa ibaba; kopyahin ito nang mano-mano.',
+    pv2:'Magbukas ng bagong chat sa Claude', pv2n:'Gamitin ang Claude app sa telepono para sa pinakamagandang boses.', pvOpen:'Buksan ang Claude',
+    pv3:'I-paste at ipadala', pv3n:'Babatiin ka ni Ploy sa Thai.', pv4:'I-on ang voice mode', pv4n:'Pindutin ang voice button sa tabi ng message box at sumagot nang malakas. Sabihin ang “slower” anumang oras, o “stop” para makakuha ng 3 pariralang dapat sanayin.', pvSee:'Tingnan ang instruksyon',
+    inClaudeT:'Bubukas sa Claude ang pakikipag-usap kay Ploy', inClaudeP:'Gumagamit ng Claude account mo ang pagsasanay sa pakikipag-usap, kaya bubukas ito sa Claude app o claude.ai. Kailangan ng internet. Gumagana offline dito ang mga aralin, repaso at listahan ng salita.', openClaude:'Buksan ang Talk sa Claude',
+    connecting:'Kumokonekta sa Claude…', connectingP:'Kung hindi ito magbago sa ilang segundo, i-reload ang page.',
+    bkTitle:'Backup at restore', bkLast:'Huling backup', bkNever:'Wala pang backup', bkFileLast:'Huling na-save sa file', bkFileNever:'Hindi pa. Mag-save ng backup file para hindi mawala ang progreso kapag in-uninstall ang app o nagpalit ng telepono.',
+    bkNow:'Mag-backup ngayon', bkFile:'I-save ang backup file', bkOpen:'I-restore mula sa file', bkAuto:'Awtomatikong backup: araw-araw, at tuwing pumasa sa pagsusulit o level test',
+    bkSnaps:'Mga backup sa device na ito', bkSnapsNote:'Nasa teleponong ito lang. Itinatago ang 20 pinakabago.', bkRestore:'I-restore', bkSure:'Palitan ang kasalukuyang progreso ng backup na ito?', bkYes:'Oo, i-restore', bkCancel:'Kanselahin',
+    bkMore:'Ipakita lahat ({n})', bkLog:'Log ng backup', bkLogEmpty:'Wala pang naka-log.', bkCode:'Kopyahin ang progreso bilang text code', bkCodeHelp:'I-paste ang code sa Import sa ibang device.',
+    bkDone:'Na-save ang backup', bkRestored:'Na-restore ang progreso', bkFileSaved:'Na-save ang backup file', bkFileFail:'Hindi na-save ang backup file. Subukan ulit, o kopyahin na lang ang text code.', bkBadFile:'Hindi ThaiPath backup ang file na iyan. Pumili ng file na ThaiPath-backup-….json.',
+    bkFull:'Hindi nag-backup: puno na ang storage ng app sa device na ito. Mag-save na lang ng backup file.',
+    r_daily:'Awtomatikong backup araw-araw', r_quiz:'Awtomatikong backup pagkatapos pumasa sa pagsusulit', r_test:'Awtomatikong backup pagkatapos pumasa sa level test', r_manual:'Manwal na backup', r_before_restore:'Pangkaligtasang backup bago mag-restore', r_before_import:'Pangkaligtasang backup bago mag-import', r_before_reset:'Pangkaligtasang backup bago burahin ang progreso',
+    e_restore:'Na-restore ang progreso mula sa backup noong {d}', e_file:'Na-save ang backup file {f}', e_filefail:'Hindi na-save ang backup file', e_importfile:'Na-import ang progreso mula sa file {f}', e_importcode:'Na-import ang progreso mula sa text code', e_reset:'Binura lahat ng progreso', e_fail:'Hindi nag-backup: puno ang storage',
+    sumWords:'{w} salita', sumUnits:'{u} tapos na yunit',
     chatMode:'Chat', voiceMode:'Boses', tapSpeak:'Pindutin ang mic at magsalita', listening:'Nakikinig… pindutin para ipadala', speaking:'Nagsasalita si Ploy. Pindutin para sumingit',
     handsFree:'Hands-free: makinig ulit pagkatapos magsalita ni Ploy', speakIn:'Magsasalita ako sa', noMic:'Hindi magagamit ang boses dito. Gumagana ito sa naka-install na app: Chrome sa Android, Safari sa iPhone at iPad, o Chrome sa computer.',
     micDenied:'Hindi pinayagan ang mikropono. Payagan ito sa settings ng browser o telepono, tapos pindutin ulit ang mic.', notHeard:'Hindi kita narinig. Pindutin ang mic at subukan ulit.', dictate:'Magsalita sa halip na mag-type'
@@ -113,7 +143,7 @@ LEVELS.forEach((lv) => {
 
 // ---------- state ----------
 const SKEY = 'thaipath.v1';
-const DEF = () => ({ settings:{ lang:'en', roman:'auto', rate:0.8, unlockAll:false, onboarded:false, aiKey:'', talkMode:'chat', voiceLang:'th', handsFree:true }, units:{}, srs:{}, tested:{}, stats:{ days:{}, ok:0, n:0 } });
+const DEF = () => ({ settings:{ lang:'en', roman:'auto', rate:0.8, unlockAll:false, onboarded:false, aiKey:'', talkMode:'chat', voiceLang:'th', handsFree:true, autoBackup:true }, units:{}, srs:{}, tested:{}, stats:{ days:{}, ok:0, n:0 } });
 let S = DEF();
 try { const raw = localStorage.getItem(SKEY); if (raw) S = Object.assign(DEF(), JSON.parse(raw)); S.settings = Object.assign(DEF().settings, S.settings); } catch (e) { /* storage unavailable */ }
 const save = () => { try { localStorage.setItem(SKEY, JSON.stringify(S)); } catch (e) { /* ignore */ } };
@@ -221,6 +251,71 @@ function grade(it, ok) {
 }
 function streak() { let n = 0; const d = new Date(); if (!S.stats.days[dkey(d)]) d.setDate(d.getDate() - 1); while (S.stats.days[dkey(d)]) { n++; d.setDate(d.getDate() - 1); } return n; }
 
+// ---------- backups ----------
+const BKEY = 'thaipath.backups', LKEY = 'thaipath.backuplog', MAXSNAP = 20;
+const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
+const cleanState = () => { const c = JSON.parse(JSON.stringify(S)); c.settings.aiKey = ''; return c; };
+const sumOf = (st) => ({ w:Object.keys(st.srs || {}).filter((k) => KEY[k]).length, u:ORDER.filter((u) => ((st.units || {})[u.id] && st.units[u.id].done) || (st.tested || {})[u.level]).length });
+const sumText = (m) => (m.w === 1 && L() === 'en' ? '1 word' : t('sumWords', { w:m.w })) + ', ' + (m.u === 1 && L() === 'en' ? '1 unit done' : t('sumUnits', { u:m.u }));
+const when = (ms) => { try { return new Date(ms).toLocaleString(L() === 'tl' ? 'fil-PH' : 'en-GB', { day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' }); } catch (e) { return new Date(ms).toISOString().slice(0, 16).replace('T', ' '); } };
+function logEvent(type, d) { const log = lsGet(LKEY, []); log.unshift(Object.assign({ t:Date.now(), type }, d || {})); lsSet(LKEY, log.slice(0, 80)); }
+function snapshot(reason) {
+  const snaps = lsGet(BKEY, []), data = cleanState(), sum = sumOf(data);
+  snaps.unshift({ id:Date.now().toString(36) + Math.random().toString(36).slice(2, 5), t:Date.now(), reason, sum, data });
+  while (snaps.length > MAXSNAP) snaps.pop();
+  let ok = lsSet(BKEY, snaps);
+  while (!ok && snaps.length > 2) { snaps.pop(); ok = lsSet(BKEY, snaps); }
+  logEvent(ok ? 'backup' : 'fail', { reason, sum });
+  return ok;
+}
+function autoBackup(reason) {
+  if (S.settings.autoBackup === false || !S.settings.onboarded) return;
+  const last = lsGet(BKEY, [])[0];
+  if (reason === 'daily') {
+    if (last && Date.now() - last.t < DAY) return;
+    if (last && JSON.stringify(last.data) === JSON.stringify(cleanState())) return; // nothing changed since the last one
+    if (!Object.keys(S.srs).length && !Object.keys(S.units).length) return; // brand-new learner
+  }
+  snapshot(reason);
+}
+function applyBackup(data) {
+  const key = S.settings.aiKey;
+  S = Object.assign(DEF(), data); S.settings = Object.assign(DEF().settings, data.settings || {}, { onboarded:true, aiKey:key }); save(); DICT = null;
+}
+const validState = (o) => o && typeof o === 'object' && o.settings && o.srs && o.units;
+const fileName = () => 'ThaiPath-backup-' + today() + '.json';
+async function saveFile() {
+  const data = cleanState(), f = fileName();
+  const body = JSON.stringify({ app:'ThaiPath', version:2, saved:new Date().toISOString(), summary:sumOf(data), data }, null, 1);
+  const ok = () => { lsSet('thaipath.lastfile', Date.now()); logEvent('file', { f, sum:sumOf(data) }); toast(t('bkFileSaved')); render(); };
+  const bad = () => { logEvent('filefail'); toast(t('bkFileFail')); render(); };
+  try {
+    const C = window.Capacitor && window.Capacitor.Plugins;
+    if (C && C.Filesystem && C.Share) {
+      const w = await C.Filesystem.writeFile({ path:f, data:body, directory:'CACHE', encoding:'utf8' });
+      await C.Share.share({ title:f, url:w.uri, dialogTitle:t('bkFile') }); ok(); return;
+    }
+    if (AI.downloads) { await AI.downloads.save({ filename:f, data:body }); ok(); return; }
+    const file = typeof File === 'function' ? new File([body], f, { type:'application/json' }) : null;
+    if (file && navigator.canShare && navigator.canShare({ files:[file] }) && /Android|iPhone|iPad/i.test(navigator.userAgent)) { await navigator.share({ files:[file], title:f }); ok(); return; }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([body], { type:'application/json' })); a.download = f; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); ok();
+  } catch (e) { if (e && e.name === 'AbortError') return; bad(); }
+}
+function openFile(file) {
+  if (!file) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const o = JSON.parse(String(r.result)); const data = o && o.data && validState(o.data) ? o.data : validState(o) ? o : null;
+      if (!data) throw 0;
+      snapshot('before_import'); applyBackup(data); logEvent('importfile', { f:file.name, sum:sumOf(data) }); toast(t('bkRestored')); render();
+    } catch (e) { toast(t('bkBadFile')); }
+  };
+  r.onerror = () => toast(t('bkBadFile'));
+  r.readAsText(file);
+}
+
 // ---------- routing (plain #names: #unit-1-2, #run-quiz-1-2, #talk-market) ----------
 const app = document.getElementById('app');
 function route() {
@@ -262,6 +357,7 @@ function render() {
     case 'progress': html = viewProgress(); break;
     case 'prefs': html = viewPrefs(); break;
     case 'talk': html = r[1] ? viewChat(r[1]) : viewTalk(); break;
+    case 'voice': html = viewVoiceApp(r[1]); break;
     default: html = viewHome();
   }
   app.innerHTML = html;
@@ -274,7 +370,7 @@ function render() {
 function viewWelcome() {
   return '<main class="welcome"><div class="hello" lang="th">สวัสดี</div><div class="ro" style="font-size:18px">' + roColor('sà-wàt-dii') + '</div><h1>' + esc(t('welcome')) + '</h1><p>' + esc(t('welcomeSub')) + '</p>' +
     '<p style="color:var(--ink);font-weight:600;margin-top:26px">' + esc(t('chooseLang')) + '</p><div class="stack">' +
-    '<button class="btn tea" data-act="onboard" data-v="en">English</button><button class="btn" data-act="onboard" data-v="tl">Tagalog</button><button class="btn line" data-act="onboard" data-v="both">English + Tagalog</button></div></main>';
+    '<button class="btn tea" data-act="onboard" data-v="en">English</button><button class="btn" data-act="onboard" data-v="tl">Filipino</button><button class="btn line" data-act="onboard" data-v="both">English + Filipino</button></div></main>';
 }
 
 const ring = (pct, label) => { const C = 2 * Math.PI * 20; return '<span class="ring"><svg viewBox="0 0 48 48"><circle class="bg" cx="24" cy="24" r="20"/><circle class="fg" cx="24" cy="24" r="20" stroke-dasharray="' + (C * pct / 100).toFixed(1) + ' ' + C.toFixed(1) + '"/></svg><span>' + label + '</span></span>'; };
@@ -451,10 +547,11 @@ function viewResult() {
   let msg = '', btns = '';
   if (!s.saved) {
     s.saved = true;
-    if (s.mode === 'quiz') { const u = UNIT[s.id]; const st = S.units[u.id] = S.units[u.id] || {}; st.best = Math.max(st.best || 0, pct); if (pct >= need) { st.done = true; addToDeck(u.items); } }
+    if (s.mode === 'quiz') { const u = UNIT[s.id]; const st = S.units[u.id] = S.units[u.id] || {}; st.best = Math.max(st.best || 0, pct); if (pct >= need) { st.done = true; addToDeck(u.items); s.bk = 'quiz'; } }
     if (s.mode === 'practice') addToDeck(UNIT[s.id].items);
-    if (s.mode === 'test' && pct >= need) { const lv = LEVELS.find((l) => String(l.id) === String(s.id)); S.tested[lv.id] = true; addToDeck(lv.units.flatMap((u) => u.items), 3); }
+    if (s.mode === 'test' && pct >= need) { const lv = LEVELS.find((l) => String(l.id) === String(s.id)); S.tested[lv.id] = true; addToDeck(lv.units.flatMap((u) => u.items), 3); s.bk = 'test'; }
     save();
+    if (s.bk) autoBackup(s.bk);
   }
   if (s.mode === 'quiz') {
     const u = UNIT[s.id], nx = ORDER[u.g + 1];
@@ -561,27 +658,56 @@ function viewPrefs() {
   b += '<section class="pref"><h2>' + esc(t('roman')) + '</h2><div class="pills col">' + opt('roman', 'auto', t('roman_auto')) + opt('roman', 'always', t('roman_always')) + opt('roman', 'hidden', t('roman_hidden')) + '</div><p class="note">' + esc(t('toneKey')) + '</p>' + toneLegend() + '</section>';
   b += '<section class="pref"><h2>' + esc(t('speed')) + ': <span id="rv">' + S.settings.rate + '</span>×</h2><input type="range" min="0.5" max="1.2" step="0.05" value="' + S.settings.rate + '" data-in="rate" aria-label="' + esc(t('speed')) + '"><button class="btn line" data-act="say" data-say="สวัสดีค่ะ ยินดีที่ได้รู้จัก">' + ic('spk') + esc(t('testVoice')) + '</button>' +
     '<p class="note ' + (hasTTS() ? 'okc' : 'badc') + '">' + (hasTTS() ? esc(t('voiceOk')) + ' ' + esc(thVoice ? thVoice.name : 'device') : esc(t('voiceNone'))) + '</p>' + (hasTTS() ? '' : '<p class="note">' + esc(t('voiceHelp')) + '</p>') + '</section>';
-  b += '<section class="pref"><h2>' + esc(t('aiSec')) + '</h2><p class="note ' + (aiReady() ? 'okc' : '') + '">' + esc(AI.sample ? t('aiVia') : S.settings.aiKey ? t('aiKey') + ' ✓' : t('aiNone')) + '</p>' +
+  b += '<section class="pref"><h2>' + esc(t('aiSec')) + '</h2>' + (inClaude() ? '<p class="note ' + (AI.sample ? 'okc' : '') + '">' + esc(AI.sample ? t('aiVia') : t('connecting')) + '</p>' : '<p class="note">' + esc(t('inClaudeP')) + '</p><a class="btn line" href="' + claudeLink(null) + '" target="_blank" rel="noopener">' + esc(t('openClaude')) + '</a>') + '</section>';
     (AI.sample ? '' : '<label class="note" for="aik">' + esc(t('aiKey')) + '</label><input id="aik" class="txt" type="password" autocomplete="off" value="' + esc(S.settings.aiKey) + '" placeholder="sk-ant-…"><p class="note">' + esc(t('aiKeyHelp')) + '</p><button class="btn line" data-act="saveKey">' + esc(t('save')) + '</button>') + '</section>';
   b += '<section class="pref"><label class="toggle"><input type="checkbox" data-chk="unlockAll"' + (S.settings.unlockAll ? ' checked' : '') + '> ' + esc(t('unlockAll')) + '</label></section>';
-  b += '<section class="pref"><h2>' + esc(t('sync')) + '</h2><p class="note">' + esc(t('syncHelp')) + '</p><button class="btn line" data-act="export">' + esc(t('exportBtn')) + '</button><textarea id="imp" class="txt" style="margin:10px 0" placeholder="' + esc(t('importPh')) + '"></textarea><button class="btn line" data-act="import">' + esc(t('importBtn')) + '</button></section>';
-  b += '<section class="pref"><h2>' + esc(t('install')) + '</h2><p class="note">' + esc(t('installText')) + '</p><p class="note">v2.0 preview, ' + ALL.length + ' ' + esc(t('wordsN')) + ', ' + ORDER.length + ' ' + esc(t('units')) + '</p></section>';
+  b += backupSection();
+  b += '<section class="pref"><h2>' + esc(t('install')) + '</h2><p class="note">' + esc(t('installText')) + '</p><p class="note">ThaiPath v2.1, ' + ALL.length + ' ' + esc(t('wordsN')) + ', ' + ORDER.length + ' ' + esc(t('units')) + '</p></section>';
   b += '<section class="pref"><button class="btn bad wide" data-act="reset">' + esc(RESET_ARM ? t('resetConfirm') : t('reset')) + '</button></section>';
   return shell(t('prefs'), b, { back:'' });
 }
 
+let BK_CONFIRM = null, BK_ALL = false;
+function backupSection() {
+  const snaps = lsGet(BKEY, []), log = lsGet(LKEY, []), lastFile = lsGet('thaipath.lastfile', 0);
+  let b = '<section class="pref" id="backup"><h2>' + esc(t('bkTitle')) + '</h2>';
+  b += '<dl class="bkstat"><div><dt>' + esc(t('bkLast')) + '</dt><dd>' + (snaps[0] ? esc(when(snaps[0].t)) + '<span>' + esc(t('r_' + snaps[0].reason)) + '</span>' : esc(t('bkNever'))) + '</dd></div>' +
+    '<div><dt>' + esc(t('bkFileLast')) + '</dt><dd' + (lastFile ? '' : ' class="warn"') + '>' + (lastFile ? esc(when(lastFile)) : esc(t('bkFileNever'))) + '</dd></div></dl>';
+  b += '<div class="bkbtns"><button class="btn tea" data-act="bkNow">' + esc(t('bkNow')) + '</button><button class="btn line" data-act="bkFile">' + esc(t('bkFile')) + '</button>' +
+    '<label class="btn line" for="bkin">' + esc(t('bkOpen')) + '</label><input id="bkin" type="file" accept=".json,application/json" hidden></div>';
+  b += '<label class="toggle" style="margin-top:14px"><input type="checkbox" data-chk="autoBackup"' + (S.settings.autoBackup !== false ? ' checked' : '') + '> ' + esc(t('bkAuto')) + '</label>';
+  b += '<h3 class="bkh">' + esc(t('bkSnaps')) + '</h3><p class="note" style="margin-top:0">' + esc(t('bkSnapsNote')) + '</p>';
+  if (!snaps.length) b += '<p class="note">' + esc(t('bkNever')) + '</p>';
+  else {
+    b += '<ul class="snaps">' + (BK_ALL ? snaps : snaps.slice(0, 5)).map((x) => '<li><div class="sm"><b>' + esc(when(x.t)) + '</b><span>' + esc(t('r_' + x.reason)) + '</span><span>' + esc(sumText(x.sum)) + '</span></div>' +
+      (BK_CONFIRM === x.id ? '<div class="sure"><p>' + esc(t('bkSure')) + '</p><button class="btn tea" data-act="bkYes" data-id="' + x.id + '">' + esc(t('bkYes')) + '</button><button class="btn line" data-act="bkNo">' + esc(t('bkCancel')) + '</button></div>' : '<button class="btn line sm2" data-act="bkAsk" data-id="' + x.id + '">' + esc(t('bkRestore')) + '</button>') + '</li>').join('') + '</ul>';
+    if (!BK_ALL && snaps.length > 5) b += '<button class="link" data-act="bkAll">' + esc(t('bkMore', { n:snaps.length })) + '</button>';
+  }
+  const ev = (x) => {
+    const m = x.type === 'backup' ? t('r_' + x.reason) : x.type === 'fail' ? t('e_fail') : x.type === 'restore' ? t('e_restore', { d:when(x.from) }) : x.type === 'file' ? t('e_file', { f:x.f }) : x.type === 'filefail' ? t('e_filefail') : x.type === 'importfile' ? t('e_importfile', { f:x.f }) : x.type === 'importcode' ? t('e_importcode') : x.type === 'reset' ? t('e_reset') : x.type;
+    return '<li class="' + (x.type === 'fail' || x.type === 'filefail' ? 'bad' : '') + '"><time>' + esc(when(x.t)) + '</time><span>' + esc(m) + (x.sum ? ' <em>' + esc(sumText(x.sum)) + '</em>' : '') + '</span></li>';
+  };
+  b += '<details class="bklog"><summary>' + esc(t('bkLog')) + ' (' + log.length + ')</summary>' + (log.length ? '<ol>' + log.map(ev).join('') + '</ol>' : '<p class="note">' + esc(t('bkLogEmpty')) + '</p>') + '</details>';
+  b += '<details class="bklog"><summary>' + esc(t('bkCode')) + '</summary><p class="note">' + esc(t('bkCodeHelp')) + '</p><button class="btn line" data-act="export">' + esc(t('exportBtn')) + '</button><textarea id="imp" class="txt" style="margin:10px 0" placeholder="' + esc(t('importPh')) + '"></textarea><button class="btn line" data-act="import">' + esc(t('importBtn')) + '</button></details>';
+  return b + '</section>';
+}
+
 // ---------- AI conversation ----------
-const AI = { sample:null, dict:null };
+const AI = { sample:null, dict:null, downloads:null };
+const CLAUDE_URL = 'https://claude.ai/artifact/EYHiAQrKuKrkx8Sd4stqF4';
+const inClaude = () => !!(window.claude && typeof window.claude.use === 'function');
+const claudeLink = (sc) => CLAUDE_URL + '#talk' + (sc ? '-' + sc.id + '-' + curLevel() : '');
+try { if (window.claude && typeof window.claude.use === 'function') window.claude.use('downloads').then((d) => { AI.downloads = d || null; }).catch(() => {}); } catch (e) { /* not in Claude */ }
 try { if (window.claude && typeof window.claude.use === 'function') window.claude.use('sample').then((s) => { AI.sample = s || null; if (['talk', 'prefs'].includes(route()[0])) render(); }).catch(() => {}); } catch (e) { /* not in Claude */ }
-const aiReady = () => !!(AI.sample || S.settings.aiKey);
+const aiReady = () => !!AI.sample;
 const TALK = { sc:null, msgs:[], busy:false, err:'' };
-function curLevel() { const nu = nextUnit(); return nu ? nu.level : 6; }
+function curLevel() { if (TALK.lvl) return TALK.lvl; const nu = nextUnit(); return nu ? nu.level : 6; }
 function knownWords() {
   const done = ORDER.filter((u) => unitDone(u) && u.kind !== 'glyph'); const src = (done.length ? done : ORDER.filter((u) => u.level === 1 && !u.kind)).flatMap((u) => u.items);
   return shuffle(src).slice(0, 60).map((i) => i.th).join(', ');
 }
 function buildPrompt(sc) {
-  const lvl = curLevel(), lang = S.settings.lang === 'tl' ? 'Tagalog' : S.settings.lang === 'both' ? 'English' : 'English';
+  const lvl = curLevel(), lang = S.settings.lang === 'tl' ? 'Filipino' : 'English';
   const lines = TALK.msgs.map((m) => (m.who === 'ai' ? 'Ploy: ' + m.th : 'Learner: ' + m.text)).join('\n');
   return 'You are Ploy (พลอย), a warm, patient Thai woman from Bangkok chatting with a Thai learner inside the ThaiPath app.\n' +
     'Situation: ' + sc.brief + '\n' +
@@ -591,7 +717,7 @@ function buildPrompt(sc) {
     '- Romanize in this exact style: hyphens between syllables of one word, spaces between words, tone marks on the vowel (mid: none, low: à, falling: â, high: á, rising: ǎ), long vowels doubled, special vowels ʉ ɛ ɔ ə, bp for ป, dt for ต, g for ก, k for ข/ค, p for พ/ผ, t for ท/ถ. Example: สวัสดีค่ะ = sà-wàt-dii kâ; ไปไหนมาคะ = bpai nǎi maa ká.\n' +
     '- Look at the learner’s LAST message. If it has a mistake, sounds unnatural, or is not in Thai, set ok=false and give a natural Thai version they could have said, its romanization, and one short friendly sentence in ' + lang + ' explaining why. If it was good Thai, set ok=true and leave the other fields empty.\n' +
     '- Give 3 short replies the learner could say next, at their level.\n' +
-    '- Translations: "en" in English, "tl" in Tagalog.\n' +
+    '- Translations: "en" in English, "tl" in Filipino (Tagalog-based, natural everyday Filipino).\n' +
     'Return ONLY this JSON, nothing else:\n{"reply":{"th":"","ro":"","en":"","tl":""},"check":{"ok":true,"th":"","ro":"","note":""},"next":[{"th":"","ro":"","en":"","tl":""}]}\n\n' +
     (lines ? 'Conversation so far:\n' + lines + '\n\nWrite Ploy’s next turn.' : 'Start the conversation now with a short greeting that fits the situation. Set "check" to null.');
 }
@@ -689,10 +815,42 @@ function sendMsg(text) {
   text = (text || '').trim(); if (!text || TALK.busy) return;
   TALK.msgs.push({ who:'me', text }); aiTurn();
 }
+function voicePrompt(sc) {
+  const lvl = curLevel(), lang = S.settings.lang === 'tl' ? 'Filipino' : S.settings.lang === 'both' ? 'English and Filipino' : 'English';
+  const words = knownWords().split(', ').filter((w) => /^[\u0E01-\u0E2E\u0E40-\u0E44]/.test(w)).slice(0, 25).join(', ');
+  const either = S.settings.lang === 'both' ? 'English or Filipino' : lang;
+  return 'Let’s practise Thai conversation out loud. Please be my conversation partner.\n\n' +
+    'You are Ploy (พลอย), a friendly woman from Bangkok. I am the learner. Situation: ' + sc.brief + '\n' +
+    'My Thai level: ' + lvl + ' of 6 (1 = beginner, 3 = everyday basics, 6 = near fluent). Words I know include: ' + words + '.\n\n' +
+    'How to talk with me:\n' +
+    '- Speak Thai only, slowly and clearly, in 1 or 2 short sentences per turn. You are female, so use ค่ะ / คะ.\n' +
+    (lvl <= 2 ? '- After each Thai sentence, say its meaning once in ' + lang + '.\n' : '- Only translate when I ask “what does that mean?”. Explain in ' + lang + '.\n') +
+    '- End every turn with a question so I can answer.\n' +
+    '- If I make a mistake, or answer in ' + either + ', say the natural Thai once, ask me to repeat it, then carry on.\n' +
+    '- If I say “slower”, speak more slowly. If I say “stop”, give me 3 useful phrases from our talk with their meanings in ' + lang + '.\n\n' +
+    'Start now with a greeting that fits the situation.';
+}
+function viewVoiceApp(id) {
+  const sc = SCENES.find((x) => x.id === id) || SCENES[0];
+  let b = '<p class="lead">' + esc(t('pvLead')) + '</p>';
+  b += '<h2 class="sec">' + esc(t('pickScene')) + '</h2><div class="chips">' + SCENES.map((x) => '<a class="pill' + (x === sc ? ' on' : '') + '" href="#voice-' + x.id + '">' + esc(tx(x.t)) + '</a>').join('') + '</div>';
+  b += '<ol class="steps">' +
+    '<li><div><b>' + esc(t('pv1')) + '</b><p class="note">' + esc(t('pv1n', { n:curLevel() })) + '</p><button class="btn tea" data-act="pvCopy">' + esc(t('pvCopy')) + '</button></div></li>' +
+    '<li><div><b>' + esc(t('pv2')) + '</b><p class="note">' + esc(t('pv2n')) + '</p><a class="btn line" href="https://claude.ai/new" target="_blank" rel="noopener">' + esc(t('pvOpen')) + '</a></div></li>' +
+    '<li><div><b>' + esc(t('pv3')) + '</b><p class="note">' + esc(t('pv3n')) + '</p></div></li>' +
+    '<li><div><b>' + esc(t('pv4')) + '</b><p class="note">' + esc(t('pv4n')) + '</p></div></li></ol>';
+  b += '<details class="bklog"><summary>' + esc(t('pvSee')) + '</summary><textarea id="pvtext" class="txt" readonly rows="12" style="font:14px/1.5 var(--ui);margin-top:8px">' + esc(voicePrompt(sc)) + '</textarea></details>';
+  return shell(t('pvShort'), b, { back:'talk' });
+}
+function claudeCard() {
+  return '<div class="offline"><h3>' + esc(t('inClaudeT')) + '</h3><p class="note">' + esc(t('inClaudeP')) + '</p><a class="btn tea" href="' + claudeLink(null) + '" target="_blank" rel="noopener">' + esc(t('openClaude')) + '</a></div>';
+}
 function viewTalk() {
+  const here = inClaude();
   let b = '<section class="ploy"><div class="face" lang="th">พ</div><div><b>' + esc(t('talkTitle')) + '</b><p>' + esc(t('talkSub')) + '</p></div></section>';
-  if (!aiReady()) b += '<div class="offline"><h3>' + esc(t('aiOff')) + '</h3><p class="note">' + esc(t('aiOffText')) + '</p><a class="btn line" href="#prefs">' + esc(t('openPrefs')) + '</a></div>';
-  b += '<h2 class="sec">' + esc(t('pickScene')) + '</h2><div class="scen">' + SCENES.map((s) => '<a href="#talk-' + s.id + '"><span class="ico" lang="th">' + esc(s.th) + '</span><div><div class="t">' + esc(tx(s.t)) + '</div><div class="d">' + esc(tx(s.d)) + '</div></div><span class="chev">' + ic('chev') + '</span></a>').join('') + '</div>';
+  if (!here) b += claudeCard();
+  b += '<a class="vcard" href="#voice-' + SCENES[0].id + '">' + ic('mic') + '<div><b>' + esc(t('pvTitle')) + '</b><span>' + esc(t('pvSub')) + '</span></div><span class="chev">' + ic('chev') + '</span></a>';
+  b += '<h2 class="sec">' + esc(t('pickScene')) + '</h2><div class="scen">' + SCENES.map((s) => '<a href="' + (here ? '#talk-' + s.id : claudeLink(s)) + '"' + (here ? '' : ' target="_blank" rel="noopener"') + '><span class="ico" lang="th">' + esc(s.th) + '</span><div><div class="t">' + esc(tx(s.t)) + '</div><div class="d">' + esc(tx(s.d)) + '</div></div><span class="chev">' + ic('chev') + '</span></a>').join('') + '</div>';
   return shell(t('talk'), b);
 }
 function msgHTML(m, i) {
@@ -707,9 +865,11 @@ function msgHTML(m, i) {
     '<span class="acts"><button data-act="say" data-say="' + esc(m.th) + '">' + ic('spk') + esc(t('listen')) + '</button><button data-act="aiMean" data-i="' + i + '">' + ic('eye') + esc(t('showMeaning')) + '</button>' + (lvl > 2 && S.settings.roman !== 'always' && !m.showRo ? '<button data-act="aiRo" data-i="' + i + '">Aa</button>' : '') + '</span></div></div>';
 }
 function viewChat(id) {
-  const sc = SCENES.find((s) => s.id === id); if (!sc) return viewTalk();
+  const parts = String(id).split('-'); const sc = SCENES.find((s) => s.id === parts[0]); if (!sc) return viewTalk();
+  if (+parts[1] >= 1 && +parts[1] <= 6) TALK.lvl = +parts[1];
+  if (!inClaude()) return shell(tx(sc.t), claudeCard().replace(claudeLink(null), claudeLink(sc)), { back:'talk' });
   if (TALK.sc !== sc) { TALK.sc = sc; TALK.msgs = []; TALK.err = ''; TALK.busy = false; }
-  if (!aiReady()) return shell(tx(sc.t), '<div class="offline"><h3>' + esc(t('aiOff')) + '</h3><p class="note">' + esc(t('aiOffText')) + '</p><a class="btn line" href="#prefs">' + esc(t('openPrefs')) + '</a></div>', { back:'talk' });
+  if (!aiReady()) return shell(tx(sc.t), '<div class="offline"><h3>' + esc(t('connecting')) + '</h3><p class="note">' + esc(t('connectingP')) + '</p></div>', { back:'talk' });
   if (!TALK.msgs.length && !TALK.busy && !TALK.err) setTimeout(aiTurn, 0);
   const voice = S.settings.talkMode === 'voice', lis = STT.state === 'listening';
   let b = '<div class="vbar"><nav class="seg" style="margin:12px 0 0;flex:none"><a href="#' + 'talk-' + sc.id + '" data-act="tmode" data-v="chat" class="' + (voice ? '' : 'on') + '">' + esc(t('chatMode')) + '</a><a href="#talk-' + sc.id + '" data-act="tmode" data-v="voice" class="' + (voice ? 'on' : '') + '">' + esc(t('voiceMode')) + '</a></nav>' +
@@ -723,7 +883,7 @@ function viewChat(id) {
   if (voice) {
     const st = lis ? 'listening' : TALK.speaking ? 'speaking' : TALK.busy ? 'thinking' : 'idle';
     const label = { listening:t('listening'), speaking:t('speaking'), thinking:t('thinking'), idle:t('tapSpeak') }[st];
-    b += '<div class="voice">' + (sttOK() ? '' : '<p class="note">' + esc(t('noMic')) + '</p>') +
+    b += '<div class="voice">' + (sttOK() ? '' : '<p class="note">' + esc(t('noMic')) + '</p><a class="btn tea" href="#voice-' + sc.id + '">' + ic('mic') + esc(t('pvTitle')) + '</a>') +
       '<div id="vpartial" class="vpartial thw" aria-live="polite">' + esc(STT.partial) + '</div>' +
       '<button class="micbig ' + st + '" data-act="mic" data-m="voice" aria-label="' + esc(label) + '"' + (st === 'thinking' || !sttOK() ? ' disabled' : '') + '>' + ic('mic') + '</button>' +
       '<div class="vstate">' + esc(label) + '</div>' + sugg.replace('class="sugg"', 'class="sugg center"') +
@@ -763,9 +923,18 @@ document.addEventListener('click', (e) => {
   if (a === 'tmode') { e.preventDefault(); if (STT.state === 'listening') sttStop(); S.settings.talkMode = el.dataset.v; save(); render(); return; }
   if (a === 'vlang') { S.settings.voiceLang = el.dataset.v; save(); render(); return; }
   if (a === 'saveKey') { const v = (document.getElementById('aik') || {}).value || ''; S.settings.aiKey = v.trim(); save(); toast(t('saved')); render(); return; }
+  if (a === 'pvCopy') { const ta = document.getElementById('pvtext'); const txt = ta ? ta.value : ''; const done = () => { toast(t('pvCopied')); el.textContent = t('pvCopied'); };
+    const CB = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Clipboard; if (CB) { CB.write({ string:txt }).then(done, () => toast(t('pvManual'))); return; }
+    try { navigator.clipboard.writeText(txt).then(done, () => { if (ta) { ta.closest('details').open = true; ta.select(); } toast(t('pvManual')); }); } catch (err) { if (ta) { ta.closest('details').open = true; ta.select(); } toast(t('pvManual')); } return; }
+  if (a === 'bkNow') { toast(snapshot('manual') ? t('bkDone') : t('bkFull')); render(); return; }
+  if (a === 'bkFile') { saveFile(); return; }
+  if (a === 'bkAsk') { BK_CONFIRM = el.dataset.id; render(); return; }
+  if (a === 'bkNo') { BK_CONFIRM = null; render(); return; }
+  if (a === 'bkAll') { BK_ALL = true; render(); return; }
+  if (a === 'bkYes') { const x = lsGet(BKEY, []).find((y) => y.id === el.dataset.id); BK_CONFIRM = null; if (x) { snapshot('before_restore'); applyBackup(x.data); logEvent('restore', { from:x.t, sum:x.sum }); toast(t('bkRestored')); } render(); return; }
   if (a === 'export') { const code = btoa(unescape(encodeURIComponent(JSON.stringify(Object.assign({}, S, { settings:Object.assign({}, S.settings, { aiKey:'' }) }))))); const ta = document.getElementById('imp'); ta.value = code; ta.select(); try { navigator.clipboard.writeText(code).then(() => toast(t('copied')), () => {}); } catch (err) { /* select is enough */ } return; }
-  if (a === 'import') { try { const o = JSON.parse(decodeURIComponent(escape(atob(document.getElementById('imp').value.trim())))); if (!o.settings || !o.srs) throw 0; const key = S.settings.aiKey; S = Object.assign(DEF(), o); S.settings = Object.assign(DEF().settings, o.settings, { onboarded:true, aiKey:key }); save(); toast(t('imported')); render(); } catch (err) { toast(t('badCode')); } return; }
-  if (a === 'reset') { if (!RESET_ARM) { RESET_ARM = true; render(); setTimeout(() => { RESET_ARM = false; }, 6000); return; } RESET_ARM = false; const lang = S.settings.lang, key = S.settings.aiKey; S = DEF(); S.settings.lang = lang; S.settings.aiKey = key; S.settings.onboarded = true; save(); go(''); render(); return; }
+  if (a === 'import') { try { const o = JSON.parse(decodeURIComponent(escape(atob(document.getElementById('imp').value.trim())))); if (!validState(o)) throw 0; snapshot('before_import'); applyBackup(o); logEvent('importcode', { sum:sumOf(o) }); toast(t('imported')); render(); } catch (err) { toast(t('badCode')); } return; }
+  if (a === 'reset') { if (!RESET_ARM) { RESET_ARM = true; render(); setTimeout(() => { RESET_ARM = false; }, 6000); return; } RESET_ARM = false; snapshot('before_reset'); logEvent('reset'); const lang = S.settings.lang, key = S.settings.aiKey; S = DEF(); S.settings.lang = lang; S.settings.aiKey = key; S.settings.onboarded = true; save(); go(''); render(); return; }
   if (!SES) return;
   const q = SES.qs[SES.i]; if (!q || SES.state === 'fb') return;
   if (a === 'ans') { const i = +el.dataset.i; SES.chosen = i; feedback(q.opts[i].ok, q); render(); return; }
@@ -787,12 +956,13 @@ document.addEventListener('input', (e) => {
   if (e.target.dataset.in === 'rate') { S.settings.rate = +e.target.value; const rv = document.getElementById('rv'); if (rv) rv.textContent = S.settings.rate; save(); }
 });
 document.addEventListener('keydown', (e) => { if (e.target.id === 'msgin' && e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); TALK.draft = ''; sendMsg(e.target.value); } });
-document.addEventListener('change', (e) => { if (e.target.dataset.chk) { S.settings[e.target.dataset.chk] = e.target.checked; save(); } });
+document.addEventListener('change', (e) => { if (e.target.id === 'bkin') { openFile(e.target.files && e.target.files[0]); e.target.value = ''; return; } if (e.target.dataset.chk) { S.settings[e.target.dataset.chk] = e.target.checked; save(); } });
 window.addEventListener('hashchange', () => { if (route()[0] !== 'talk' || !route()[1]) { if (STT.state === 'listening') sttStop(); TALK.speaking = false; } });
 
 try { const CA = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App; if (CA) CA.addListener('backButton', () => { if (location.hash && location.hash !== '#home') history.back(); else CA.exitApp(); }); } catch (e) { /* ignore */ }
 if ('serviceWorker' in navigator && /^https?:/.test(location.protocol) && !window.Capacitor && window.top === window.self) navigator.serviceWorker.register('sw.js').catch(() => {});
 
-window.__TP = { ORDER, ALL, toneOf, toneRule, buildQs, availTypes, startSes, buildPrompt:() => buildPrompt(SCENES[1]), parseAI, roColor };
+window.__TP = { snapshot, autoBackup, applyBackup, lsGet, sumOf, ORDER, ALL, toneOf, toneRule, buildQs, availTypes, startSes, buildPrompt:() => buildPrompt(SCENES[1]), parseAI, roColor };
+autoBackup('daily');
 render();
 }

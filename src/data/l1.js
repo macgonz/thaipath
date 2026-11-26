@@ -16,7 +16,7 @@ n: { en: [
 'Sa kursong ito, ang tono ay nakamarka sa patinig: **maa** (mid), **màa** (low), **mâa** (falling), **máa** (high), **mǎa** (rising). Pakinggan: [[มา|maa]] dumating, [[ม้า|máa]] kabayo, [[หมา|mǎa]] aso.',
 'Mahalaga rin ang **haba** ng patinig. Kapag doble, mahaba: [[ข้าว|kâao]] kanin vs [[เข้า|kâo]] pumasok.',
 'Espesyal na titik: **ʉ** = “u” na nakangiti ang labi, **ɛ** = “a” sa “cat”, **ɔ** = parang “o” na bukas, **ə** = parang “e” sa “her” (walang r).',
-'Ang **bp** at **dt** ay malambot na tunog sa pagitan ng b/p at d/t, walang buga ng hangin: [[ปลา|bplaa]] isda, [[ตา|dtaa]] mata. Ang **ng** ay puwedeng simula ng salita, gaya sa Tagalog: [[งู|nguu]] ahas.',
+'Ang **bp** at **dt** ay malambot na tunog sa pagitan ng b/p at d/t, walang buga ng hangin: [[ปลา|bplaa]] isda, [[ตา|dtaa]] mata. Ang **ng** ay puwedeng simula ng salita, gaya sa Filipino: [[งู|nguu]] ahas.',
 'Sikat na drill: [[ใหม่ ไม้ ไหม ไม่ ไหม้|mài máai mǎi mâi mâi]] = “Nasusunog ba ang bagong kahoy?”. Pindutin ang mga salita at gayahin ang himig.'
 ] },
 v: `มา|maa|to come|dumating / pumarito
