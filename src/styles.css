@@ -407,3 +407,57 @@ html:lang(ja) .mn,html:lang(zh-Hans) .mn,html:lang(zh-Hant) .mn{line-height:1.55
 .ptopics .pill{flex:none;padding:8px 13px;font-size:14px;white-space:nowrap}
 .ptopics .pill.on{background:var(--tea);color:var(--tea-ink);box-shadow:none}
 .sec .pth2{font-family:var(--th);font-weight:400;color:var(--soft);font-size:.9em;margin-left:4px}
+
+/* Quiz: score, streak, hints, animations */
+.runbar .qn{font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
+.runbar .bar i{transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.runbar .sfx.off{opacity:.4;position:relative}
+.runbar .sfx.off::after{content:"";position:absolute;left:9px;right:9px;top:50%;height:2px;background:currentColor;transform:rotate(-45deg)}
+.score2{display:flex;justify-content:flex-end;gap:8px;margin:8px 0 2px;min-height:28px}
+.score2 span{display:inline-flex;align-items:center;font-size:14px;font-weight:700;padding:3px 10px;border-radius:999px;font-variant-numeric:tabular-nums}
+.score2 .pts{background:var(--lotus);color:var(--lotus-ink)}
+.score2 .streak{background:color-mix(in srgb,#ff7a1a 16%,var(--paper));color:#b44a00}
+.score2 .bump{animation:bump .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.28)}100%{transform:scale(1)}}
+.qcard.enter{animation:qin .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes qin{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.opt{position:relative;transition:transform .12s}
+.opt:active:not(:disabled){transform:scale(.97)}
+.opt .key{position:absolute;top:6px;right:9px;font-size:11px;color:var(--soft);opacity:.55;font-weight:600}
+.opt.right{animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
+.opt.wrong{animation:shake .35s}
+@keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.05)}100%{transform:scale(1)}}
+.opt.gone{opacity:.28;text-decoration:line-through;box-shadow:inset 0 0 0 1.5px var(--line)}
+.hint{display:block;margin:18px auto 0;padding:9px 16px;border-radius:999px;font-size:15px;font-weight:600;color:var(--tea-deep);box-shadow:inset 0 0 0 1.5px var(--line)}
+.fb{animation:sheet .26s cubic-bezier(.2,.8,.2,1)}
+@keyframes sheet{from{transform:translateY(100%)}to{transform:none}}
+.fbt{display:flex;align-items:center;gap:10px}
+.fbt .gain{font-size:14px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--lotus);color:var(--lotus-ink);animation:bump .45s cubic-bezier(.3,1.6,.5,1)}
+.combo{font-weight:700;color:#b44a00;animation:bump .5s cubic-bezier(.3,1.6,.5,1)}
+.gapline{font-family:var(--th);font-size:30px;line-height:1.7;padding:0 6px}
+.gapslot{display:inline-block;min-width:76px;border-bottom:3px solid var(--tea);margin:0 2px;color:var(--tea-deep)}
+.gapslot.ok{border-color:var(--ok);color:var(--ok)}.gapslot.bad{border-color:var(--bad);color:var(--ok)}
+.prompt .mn{color:var(--soft);margin-top:6px}
+.result .stars{display:flex;justify-content:center;gap:8px;font-size:44px;line-height:1;margin-bottom:12px;color:var(--line)}
+.result .stars span.on{color:#f6b500;animation:star .5s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes star{0%{transform:scale(0) rotate(-40deg);opacity:0}100%{transform:none;opacity:1}}
+.rstats{display:flex;justify-content:center;gap:18px;margin:10px 0 6px;color:var(--soft);font-size:15px}
+.rstats b{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.qcard.enter,.opt.right,.opt.wrong,.fb,.bump,.combo,.result .stars span.on,.fbt .gain{animation:none}}
+
+/* About */
+.aboutrow{display:flex;align-items:center;gap:14px;padding:4px 0}
+.aboutrow svg.mini{width:44px;height:44px;flex:none;border-radius:11px}
+.aboutrow span:not(.chev){flex:1;display:grid}
+.aboutrow small{color:var(--soft);font-size:13.5px}
+.about{text-align:center;max-width:520px;margin:0 auto;padding:28px 0 20px}
+.about svg.logo{width:112px;height:112px;border-radius:26px;box-shadow:0 10px 28px rgba(31,127,196,.28)}
+.about h1{font-size:30px;margin:16px 0 2px;letter-spacing:-.01em}
+.about .tag{color:var(--soft);margin:0 0 22px}
+.aboutlist{text-align:left;margin:0;border-top:1px solid var(--line)}
+.aboutlist div{display:flex;justify-content:space-between;gap:16px;padding:13px 2px;border-bottom:1px solid var(--line)}
+.aboutlist dt{color:var(--soft);flex:none}
+.aboutlist dd{margin:0;text-align:right;font-weight:550}
+.aboutlist small{color:var(--soft);font-weight:400}
+.about .note{margin-top:18px}
+.about .copy{color:var(--soft);font-size:13.5px;margin-top:22px}

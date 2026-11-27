@@ -11,7 +11,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, 'src')
 WWW = os.path.join(ROOT, 'www')
 DIST = os.path.join(ROOT, 'dist')
-VERSION = '2.3.0'
+VERSION = '2.4.0'
 # A unique stamp per build, so phones notice every update.
 import time
 BUILD = (os.environ.get('GITHUB_SHA') or str(int(time.time())))[:10]
@@ -56,7 +56,7 @@ TALK_URL_FILE = os.path.join(ROOT, 'server', 'url.txt')
 TALK_SERVER = open(TALK_URL_FILE).read().strip() if os.path.exists(TALK_URL_FILE) else ''
 
 def page(pwa):
-    cfg = 'window.THAIPATH_TALK_SERVER=' + json.dumps(TALK_SERVER) + ';\n'
+    cfg = 'window.THAIPATH_TALK_SERVER=' + json.dumps(TALK_SERVER) + ';window.THAIPATH_VERSION=' + json.dumps(VERSION) + ';window.THAIPATH_BUILD=' + json.dumps(BUILD) + ';\n'
     h = tpl.replace('/*CSS*/', css).replace('/*DATA*/', cfg + '/*DATA*/', 1).replace('/*DATA*/', data.replace('</script', '<\\/script')).replace('/*APP*/', app.replace('</script', '<\\/script'))
     return h.replace('<!--PWA-->', PWA_TAGS if pwa else '')
 

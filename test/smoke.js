@@ -77,8 +77,23 @@ TP.ORDER.forEach((u) => { const qs = TP.buildQs([u], 30); if (qs.length < 10) er
 console.log('question types generated', JSON.stringify(types));
 ['practice', 'quiz', 'test', 'rule', 'cls'].forEach((m) => { const s = TP.startSes(m, m === 'test' ? 3 : m === 'rule' || m === 'cls' ? 0 : '2-1'); if (!s || !s.qs.length) err('session ' + m); });
 
+// no question is asked twice in one session (words, sentences, rule combos)
+const qkeys = (q) => (q.items ? q.items.map((x) => x.th) : q.it ? [q.it.th] : ['r' + q.c + q.mark + q.live + q.short]).map((k) => q.type + '|' + k);
+let dupRuns = 0, sessions = 0, shortRuns = [];
+for (let rep = 0; rep < 8; rep++) {
+  const runs = TP.ORDER.flatMap((u) => [['practice', u.id], ['quiz', u.id]]).concat([1, 2, 3, 4, 5, 6].map((l) => ['test', l]), [['rule', 0], ['cls', 0]]);
+  runs.forEach(([m, id]) => { const ses = TP.startSes(m, id); sessions++; const seen = new Set(); let dup = false; ses.qs.forEach((q, qi) => { qkeys(q).forEach((k) => { if (seen.has(k)) dup = true; seen.add(k); }); const p = ses.qs[qi - 1]; if (p && q.it && p.it && q.it.th === p.it.th) dup = true; });
+      const items = new Set(); let early = false; ses.qs.forEach((q) => { const ks = q.items ? q.items.map((x) => x.th) : q.it ? [q.it.th] : []; ks.forEach((k) => { if (items.has(k) && items.size < 8) early = true; items.add(k); }); }); if (early && m !== 'test') { dup = true; } if (dup) { dupRuns++; if (dupRuns < 4) console.log('  DUP', m, id, ses.qs.map((q) => q.type + ':' + qkeys(q).join('+')).join(' ')); } if (rep === 0 && ses.qs.length < ({ practice:10, quiz:12, test:20, rule:10, cls:10 })[m]) shortRuns.push(m + ' ' + id + ' ' + ses.qs.length); });
+}
+console.log('sessions checked', sessions, 'with a repeated question', dupRuns);
+if (dupRuns) err(dupRuns + ' sessions repeat a question');
+if (shortRuns.length) console.log('  shorter than usual:', shortRuns.join(', '));
+const gq = TP.ORDER.flatMap((u) => TP.buildQs([u], 12)).filter((q) => q.type === 'gap');
+gq.forEach((q) => { if (q.opts.filter((o) => o.ok).length !== 1 || new Set(q.opts.map((o) => o.o)).size !== q.opts.length) err('gap options ' + q.it.th); });
+console.log('gap questions checked', gq.length);
+
 // render every route
-const routes = ['', 'level-1', 'level-6', 'unit-1-1', 'unit-2-5', 'unit-6-3', 'review', 'script-cons', 'script-vowels', 'script-rules', 'script-drill', 'words', 'progress', 'prefs', 'talk', 'talk-market', 'run-practice-1-1', 'run-quiz-1-10', 'run-test-1', 'run-rule-0', 'run-cls-0'];
+const routes = ['', 'level-1', 'level-6', 'unit-1-1', 'unit-2-5', 'unit-6-3', 'review', 'script-cons', 'script-vowels', 'script-rules', 'script-drill', 'words', 'progress', 'prefs', 'talk', 'talk-market', 'about', 'run-practice-1-1', 'run-quiz-1-10', 'run-test-1', 'run-rule-0', 'run-cls-0'];
 const st = JSON.parse(store['thaipath.v1'] || '{}');
 store['thaipath.v1'] = JSON.stringify(Object.assign(st, { settings: { lang: 'both', roman: 'auto', rate: 0.8, onboarded: true, unlockAll: true } }));
 ['en', 'tl', 'zh', 'zht', 'ja'].forEach((lang) => {

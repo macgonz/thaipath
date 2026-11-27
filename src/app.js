@@ -62,6 +62,8 @@ const T = {
     handsFree:'Hands-free: listen again after Ploy speaks', handsFreeShort:'Hands-free', speakIn:'I’ll speak', noMic:'Voice input isn’t available in this view. It works in the installed app: Chrome on Android, Safari on iPhone and iPad, or Chrome on a computer.',
     micDenied:'Microphone access was refused. Allow it in your browser or phone settings, then tap the mic again.', notHeard:'Didn’t catch that. Tap the mic and try again.', dictate:'Speak instead of typing',
     langZh:'简体中文', langZht:'繁體中文', langJa:'日本語', vocabTab:'Vocabulary',
+    about:'About', aboutApp:'About ThaiPath', version:'Version', build:'build', creator:'Created by', course:'Course', courseStat:'{l} levels, {u} units, {w} words, {p} phrases', langsLbl:'Teaching languages', platforms:'Works on', offlineNote:'Lessons, review and the word list work offline. Talk with Ploy needs internet.', rights:'All rights reserved.',
+    hint:'Hint', combo:'{n} in a row!', points:'points', bestStreak:'best streak', toWork:'Words to work on', practiseMistakes:'Practise my mistakes ({n})', noMistakes:'No mistakes. Excellent!', qGap:'Choose the missing word', qLorder:'Listen, then build the sentence', sfx:'Quiz sounds', mistakesDone:'Mistakes practised. Well done.', soundOn:'Sound on', soundOff:'Sound off',
     phrases:'Phrases', phrasesN:'phrases', allTopics:'All', phrasesSub:'Everyday Thai for travel and daily life. Tap any phrase to hear it.', fromPhrasebook:'Phrasebook',
     pt_greet:'Greetings & manners', pt_chat:'Small talk', pt_food:'Eating out', pt_shop:'Shopping', pt_travel:'Getting around', pt_hotel:'Hotels', pt_time:'Time & plans', pt_help:'Emergencies', pt_feel:'Feelings & reactions', pt_work:'At work', pt_phone:'Phone & internet', pt_love:'Friends & dating'
   },
@@ -122,6 +124,8 @@ const T = {
     handsFree:'Hands-free: makinig ulit pagkatapos magsalita ni Ploy', handsFreeShort:'Hands-free', speakIn:'Magsasalita ako sa', noMic:'Hindi magagamit ang boses dito. Gumagana ito sa naka-install na app: Chrome sa Android, Safari sa iPhone at iPad, o Chrome sa computer.',
     micDenied:'Hindi pinayagan ang mikropono. Payagan ito sa settings ng browser o telepono, tapos pindutin ulit ang mic.', notHeard:'Hindi kita narinig. Pindutin ang mic at subukan ulit.', dictate:'Magsalita sa halip na mag-type',
     langZh:'简体中文', langZht:'繁體中文', langJa:'日本語', vocabTab:'Bokabularyo',
+    about:'Tungkol', aboutApp:'Tungkol sa ThaiPath', version:'Bersyon', build:'build', creator:'Ginawa ni', course:'Kurso', courseStat:'{l} antas, {u} yunit, {w} salita, {p} parirala', langsLbl:'Wika ng pagtuturo', platforms:'Gumagana sa', offlineNote:'Gumagana offline ang aralin, repaso at listahan ng salita. Kailangan ng internet para makipag-usap kay Ploy.', rights:'Nakalaan ang lahat ng karapatan.',
+    hint:'Pahiwatig', combo:'{n} sunod-sunod!', points:'puntos', bestStreak:'pinakamahabang sunod-sunod', toWork:'Mga salitang pag-aaralan pa', practiseMistakes:'Sanayin ang mga mali ko ({n})', noMistakes:'Walang mali. Napakahusay!', qGap:'Piliin ang nawawalang salita', qLorder:'Makinig, tapos buuin ang pangungusap', sfx:'Tunog sa pagsusulit', mistakesDone:'Tapos ang pagsasanay sa mga mali. Magaling.', soundOn:'May tunog', soundOff:'Walang tunog',
     phrases:'Mga parirala', phrasesN:'parirala', allTopics:'Lahat', phrasesSub:'Thai na pang-araw-araw at pambiyahe. Pindutin ang parirala para marinig.', fromPhrasebook:'Mga parirala',
     pt_greet:'Pagbati at magandang asal', pt_chat:'Kuwentuhan', pt_food:'Pagkain sa labas', pt_shop:'Pamimili', pt_travel:'Pagbibiyahe', pt_hotel:'Hotel', pt_time:'Oras at plano', pt_help:'Emergency', pt_feel:'Damdamin at reaksyon', pt_work:'Sa trabaho', pt_phone:'Telepono at internet', pt_love:'Kaibigan at pag-ibig'
   }
@@ -411,12 +415,15 @@ function render() {
     case 'words': html = viewWords(); break;
     case 'progress': html = viewProgress(); break;
     case 'prefs': html = viewPrefs(); break;
+    case 'about': html = viewAbout(); break;
     case 'talk': html = r[1] ? viewChat(r[1]) : viewTalk(); break;
     default: html = viewHome();
   }
   app.innerHTML = html;
   const q = document.getElementById('dq'); if (q) { q.value = DQ; wordSearch(); }
   if (SES && SES.autoplay) { SES.autoplay = false; setTimeout(() => speak(SES.autoplayText), 250); }
+  const sc = document.querySelector('.score[data-to]');
+  if (sc && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { const to = +sc.dataset.to, t0 = performance.now(); sc.removeAttribute('data-to'); const step = (now) => { const k = Math.min(1, (now - t0) / 700); sc.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))) + '%'; if (k < 1) requestAnimationFrame(step); }; sc.textContent = '0%'; requestAnimationFrame(step); }
   const swOn = document.querySelector('.swatches .sw.on'); if (swOn) { const box = swOn.parentElement; box.scrollLeft = Math.max(0, swOn.offsetLeft - (box.clientWidth - swOn.offsetWidth) / 2); }
   fitChat();
 }
@@ -504,65 +511,103 @@ function distract(it, pool, n, f) {
   for (const src of [pool, ALL]) { for (const c of shuffle(src)) { const k = key(c); if (!seen.has(k) && c.th !== it.th) { seen.add(k); out.push(c); if (out.length >= n) return out; } } }
   return out;
 }
+// A question (type + word) is never asked twice in a quiz. A word comes back in a different kind of question only
+// after every other word in the unit has had its turn, and never right after itself. Retries prefer what the last attempt didn't ask.
+const qid = (x) => x.th;
+const ASKED = {};
+let MIS = null;
+const ruleCombos = () => { const out = []; ['M', 'H', 'L'].forEach((c) => (c === 'M' ? ['', '่', '้', '๊', '๋'] : ['', '่', '้']).forEach((mark) => ['live', 'short', 'long'].forEach((st) => out.push({ c, mark, live:st === 'live', short:st === 'short', th:'r' + c + mark + st })))); return out; };
 function availTypes(u) {
   const ty = [];
   if (u.items.length >= 2) { ty.push(['th2m', 3], ['m2th', 2]); if (hasTTS()) ty.push(['listen', 2]); }
   if (u.items.filter((i) => toneOf(i.ro)).length >= 3 && u.kind !== 'glyph') ty.push(['tone', u.level === 2 ? 3 : 1]);
   if (u.items.some((i) => /^[MHL]$/.test(i.x))) ty.push(['cls', 3]);
-  if (u.sents.some((s) => s.tok.length >= 3)) ty.push(['order', 3]);
+  if (u.sents.some((x) => x.tok.length >= 3)) { ty.push(['order', 2], ['gap', 2]); if (hasTTS() && u.level >= 2) ty.push(['lorder', 1]); }
   if (u.items.length >= 4) ty.push(['match', 1]);
   if (u.rule) ty.push(['rule', 3]);
   return ty;
 }
 const wpick = (ty) => { const tot = ty.reduce((a, b) => a + b[1], 0); let r = Math.random() * tot; for (const x of ty) { r -= x[1]; if (r <= 0) return x[0]; } return ty[0][0]; };
-function makeQ(type, u, used) {
+function makeQ(type, u, used, prev, reuse) {
   const lvlPool = (LEVELS.find((l) => l.id === u.level) || { units:[u] }).units.flatMap((x) => x.items);
-  const fresh = (arr) => { const f = arr.filter((x) => !used.has(x.key)); const it = pick(f.length ? f : arr); used.add(it.key); return it; };
+  const unused = (arr) => arr.filter((x) => !used.item.has(qid(x)));
+  const take = (it) => { used.item.add(qid(it)); used.q.add(type + '|' + qid(it)); used.recent = [qid(it)].concat(used.recent || []).slice(0, 2); return it; };
+  const fresh = (arr) => {
+    let f = unused(arr);
+    if (!f.length && reuse) f = arr.filter((x) => !used.q.has(type + '|' + qid(x)) && !(used.recent || []).includes(qid(x)));
+    if (!f.length) return null;
+    const nf = f.filter((x) => !prev.has(qid(x))); return take(pick(nf.length ? nf : f));
+  };
+  const ss = u.sents.filter((x) => x.tok.length >= 3);
   if (type === 'th2m' || type === 'm2th' || type === 'listen') {
-    const it = fresh(u.items); const dis = distract(it, u.items.length >= 4 ? u.items : lvlPool, 3, type === 'th2m' ? null : (x) => x.th);
+    const it = fresh(u.items); if (!it) return null;
+    const dis = distract(it, u.items.length >= 4 ? u.items : lvlPool, 3, type === 'th2m' ? null : (x) => x.th);
     return { type, u, it, opts:shuffle([it].concat(dis)).map((o) => ({ o, ok:o === it })) };
   }
-  if (type === 'tone') { const it = fresh(u.items.filter((i) => toneOf(i.ro))); const a = toneOf(it.ro); return { type, u, it, ans:a, opts:TONES.map((x) => ({ o:x, ok:x === a })) }; }
-  if (type === 'cls') { const it = fresh(u.items.filter((i) => /^[MHL]$/.test(i.x))); return { type, u, it, opts:['M', 'H', 'L'].map((x) => ({ o:x, ok:x === it.x })) }; }
-  if (type === 'order') { const ss = u.sents.filter((s) => s.tok.length >= 3); const s = ss.filter((x) => !used.has(x.key)); const it = pick(s.length ? s : ss); used.add(it.key); return { type, u, it, bank:shuffle(it.tok.map((w, i) => ({ w, i }))), built:[] }; }
-  if (type === 'match') { const items = shuffle(u.items).slice(0, 4); return { type, u, items, left:shuffle(items), right:shuffle(items), sel:null, got:[], miss:0 }; }
-  if (type === 'rule') {
-    const c = pick(['M', 'M', 'H', 'L']); const mark = pick(c === 'M' ? ['', '', '่', '้', '๊', '๋'] : ['', '', '่', '้']);
-    const live = mark ? Math.random() < 0.6 : Math.random() < 0.4, short = Math.random() < 0.5, ans = toneRule(c, live, short, mark);
-    return { type, u, c, mark, live, short, ans, opts:TONES.map((x) => ({ o:x, ok:x === ans })) };
+  if (type === 'tone') { const it = fresh(u.items.filter((i) => toneOf(i.ro))); if (!it) return null; const a = toneOf(it.ro); return { type, u, it, ans:a, opts:TONES.map((x) => ({ o:x, ok:x === a })) }; }
+  if (type === 'cls') { const it = fresh(u.items.filter((i) => /^[MHL]$/.test(i.x))); if (!it) return null; return { type, u, it, opts:['M', 'H', 'L'].map((x) => ({ o:x, ok:x === it.x })) }; }
+  if (type === 'order' || type === 'lorder') { const it = fresh(ss); if (!it) return null; let bank; do { bank = shuffle(it.tok.map((w, i) => ({ w, i }))); } while (bank.map((x) => x.w).join('') === it.th && it.tok.length > 1 && new Set(it.tok).size > 1 && Math.random() < 0.95); return { type, u, it, bank, built:[] }; }
+  if (type === 'gap') {
+    const it = fresh(ss); if (!it) return null;
+    const idx = it.tok.map((w, i) => i), long = idx.filter((i) => it.tok[i].length > 1), k = pick(long.length ? long : idx), ans = it.tok[k];
+    const words = [...new Set(u.sents.flatMap((x) => x.tok).concat(u.items.map((x) => x.th), lvlPool.map((x) => x.th)))].filter((w) => w !== ans && !it.tok.includes(w) && w.length <= 14 && !/\s/.test(w));
+    return { type, u, it, k, opts:shuffle([ans].concat(shuffle(words).slice(0, 3))).map((w) => ({ o:w, ok:w === ans })) };
   }
+  if (type === 'match') {
+    const okm = u.items.filter((x) => !used.q.has('match|' + qid(x))), f = unused(okm), pickd = [], means = new Set(), ths = new Set();
+    for (const x of shuffle(f).concat(reuse ? shuffle(okm.filter((y) => !f.includes(y))) : [])) { const m = mean(x); if (means.has(m) || ths.has(x.th)) continue; means.add(m); ths.add(x.th); pickd.push(x); if (pickd.length === 4) break; }
+    if (pickd.length < 4) return null; pickd.forEach((x) => { used.item.add(qid(x)); used.q.add('match|' + qid(x)); }); used.recent = pickd.map(qid);
+    return { type, u, items:pickd, left:shuffle(pickd), right:shuffle(pickd), sel:null, got:[], miss:0 };
+  }
+  if (type === 'rule') { const r = fresh(ruleCombos()); if (!r) return null; const ans = toneRule(r.c, r.live, r.short, r.mark); return { type, u, c:r.c, mark:r.mark, live:r.live, short:r.short, ans, opts:TONES.map((x) => ({ o:x, ok:x === ans })) }; }
+  return null;
 }
-function buildQs(units, n, force) {
-  const qs = [], used = new Set(); let guard = 0;
-  while (qs.length < n && guard++ < n * 5) {
-    const u = pick(units); const ty = force ? [[force, 1]] : availTypes(u); if (!ty.length) continue;
-    const type = wpick(ty); const last = qs[qs.length - 1];
-    if (last && last.type === type && ty.length > 2 && Math.random() < 0.6) continue;
-    const q = makeQ(type, u, used); if (q) qs.push(q);
-  }
+function buildQs(units, n, force, prev) {
+  prev = prev || new Set();
+  const qs = [], used = { item:new Set(), q:new Set(), recent:[] }, dead = new Set(); let guard = 0;
+  const typesOf = (u) => (force ? [[force, 1]] : availTypes(u)).filter((x) => !dead.has(u.id + '|' + x[0]));
+  // first pass: only words and sentences not yet used; second pass (small units): same word, new question type
+  [false, true].forEach((reuse) => {
+    dead.clear(); guard = 0;
+    while (qs.length < n && guard++ < n * 40) {
+      const live = units.filter((u) => typesOf(u).length); if (!live.length) break;
+      const u = pick(live), ty = typesOf(u), type = wpick(ty), last = qs[qs.length - 1];
+      if (last && last.type === type && ty.length > 2 && Math.random() < 0.7) continue;
+      const q = makeQ(type, u, used, prev, reuse);
+      if (q) qs.push(q); else dead.add(u.id + '|' + type);
+    }
+  });
+  qs.used = used.item;
   return qs;
 }
+const resetQ = (q) => { const c = Object.assign({}, q, { built:[], got:[], miss:0, sel:null, gone:null, hinted:false }); if (c.opts) c.opts = shuffle(c.opts); if (c.bank) c.bank = shuffle(c.bank); if (c.left) { c.left = shuffle(c.left); c.right = shuffle(c.right); } if (q.type === 'match') c.it = null; return c; };
 function startSes(mode, id) {
   let units, force = null, back;
   if (mode === 'test') { const lv = LEVELS.find((l) => String(l.id) === String(id)); if (!lv) return null; units = lv.units; back = 'level-' + lv.id; }
   else if (mode === 'rule') { units = [{ id:'rule', level:2, items:[], sents:[], rule:1 }]; force = 'rule'; back = 'script-drill'; }
   else if (mode === 'cls') { units = [{ id:'cls', level:2, items:scriptCons(), sents:[] }]; force = 'cls'; back = 'script-drill'; }
+  else if (mode === 'mistakes') { if (!MIS || String(MIS.id) !== String(id)) return null; const qs = shuffle(MIS.qs.map(resetQ)); return { mode, id, qs, i:0, ok:0, total:qs.length, state:'ask', back:MIS.back, streak:0, best:0, pts:0, missed:[] }; }
   else { const u = UNIT[id]; if (!u) return null; units = [u]; back = 'unit-' + u.id; }
-  const qs = buildQs(units, MODE_N[mode] || 10, force);
-  return { mode, id, qs, i:0, ok:0, total:qs.length, state:'ask', back, retried:new Set() };
+  const key = mode + ':' + id, qs = buildQs(units, MODE_N[mode] || 10, force, ASKED[key]);
+  ASKED[key] = qs.used;
+  return { mode, id, qs, i:0, ok:0, total:qs.length, state:'ask', back, streak:0, best:0, pts:0, missed:[] };
 }
 function viewRun(mode, id) {
   if (!SES || SES.mode !== mode || String(SES.id) !== String(id)) SES = startSes(mode, id);
   if (!SES || !SES.qs.length) return viewHome();
   if (SES.i >= SES.qs.length) return viewResult();
   const q = SES.qs[SES.i];
-  let b = '<div class="runbar"><a class="ib" href="#' + SES.back + '" aria-label="close">' + ic('x') + '</a><div class="bar"><i style="width:' + Math.round(100 * SES.i / SES.qs.length) + '%"></i></div><span style="font-size:14px;color:var(--soft)">' + (SES.i + 1) + '/' + SES.qs.length + '</span></div>';
-  b += '<section>' + renderQ(q) + '</section>';
-  if (SES.state === 'fb') b += '<div class="fb ' + (SES.lastOk ? 'ok' : 'bad') + '"><div class="fbt">' + esc(SES.lastOk ? t('correct') : t('incorrect')) + '</div>' + (SES.fbHTML || '') + '<button class="btn wide" data-act="next">' + esc(t('next')) + '</button></div>';
+  const fb = SES.state === 'fb', bump = fb && SES.lastOk ? ' bump' : '', done = SES.i + (fb ? 1 : 0);
+  let b = '<div class="runbar"><a class="ib" href="#' + SES.back + '" aria-label="close">' + ic('x') + '</a><div class="bar"><i style="width:' + Math.round(100 * done / SES.qs.length) + '%"></i></div><span class="qn">' + (SES.i + 1) + '/' + SES.qs.length + '</span>' +
+    '<button class="ib sfx' + (S.settings.sfx === false ? ' off' : '') + '" data-act="sfx" aria-label="' + esc(S.settings.sfx === false ? t('soundOff') : t('soundOn')) + '" aria-pressed="' + (S.settings.sfx !== false) + '">' + ic('spk') + '</button></div>';
+  b += '<div class="score2"><span class="pts' + bump + '" aria-label="' + esc(t('points')) + '">★ ' + SES.pts + '</span>' + (SES.streak >= 2 ? '<span class="streak' + bump + '">🔥 ' + SES.streak + '</span>' : '') + '</div>';
+  b += '<section class="qcard' + (fb ? '' : ' enter') + '">' + renderQ(q) + '</section>';
+  if (!fb && SES.mode !== 'test' && q.type !== 'match' && !q.hinted) b += '<button class="hint" data-act="hint">💡 ' + esc(t('hint')) + '</button>';
+  if (fb) b += '<div class="fb ' + (SES.lastOk ? 'ok' : 'bad') + '" role="status"><div class="fbt">' + esc(SES.lastOk ? t('correct') : t('incorrect')) + (SES.lastOk && SES.gain ? '<span class="gain">+' + SES.gain + '</span>' : '') + '</div>' + (SES.comboMsg ? '<div class="combo">🔥 ' + esc(SES.comboMsg) + '</div>' : '') + (SES.fbHTML || '') + '<button class="btn wide" data-act="next">' + esc(t('next')) + '</button></div>';
   return '<main class="run">' + b + '</main>';
 }
-const optBtn = (i, label, cls) => '<button class="opt ' + (cls || '') + '" data-act="ans" data-i="' + i + '"' + (SES.state === 'fb' ? ' disabled' : '') + '>' + label + '</button>';
-const stCls = (q, i) => (SES.state !== 'fb' ? '' : q.opts[i].ok ? 'right' : SES.chosen === i ? 'wrong' : 'dim');
+const optBtn = (i, label, cls) => '<button class="opt ' + (cls || '') + '" data-act="ans" data-i="' + i + '"' + (SES.state === 'fb' || cls === 'gone' ? ' disabled' : '') + '><span class="key" aria-hidden="true">' + (i + 1) + '</span>' + label + '</button>';
+const stCls = (q, i) => (SES.state !== 'fb' ? (q.gone === i ? 'gone' : '') : q.opts[i].ok ? 'right' : SES.chosen === i ? 'wrong' : 'dim');
 function renderQ(q) {
   const lvl = q.u.level || 1, fb = SES.state === 'fb';
   const auto = () => { if (SES.state === 'ask' && !SES.played) { SES.autoplay = true; SES.autoplayText = sayOf(q.it); SES.played = true; } };
@@ -574,7 +619,10 @@ function renderQ(q) {
     case 'tone': return '<p class="qh">' + esc(t('qTone')) + '</p><div class="prompt"><div class="pth" lang="th">' + esc(q.it.th) + '</div><div class="mn">' + meanHTML(q.it) + '</div><div>' + spkBtn(sayOf(q.it)) + '</div></div>' + toneOpts();
     case 'cls': return '<p class="qh">' + esc(t('qCls')) + '</p><div class="prompt"><div class="pth huge" lang="th">' + esc(q.it.th) + '</div><span class="ro">' + roColor(q.it.ro) + '</span><div>' + spkBtn(sayOf(q.it)) + '</div></div><div class="opts">' + q.opts.map((o, i) => optBtn(i, esc(t('cls_' + o.o)), stCls(q, i))).join('') + '</div>';
     case 'rule': return '<p class="qh">' + esc(t('qRule')) + '</p><div class="prompt rule"><div><b>' + esc(t('cls_' + q.c)) + '</b></div><div>' + esc(q.live ? t('live') : q.short ? t('deadShort') : t('deadLong')) + '</div><div>' + esc(t('markLbl')) + ': <b>' + esc(q.mark ? MARKN[q.mark] : t('noMark')) + '</b></div></div>' + toneOpts();
-    case 'order': return '<p class="qh">' + esc(t('qOrder')) + '</p><div class="prompt"><div class="pmean">' + meanHTML(q.it) + '</div></div>' +
+    case 'gap': return '<p class="qh">' + esc(t('qGap')) + '</p><div class="prompt"><div class="gapline" lang="th">' + q.it.tok.map((w, i) => (i === q.k ? '<span class="gapslot' + (fb ? (SES.lastOk ? ' ok' : ' bad') : '') + '">' + (fb ? esc(w) : '&nbsp;') + '</span>' : esc(w))).join(' ') + '</div><div class="mn">' + meanHTML(q.it) + '</div></div><div class="opts two">' + q.opts.map((o, i) => optBtn(i, '<span class="oth" lang="th">' + esc(o.o) + '</span>', stCls(q, i))).join('') + '</div>';
+    case 'lorder':
+    case 'order': if (q.type === 'lorder' && SES.state === 'ask' && !SES.played) { SES.autoplay = true; SES.autoplayText = q.it.th; SES.played = true; }
+      return '<p class="qh">' + esc(t(q.type === 'lorder' ? 'qLorder' : 'qOrder')) + '</p><div class="prompt">' + (q.type === 'lorder' ? '<button class="bigspk" data-act="say" data-say="' + esc(q.it.th) + '" aria-label="' + esc(t('tapPlay')) + '">' + ic('spk') + '</button>' : '<div class="pmean">' + meanHTML(q.it) + '</div>') + '</div>' +
       '<div class="built">' + q.built.map((bi, k) => '<button class="tile on" lang="th" data-act="untile" data-k="' + k + '"' + (fb ? ' disabled' : '') + '>' + esc(q.bank[bi].w) + '</button>').join('') + '</div>' +
       '<div class="bank">' + q.bank.map((x, i) => (q.built.includes(i) ? '<span class="tile ghost" lang="th">' + esc(x.w) + '</span>' : '<button class="tile" lang="th" data-act="tile" data-i="' + i + '"' + (fb ? ' disabled' : '') + '>' + esc(x.w) + '</button>')).join('') + '</div>' +
       (fb ? '' : '<button class="btn wide" data-act="checkOrder"' + (q.built.length === q.bank.length ? '' : ' disabled') + '>' + esc(t('check')) + '</button>');
@@ -585,17 +633,31 @@ function renderQ(q) {
   }
   return '';
 }
+let AC = null;
+function sfx(ok) {
+  if (S.settings.sfx === false) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume();
+    (ok ? [[660, 0], [990, 0.09]] : [[196, 0], [147, 0.11]]).forEach(([f, d]) => {
+      const o = AC.createOscillator(), g = AC.createGain(), t0 = AC.currentTime + d;
+      o.type = ok ? 'sine' : 'triangle'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(ok ? 0.16 : 0.2, t0 + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t0 + (ok ? 0.25 : 0.2));
+      o.connect(g); g.connect(AC.destination); o.start(t0); o.stop(t0 + 0.3);
+    });
+  } catch (e) { /* no audio */ }
+}
 function feedback(ok, q) {
   SES.state = 'fb'; SES.lastOk = ok;
   let h = '';
   if (q.it) h = '<div class="fbans"><span class="fth" lang="th">' + esc(q.it.tok ? q.it.tok.join(' ') : q.it.th) + '</span><span class="ro">' + roColor(q.it.ro) + '</span>' + spkBtn(q.it.tok ? q.it.th : sayOf(q.it)) + '<div style="width:100%">' + meanHTML(q.it) + '</div></div>';
   if ((q.type === 'tone' && !ok) || q.type === 'rule') h = '<div class="fbans">' + esc(t('answerWas')) + ' ' + contour(q.ans) + '<b class="tn ' + q.ans + '">' + esc(t('tone_' + q.ans)) + '</b>' + (q.it ? ' <span class="ro">' + roColor(q.it.ro) + '</span>' : '') + '</div>';
-  SES.fbHTML = h;
-  if (ok) SES.ok++;
-  else if (SES.mode === 'practice' && !SES.retried.has(SES.i)) { SES.retried.add(SES.qs.length); const c = Object.assign({}, q); if (c.type === 'order') c.built = []; if (c.type === 'match') { c.got = []; c.miss = 0; c.sel = null; } SES.qs.push(c); }
+  SES.fbHTML = h; SES.comboMsg = ''; SES.gain = 0;
+  if (ok) { SES.ok++; SES.streak++; SES.best = Math.max(SES.best, SES.streak); SES.gain = q.hinted ? 5 : 10 + Math.min(SES.streak - 1, 5) * 2; SES.pts += SES.gain; if ([3, 5, 10, 15, 20].includes(SES.streak)) SES.comboMsg = t('combo', { n:SES.streak }); }
+  else { SES.streak = 0; SES.missed.push(q); }
   grade(q.it && !q.it.tok ? q.it : null, ok);
   try { if (navigator.vibrate) navigator.vibrate(ok ? 15 : [30, 40, 30]); } catch (e) { /* ignore */ }
-  if (ok && q.it) speak(q.it.tok ? q.it.th : sayOf(q.it));
+  sfx(ok);
+  if (ok && q.it) { const w = q.it.tok ? q.it.th : sayOf(q.it); setTimeout(() => speak(w), S.settings.sfx === false ? 0 : 320); }
 }
 function viewResult() {
   const s = SES, base = s.mode === 'practice' ? s.qs.length : s.total, pct = Math.round(100 * s.ok / Math.max(1, base)), need = s.mode === 'test' ? 85 : 80;
@@ -604,6 +666,7 @@ function viewResult() {
     s.saved = true;
     if (s.mode === 'quiz') { const u = UNIT[s.id]; const st = S.units[u.id] = S.units[u.id] || {}; st.best = Math.max(st.best || 0, pct); if (pct >= need) { st.done = true; addToDeck(u.items); s.bk = 'quiz'; } }
     if (s.mode === 'practice') addToDeck(UNIT[s.id].items);
+    if (s.missed.length && s.mode !== 'mistakes') MIS = { id:s.mode + '-' + s.id, back:s.back, qs:s.missed.slice() };
     if (s.mode === 'test' && pct >= need) { const lv = LEVELS.find((l) => String(l.id) === String(s.id)); S.tested[lv.id] = true; addToDeck(lv.units.flatMap((u) => u.items), 3); s.bk = 'test'; }
     save();
     if (s.bk) autoBackup(s.bk);
@@ -617,8 +680,17 @@ function viewResult() {
   } else if (s.mode === 'test') {
     if (pct >= need) { msg = t('testPassed'); btns = '<a class="btn tea" href="#level-' + s.id + '">' + esc(t('level')) + ' ' + s.id + '</a>'; }
     else { msg = t('failed', { p:need }); btns = '<button class="btn tea" data-act="retry">' + esc(t('tryAgain')) + '</button><a class="btn line" href="#level-' + s.id + '">' + esc(t('level')) + ' ' + s.id + '</a>'; }
-  } else btns = '<button class="btn tea" data-act="retry">' + esc(t('tryAgain')) + '</button><a class="btn line" href="#script-drill">' + esc(t('drills')) + '</a>';
-  return '<main class="result"><div class="score">' + pct + '%</div><p style="color:var(--soft)">' + s.ok + ' / ' + base + '</p><p style="font-size:18px">' + esc(msg) + '</p><div class="stack">' + btns + '</div></main>';
+  } else if (s.mode === 'mistakes') { msg = t('mistakesDone'); btns = '<a class="btn tea" href="#' + s.back + '">' + esc(t('next')) + '</a>'; }
+  else btns = '<button class="btn tea" data-act="retry">' + esc(t('tryAgain')) + '</button><a class="btn line" href="#script-drill">' + esc(t('drills')) + '</a>';
+  if (s.missed.length && s.mode !== 'mistakes' && MIS) btns = '<a class="btn' + (pct >= need && s.mode !== 'practice' ? ' line' : ' tea') + '" href="#run-mistakes-' + MIS.id + '">' + esc(t('practiseMistakes', { n:s.missed.length })) + '</a>' + btns.replace('btn tea', pct >= need && s.mode !== 'practice' ? 'btn tea' : 'btn line');
+  const stars = pct >= 95 ? 3 : pct >= 80 ? 2 : pct >= 50 ? 1 : 0;
+  const seen = new Set(), miss = s.missed.filter((q) => q.it && !seen.has(qid(q.it)) && seen.add(qid(q.it))).map((q) => q.it);
+  let b = '<main class="result"><div class="stars" aria-label="' + stars + '/3">' + [0, 1, 2].map((i) => '<span class="' + (i < stars ? 'on' : '') + '" style="animation-delay:' + (0.35 + i * 0.18) + 's">★</span>').join('') + '</div>' +
+    '<div class="score" data-to="' + pct + '">' + pct + '%</div><p style="color:var(--soft)">' + s.ok + ' / ' + base + '</p>' +
+    '<div class="rstats"><span><b>★ ' + s.pts + '</b> ' + esc(t('points')) + '</span><span><b>🔥 ' + s.best + '</b> ' + esc(t('bestStreak')) + '</span></div>' +
+    '<p style="font-size:18px">' + esc(s.missed.length ? msg : (msg ? msg + ' ' : '') + t('noMistakes')) + '</p><div class="stack">' + btns + '</div>';
+  if (miss.length) b += '<h2 class="sec" style="text-align:left;margin-top:30px">' + esc(t('toWork')) + '</h2><div class="rows" style="text-align:left">' + miss.map((it) => '<div class="row" data-act="say" data-say="' + esc(it.tok ? it.th : sayOf(it)) + '"><div class="meta"><div class="th" lang="th">' + esc(it.tok ? it.tok.join(' ') : it.th) + '</div><span class="ro">' + roColor(it.ro) + '</span><div class="mn">' + meanHTML(it) + '</div></div><span class="spk">' + ic('spk') + '</span></div>').join('') + '</div>';
+  return b + '</main>';
 }
 
 // ---------- review ----------
@@ -731,11 +803,27 @@ function viewPrefs() {
     '<p class="note ' + (hasTTS() ? 'okc' : 'badc') + '">' + (hasTTS() ? esc(t('voiceOk')) + ' ' + esc(thVoice ? thVoice.name : 'device') : esc(t('voiceNone'))) + '</p>' + (hasTTS() ? '' : '<p class="note">' + esc(t('voiceHelp')) + '</p>') + '</section>';
   b += '<section class="pref"><h2>' + esc(t('aiSec')) + '</h2>' + (viaServer() ? '<p class="note okc">' + esc(t('aiServer')) + '</p>' : inClaude() ? '<p class="note ' + (AI.sample ? 'okc' : '') + '">' + esc(AI.sample ? t('aiVia') : AI.state === 'pending' ? t('connecting') : t('aiNoView')) + '</p>' : '<p class="note">' + esc(t('inClaudeP')) + '</p><a class="btn line" href="' + claudeLink(null) + '" target="_blank" rel="noopener">' + esc(t('openClaude')) + '</a>') + '</section>';
     (AI.sample ? '' : '<label class="note" for="aik">' + esc(t('aiKey')) + '</label><input id="aik" class="txt" type="password" autocomplete="off" value="' + esc(S.settings.aiKey) + '" placeholder="sk-ant-…"><p class="note">' + esc(t('aiKeyHelp')) + '</p><button class="btn line" data-act="saveKey">' + esc(t('save')) + '</button>') + '</section>';
-  b += '<section class="pref"><label class="toggle"><input type="checkbox" data-chk="unlockAll"' + (S.settings.unlockAll ? ' checked' : '') + '> ' + esc(t('unlockAll')) + '</label></section>';
+  b += '<section class="pref"><label class="toggle"><input type="checkbox" data-chk="sfx"' + (S.settings.sfx !== false ? ' checked' : '') + '> ' + esc(t('sfx')) + '</label><label class="toggle" style="margin-top:14px"><input type="checkbox" data-chk="unlockAll"' + (S.settings.unlockAll ? ' checked' : '') + '> ' + esc(t('unlockAll')) + '</label></section>';
   b += backupSection();
-  b += '<section class="pref"><h2>' + esc(t('install')) + '</h2><p class="note">' + esc(t('installText')) + '</p><p class="note">ThaiPath v2.1, ' + ALL.length + ' ' + esc(t('wordsN')) + ', ' + ORDER.length + ' ' + esc(t('units')) + '</p></section>';
+  b += '<section class="pref"><h2>' + esc(t('install')) + '</h2><p class="note">' + esc(t('installText')) + '</p></section>';
+  b += '<section class="pref"><a class="aboutrow" href="#about">' + ELE('mini', true) + '<span><b>' + esc(t('aboutApp')) + '</b><small>' + esc(t('version')) + ' ' + esc(APP_VER) + '</small></span><span class="chev">' + ic('chev') + '</span></a></section>';
   b += '<section class="pref"><button class="btn bad wide" data-act="reset">' + esc(RESET_ARM ? t('resetConfirm') : t('reset')) + '</button></section>';
   return shell(t('prefs'), b, { back:'' });
+}
+
+// ---------- about ----------
+const APP_VER = window.THAIPATH_VERSION || 'dev', APP_BUILD = window.THAIPATH_BUILD || '';
+function viewAbout() {
+  const row = (k, v) => '<div><dt>' + esc(k) + '</dt><dd>' + v + '</dd></div>';
+  let b = '<div class="about">' + ELE('logo', true) + '<h1>ThaiPath</h1><p class="tag">' + esc(t('welcome')) + '</p>';
+  b += '<dl class="aboutlist">' +
+    row(t('version'), esc(APP_VER) + (APP_BUILD ? ' <small>(' + esc(t('build')) + ' ' + esc(APP_BUILD.slice(0, 7)) + ')</small>' : '')) +
+    row(t('creator'), '<b>macgon</b>') +
+    row(t('course'), esc(t('courseStat', { l:LEVELS.length, u:ORDER.length, w:ALL.length.toLocaleString(), p:PHRASES.length }))) +
+    row(t('langsLbl'), 'English, Filipino, 简体中文, 繁體中文, 日本語') +
+    row(t('platforms'), 'Android, iPhone, iPad') + '</dl>';
+  b += '<p class="note">' + esc(t('offlineNote')) + '</p><p class="copy">© ' + new Date().getFullYear() + ' macgon. ' + esc(t('rights')) + '</p></div>';
+  return shell(t('about'), b, { back:'prefs' });
 }
 
 let BK_CONFIRM = null, BK_ALL = false;
@@ -1005,9 +1093,16 @@ document.addEventListener('click', (e) => {
   if (a === 'export') { const code = btoa(unescape(encodeURIComponent(JSON.stringify(Object.assign({}, S, { settings:Object.assign({}, S.settings, { aiKey:'' }) }))))); const ta = document.getElementById('imp'); ta.value = code; ta.select(); try { navigator.clipboard.writeText(code).then(() => toast(t('copied')), () => {}); } catch (err) { /* select is enough */ } return; }
   if (a === 'import') { try { const o = JSON.parse(decodeURIComponent(escape(atob(document.getElementById('imp').value.trim())))); if (!validState(o)) throw 0; snapshot('before_import'); applyBackup(o); logEvent('importcode', { sum:sumOf(o) }); toast(t('imported')); render(); } catch (err) { toast(t('badCode')); } return; }
   if (a === 'reset') { if (!RESET_ARM) { RESET_ARM = true; render(); setTimeout(() => { RESET_ARM = false; }, 6000); return; } RESET_ARM = false; snapshot('before_reset'); logEvent('reset'); const lang = S.settings.lang, key = S.settings.aiKey; S = DEF(); S.settings.lang = lang; S.settings.aiKey = key; S.settings.onboarded = true; save(); go(''); render(); return; }
+  if (a === 'sfx') { S.settings.sfx = S.settings.sfx === false; save(); if (S.settings.sfx) sfx(true); render(); return; }
   if (!SES) return;
   const q = SES.qs[SES.i]; if (!q || SES.state === 'fb') return;
-  if (a === 'ans') { const i = +el.dataset.i; SES.chosen = i; feedback(q.opts[i].ok, q); render(); return; }
+  if (a === 'ans') { const i = +el.dataset.i; if (i === q.gone) return; SES.chosen = i; feedback(q.opts[i].ok, q); render(); return; }
+  if (a === 'hint') {
+    q.hinted = true;
+    if (q.opts) { const w = shuffle(q.opts.map((o, i) => i).filter((i) => !q.opts[i].ok)); q.gone = w[0]; }
+    else if (q.bank) { const tg = q.it.tok; let k = 0; while (k < q.built.length && q.bank[q.built[k]].w === tg[k]) k++; q.built = q.built.slice(0, k); const bi = q.bank.findIndex((x, i) => x.w === tg[k] && !q.built.includes(i)); if (bi >= 0) { q.built.push(bi); speak(tg[k]); } }
+    render(); return;
+  }
   if (a === 'tile') { q.built.push(+el.dataset.i); speak(q.bank[+el.dataset.i].w); render(); return; }
   if (a === 'untile') { q.built.splice(+el.dataset.k, 1); render(); return; }
   if (a === 'checkOrder') { feedback(q.built.map((i) => q.bank[i].w).join('') === q.it.th, q); render(); return; }
@@ -1025,7 +1120,11 @@ document.addEventListener('input', (e) => {
   if (e.target.id === 'msgin') TALK.draft = e.target.value;
   if (e.target.dataset.in === 'rate') { S.settings.rate = +e.target.value; const rv = document.getElementById('rv'); if (rv) rv.textContent = S.settings.rate; save(); }
 });
-document.addEventListener('keydown', (e) => { if (e.target.id === 'msgin' && e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); TALK.draft = ''; sendMsg(e.target.value); } });
+document.addEventListener('keydown', (e) => {
+  if (SES && route()[0] === 'run' && !/INPUT|TEXTAREA/.test(e.target.tagName)) {
+    if (SES.state === 'fb' && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); const n = document.querySelector('[data-act=next]'); if (n) n.click(); return; }
+    if (SES.state === 'ask' && /^[1-6]$/.test(e.key)) { const o = document.querySelectorAll('.opt')[+e.key - 1]; if (o && !o.disabled) o.click(); return; }
+  } if (e.target.id === 'msgin' && e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); TALK.draft = ''; sendMsg(e.target.value); } });
 document.addEventListener('change', (e) => { if (e.target.id === 'bkin') { openFile(e.target.files && e.target.files[0]); e.target.value = ''; return; } if (e.target.dataset.chk) { S.settings[e.target.dataset.chk] = e.target.checked; save(); } });
 window.addEventListener('hashchange', () => { if (route()[0] !== 'talk' || !route()[1]) { if (STT.state === 'listening') sttStop(); TALK.speaking = false; } });
 
@@ -1037,7 +1136,7 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol) && !windo
   navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadSW && !reloaded) { reloaded = true; location.reload(); } });
 }
 
-window.__TP = { T, toTrad, PHRASES, PTOPICS, snapshot, autoBackup, applyBackup, lsGet, sumOf, ORDER, ALL, toneOf, toneRule, buildQs, availTypes, startSes, buildPrompt:() => buildPrompt(SCENES[1]), parseAI, roColor };
+window.__TP = { get ses() { return SES; }, T, toTrad, PHRASES, PTOPICS, snapshot, autoBackup, applyBackup, lsGet, sumOf, ORDER, ALL, toneOf, toneRule, buildQs, availTypes, startSes, buildPrompt:() => buildPrompt(SCENES[1]), parseAI, roColor };
 applyAccent();
 autoBackup('daily');
 render();
