@@ -13,7 +13,8 @@ const ctx = {
 };
 ctx.window = ctx; ctx.addEventListener = (t, f) => { listeners['w' + t] = f; };
 vm.createContext(ctx);
-for (let i = 1; i <= 6; i++) vm.runInContext(fs.readFileSync(path.join(root, 'src/data/l' + i + '.js'), 'utf8'), ctx, { filename: 'l' + i + '.js' });
+const DATA = [1, 2, 3, 4, 5, 6].map((i) => 'l' + i).concat([1, 2, 3, 4, 5, 6].map((i) => 'tr' + i), ['phrases', 'ui-cjk', 'zht']);
+DATA.forEach((f) => vm.runInContext(fs.readFileSync(path.join(root, 'src/data/' + f + '.js'), 'utf8'), ctx, { filename: f + '.js' }));
 vm.runInContext(fs.readFileSync(path.join(root, 'src/app.js'), 'utf8'), ctx, { filename: 'app.js' });
 
 const TP = ctx.__TP; let errs = 0; const err = (m) => { errs++; console.log('ERR', m); };
@@ -33,6 +34,17 @@ TP.ORDER.forEach((u) => {
   u.sents.forEach((s) => { if (!s.ro || !s.en || !s.tl) err(u.id + ' incomplete sentence ' + s.th); if (s.tok.length < 2) err(u.id + ' sentence not tokenised ' + s.th); });
   const ms = (u.n.en.join(' ') + u.n.tl.join(' ')).match(/\[\[[^\]]*$/); if (ms) err(u.id + ' unclosed [[');
 });
+// Chinese and Japanese: every title, note, word and sentence
+TP.ORDER.forEach((u) => {
+  if (!u.t.zh || !u.t.ja) err(u.id + ' missing zh/ja title');
+  ['zh', 'ja'].forEach((l) => { if (!u.n[l] || u.n[l].length !== u.n.en.length) err(u.id + ' notes ' + l + ' count'); });
+  u.items.concat(u.sents).forEach((it) => { if (!it.zh || !it.ja) err(u.id + ' missing zh/ja: ' + it.th); });
+});
+console.log('phrasebook', TP.PHRASES.length, 'phrases in', TP.PTOPICS.length, 'topics');
+if (TP.PHRASES.length < 300) err('phrasebook too small');
+TP.PHRASES.forEach((p) => { if (!p.ro || !p.en || !p.tl || !p.zh || !p.ja) err('phrase incomplete ' + p.th); if (/[฀-๿]/.test(p.ro)) err('thai in phrase roman ' + p.th); });
+const keys = Object.keys(TP.T.en); ['tl', 'zh', 'zht', 'ja'].forEach((l) => { const miss = keys.filter((k) => TP.T[l][k] == null && !/^(readTl|readEn|langBoth)$/.test(k)); if (miss.length) err(l + ' missing UI keys: ' + miss.join(', ')); });
+if (TP.toTrad('这里的课程会发音') !== '這裡的課程會發音') err('toTrad ' + TP.toTrad('这里的课程会发音'));
 // romanization diacritic sanity: syllable count vs marks
 let toneItems = 0; TP.ALL.forEach((i) => { if (TP.toneOf(i.ro)) toneItems++; });
 console.log('single-syllable tone items', toneItems);
@@ -69,8 +81,11 @@ console.log('question types generated', JSON.stringify(types));
 const routes = ['', 'level-1', 'level-6', 'unit-1-1', 'unit-2-5', 'unit-6-3', 'review', 'script-cons', 'script-vowels', 'script-rules', 'script-drill', 'words', 'progress', 'prefs', 'talk', 'talk-market', 'run-practice-1-1', 'run-quiz-1-10', 'run-test-1', 'run-rule-0', 'run-cls-0'];
 const st = JSON.parse(store['thaipath.v1'] || '{}');
 store['thaipath.v1'] = JSON.stringify(Object.assign(st, { settings: { lang: 'both', roman: 'auto', rate: 0.8, onboarded: true, unlockAll: true } }));
-vm.runInContext(fs.readFileSync(path.join(root, 'src/app.js'), 'utf8'), ctx);
-routes.forEach((r) => { ctx.location.hash = '#' + r; try { listeners.whashchange(); if (!html.innerHTML || html.innerHTML.length < 50) err('empty render ' + r); } catch (e) { err('render ' + r + ': ' + e.message); } });
+['en', 'tl', 'zh', 'zht', 'ja'].forEach((lang) => {
+  const st2 = JSON.parse(store['thaipath.v1'] || '{}'); st2.settings.lang = lang; store['thaipath.v1'] = JSON.stringify(st2);
+  vm.runInContext(fs.readFileSync(path.join(root, 'src/app.js'), 'utf8'), ctx);
+  routes.forEach((r) => { ctx.location.hash = '#' + r; try { listeners.whashchange(); if (!html.innerHTML || html.innerHTML.length < 50) err(lang + ' empty render ' + r); if (lang !== 'en' && /undefined/.test(html.innerHTML)) err(lang + ' undefined in ' + r); } catch (e) { err(lang + ' render ' + r + ': ' + e.message); } });
+});
 const pr=TP.buildPrompt(); if(pr.length<500) err('prompt'); const pj=TP.parseAI('blah {"reply":{"th":"x"}} end'); if(pj.reply.th!=='x') err('parseAI'); if(!/tn falling/.test(TP.roColor('kâ'))) err('roColor');
 console.log(errs ? errs + ' error(s)' : 'ALL OK');
 process.exit(errs ? 1 : 0);

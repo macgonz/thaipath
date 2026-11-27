@@ -20,7 +20,7 @@ const T = {
     tryAgain:'Try again', backUnit:'Back to the lesson', nextUnit:'Next unit', home:'Home', drills:'Drills',
     due:'cards to review', reviewNow:'Review now', noDue:'Nothing to review right now.', reviewExtra:'Practise anyway', deckEmpty:'Your deck is empty. Finish a practice or quiz to add words.',
     showAnswer:'Show answer', again:'Again', hard:'Hard', good:'Good', easy:'Easy', reviewDone:'Review finished', inDeck:'in deck', mastered:'mastered', boxes:'Cards by memory strength',
-    searchPh:'Search in Thai, English or Filipino', results:'results',
+    searchPh:'Search in Thai, English or romanization', results:'results',
     streak:'day streak', streakS:'days', wordsLearned:'words in deck', accuracy:'accuracy', unitsDone:'units done', today:'answers today', seeProgress:'Progress', last28:'Last 4 weeks',
     teachLang:'Teaching language', langEn:'English', langTl:'Filipino', langBoth:'Both',
     roman:'Romanization', roman_auto:'Auto: shown in Levels 1–2, then tap to show', roman_always:'Always show', roman_hidden:'Hide until tapped',
@@ -60,7 +60,10 @@ const T = {
     sumWords:'{w} words', sumUnits:'{u} units done',
     chatMode:'Chat', voiceMode:'Voice', tapSpeak:'Tap the mic and speak', listening:'Listening… tap to send', speaking:'Ploy is speaking. Tap to interrupt',
     handsFree:'Hands-free: listen again after Ploy speaks', handsFreeShort:'Hands-free', speakIn:'I’ll speak', noMic:'Voice input isn’t available in this view. It works in the installed app: Chrome on Android, Safari on iPhone and iPad, or Chrome on a computer.',
-    micDenied:'Microphone access was refused. Allow it in your browser or phone settings, then tap the mic again.', notHeard:'Didn’t catch that. Tap the mic and try again.', dictate:'Speak instead of typing'
+    micDenied:'Microphone access was refused. Allow it in your browser or phone settings, then tap the mic again.', notHeard:'Didn’t catch that. Tap the mic and try again.', dictate:'Speak instead of typing',
+    langZh:'简体中文', langZht:'繁體中文', langJa:'日本語', vocabTab:'Vocabulary',
+    phrases:'Phrases', phrasesN:'phrases', allTopics:'All', phrasesSub:'Everyday Thai for travel and daily life. Tap any phrase to hear it.', fromPhrasebook:'Phrasebook',
+    pt_greet:'Greetings & manners', pt_chat:'Small talk', pt_food:'Eating out', pt_shop:'Shopping', pt_travel:'Getting around', pt_hotel:'Hotels', pt_time:'Time & plans', pt_help:'Emergencies', pt_feel:'Feelings & reactions', pt_work:'At work', pt_phone:'Phone & internet', pt_love:'Friends & dating'
   },
   tl: {
     learn:'Aral', talk:'Usap', review:'Repaso', script:'Sulat', words:'Salita', progress:'Progreso', prefs:'Settings',
@@ -78,7 +81,7 @@ const T = {
     tryAgain:'Subukan muli', backUnit:'Bumalik sa aralin', nextUnit:'Susunod na yunit', home:'Home', drills:'Drill',
     due:'kard na irerepaso', reviewNow:'Magrepaso', noDue:'Wala pang irerepaso.', reviewExtra:'Magsanay pa rin', deckEmpty:'Wala pang laman ang deck mo. Tapusin ang isang pagsasanay o pagsusulit para madagdagan.',
     showAnswer:'Ipakita ang sagot', again:'Ulitin', hard:'Mahirap', good:'Ayos', easy:'Madali', reviewDone:'Tapos ang repaso', inDeck:'sa deck', mastered:'kabisado', boxes:'Mga kard ayon sa tibay ng alaala',
-    searchPh:'Maghanap sa Thai, Ingles o Filipino', results:'resulta',
+    searchPh:'Maghanap sa Thai, Filipino o romanisasyon', results:'resulta',
     streak:'araw na sunod-sunod', streakS:'araw', wordsLearned:'salita sa deck', accuracy:'katumpakan', unitsDone:'tapos na yunit', today:'sagot ngayon', seeProgress:'Progreso', last28:'Huling 4 na linggo',
     teachLang:'Wika ng pagtuturo', langEn:'English', langTl:'Filipino', langBoth:'Pareho',
     roman:'Romanisasyon', roman_auto:'Auto: makikita sa Antas 1–2, tapos pindutin para makita', roman_always:'Laging ipakita', roman_hidden:'Itago hanggang pindutin',
@@ -117,9 +120,23 @@ const T = {
     sumWords:'{w} salita', sumUnits:'{u} tapos na yunit',
     chatMode:'Chat', voiceMode:'Boses', tapSpeak:'Pindutin ang mic at magsalita', listening:'Nakikinig… pindutin para ipadala', speaking:'Nagsasalita si Ploy. Pindutin para sumingit',
     handsFree:'Hands-free: makinig ulit pagkatapos magsalita ni Ploy', handsFreeShort:'Hands-free', speakIn:'Magsasalita ako sa', noMic:'Hindi magagamit ang boses dito. Gumagana ito sa naka-install na app: Chrome sa Android, Safari sa iPhone at iPad, o Chrome sa computer.',
-    micDenied:'Hindi pinayagan ang mikropono. Payagan ito sa settings ng browser o telepono, tapos pindutin ulit ang mic.', notHeard:'Hindi kita narinig. Pindutin ang mic at subukan ulit.', dictate:'Magsalita sa halip na mag-type'
+    micDenied:'Hindi pinayagan ang mikropono. Payagan ito sa settings ng browser o telepono, tapos pindutin ulit ang mic.', notHeard:'Hindi kita narinig. Pindutin ang mic at subukan ulit.', dictate:'Magsalita sa halip na mag-type',
+    langZh:'简体中文', langZht:'繁體中文', langJa:'日本語', vocabTab:'Bokabularyo',
+    phrases:'Mga parirala', phrasesN:'parirala', allTopics:'Lahat', phrasesSub:'Thai na pang-araw-araw at pambiyahe. Pindutin ang parirala para marinig.', fromPhrasebook:'Mga parirala',
+    pt_greet:'Pagbati at magandang asal', pt_chat:'Kuwentuhan', pt_food:'Pagkain sa labas', pt_shop:'Pamimili', pt_travel:'Pagbibiyahe', pt_hotel:'Hotel', pt_time:'Oras at plano', pt_help:'Emergency', pt_feel:'Damdamin at reaksyon', pt_work:'Sa trabaho', pt_phone:'Telepono at internet', pt_love:'Kaibigan at pag-ibig'
   }
 };
+
+// Chinese and Japanese menus; Traditional Chinese is converted from Simplified.
+const UIX = window.THAI_UI || {};
+['zh', 'ja'].forEach((k) => { if (UIX[k]) T[k] = Object.assign({}, UIX[k]); });
+const ZHT = window.THAI_ZHT || { c:'', p:[] };
+const ZMAP = {}; { const a = Array.from(ZHT.c || ''); for (let i = 0; i + 1 < a.length; i += 2) ZMAP[a[i]] = a[i + 1]; }
+const toTrad = (s) => { if (s == null || s === '') return s; let o = String(s); const P = ZHT.p || []; P.forEach((x, i) => { o = o.split(x[0]).join(String.fromCharCode(0xE000 + i)); }); return Array.from(o).map((ch) => { const c = ch.charCodeAt(0) - 0xE000; return c >= 0 && c < P.length ? P[c][1] : ZMAP[ch] || ch; }).join(''); };
+if (T.zh) { T.zht = {}; Object.keys(T.zh).forEach((k) => { T.zht[k] = toTrad(T.zh[k]); }); T.zht.langZh = T.zh.langZh; T.zht.langZht = T.zh.langZht; }
+const LANGS = ['en', 'tl', 'zh', 'zht', 'ja'];
+const LOCALE = { en:'en-GB', tl:'fil-PH', zh:'zh-CN', zht:'zh-TW', ja:'ja-JP' };
+const HTML_LANG = { en:'en', tl:'fil', zh:'zh-Hans', zht:'zh-Hant', ja:'ja' };
 
 const SCENES = [
   { id:'greet', th:'สวัสดี', t:{en:'Meet someone new', tl:'Makipagkilala'}, d:{en:'Names, where you’re from, what you do', tl:'Pangalan, taga-saan, trabaho'}, brief:'You meet the learner for the first time at a friend’s party in Bangkok. Get to know them.' },
@@ -129,6 +146,7 @@ const SCENES = [
   { id:'work', th:'งาน', t:{en:'Small talk at work', tl:'Kuwentuhan sa trabaho'}, d:{en:'Weekend plans, lunch, the boss', tl:'Plano sa weekend, tanghalian, amo'}, brief:'You are the learner’s Thai colleague. Chat during a coffee break about work, lunch and weekend plans.' },
   { id:'free', th:'คุย', t:{en:'Free chat', tl:'Malayang usapan'}, d:{en:'Any topic you like', tl:'Kahit anong paksa'}, brief:'Casual chat as friends. Follow whatever topic the learner brings up; if none, ask about their day.' }
 ];
+SCENES.forEach((s) => { const x = UIX.scenes && UIX.scenes[s.id]; if (x) { s.t.zh = x.t[0]; s.t.ja = x.t[1]; s.d.zh = x.d[0]; s.d.ja = x.d[1]; } });
 
 // ---------- data ----------
 const LEVELS = window.THAI_LEVELS || [];
@@ -142,6 +160,26 @@ LEVELS.forEach((lv) => {
     u.sents = rows(u.s).map((r) => { const tok = r[0].split('·').map((x) => x.trim()).filter(Boolean); return { tok, th:tok.join(''), ro:r[1]||'', en:r[2]||'', tl:r[3]||r[2]||'', unit:u.id, key:tok.join('') + '|' + r[1] }; });
   });
 });
+// Chinese and Japanese course text (src/data/tr*.js), matched line by line.
+const TR = window.THAI_TR || {};
+LEVELS.forEach((lv) => {
+  const tr = TR[lv.id]; if (!tr) return;
+  if (tr.t) lv.t = Object.assign({}, lv.t, tr.t);
+  if (tr.d) lv.d = Object.assign({}, lv.d, tr.d);
+  lv.units.forEach((u) => {
+    const x = tr.u && tr.u[u.id]; if (!x) return;
+    if (x.t) u.t = Object.assign({}, u.t, { zh:x.t[0], ja:x.t[1] });
+    if (x.n) u.n = Object.assign({}, u.n || {}, x.n);
+    rows(x.v).forEach((r, i) => { const it = u.items[i]; if (it) { it.zh = r[0]; it.ja = r[1] || r[0]; } });
+    rows(x.s).forEach((r, i) => { const s = u.sents[i]; if (s) { s.zh = r[0]; s.ja = r[1] || r[0]; } });
+  });
+});
+// Phrasebook (src/data/phrases.js)
+const PHRASES = [], PTOPICS = [];
+(window.THAI_PHRASES || []).forEach((tp) => {
+  PTOPICS.push(tp);
+  rows(tp.v).forEach((r) => { const tok = r[0].split('·').map((x) => x.trim()).filter(Boolean); PHRASES.push({ tok, th:tok.join(''), ro:r[1]||'', en:r[2]||'', tl:r[3]||r[2]||'', zh:r[4]||'', ja:r[5]||'', topic:tp.id, key:'p|' + tok.join('') }); });
+});
 
 // ---------- state ----------
 const SKEY = 'thaipath.v1';
@@ -150,9 +188,9 @@ let S = DEF();
 try { const raw = localStorage.getItem(SKEY); if (raw) S = Object.assign(DEF(), JSON.parse(raw)); S.settings = Object.assign(DEF().settings, S.settings); if (S.settings.lang === 'both') S.settings.lang = 'en'; if (!S.settings.accentSet || S.settings.accent === 'andaman') S.settings.accent = 'elephant'; } catch (e) { /* storage unavailable */ }
 const save = () => { try { localStorage.setItem(SKEY, JSON.stringify(S)); } catch (e) { /* ignore */ } };
 
-const L = () => (S.settings.lang === 'tl' ? 'tl' : 'en');
+const L = () => (LANGS.includes(S.settings.lang) ? S.settings.lang : 'en');
 const t = (k, v) => { let s = (T[L()][k] != null ? T[L()][k] : T.en[k]) || k; if (v) Object.keys(v).forEach((x) => { s = s.replace('{' + x + '}', v[x]); }); return s; };
-const tx = (o) => (o ? (L() === 'tl' ? o.tl || o.en : o.en) : '');
+const tx = (o) => { if (!o) return ''; const l = L(); if (o[l]) return o[l]; if (l === 'zht' && o.zh) return (o.zht = toTrad(o.zh)); return o.en || ''; };
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
 const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
@@ -160,8 +198,8 @@ const DAY = 86400000;
 const dkey = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 const today = () => dkey(new Date());
 
-const mean = (it) => { const l = S.settings.lang; if (l === 'tl') return it.tl; if (l === 'both' && it.tl && it.tl !== it.en) return it.en + ' / ' + it.tl; return it.en; };
-const meanHTML = (it) => { const l = S.settings.lang; if (l === 'both' && it.tl && it.tl !== it.en) return esc(it.en) + '<span class="tl">' + esc(it.tl) + '</span>'; return esc(mean(it)); };
+const mean = (it) => tx(it);
+const meanHTML = (it) => esc(mean(it));
 
 // ---------- tones ----------
 function toneOf(ro) {
@@ -274,7 +312,7 @@ const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); retu
 const cleanState = () => { const c = JSON.parse(JSON.stringify(S)); c.settings.aiKey = ''; return c; };
 const sumOf = (st) => ({ w:Object.keys(st.srs || {}).filter((k) => KEY[k]).length, u:ORDER.filter((u) => ((st.units || {})[u.id] && st.units[u.id].done) || (st.tested || {})[u.level]).length });
 const sumText = (m) => (m.w === 1 && L() === 'en' ? '1 word' : t('sumWords', { w:m.w })) + ', ' + (m.u === 1 && L() === 'en' ? '1 unit done' : t('sumUnits', { u:m.u }));
-const when = (ms) => { try { return new Date(ms).toLocaleString(L() === 'tl' ? 'fil-PH' : 'en-GB', { day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' }); } catch (e) { return new Date(ms).toISOString().slice(0, 16).replace('T', ' '); } };
+const when = (ms) => { try { return new Date(ms).toLocaleString(LOCALE[L()] || 'en-GB', { day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' }); } catch (e) { return new Date(ms).toISOString().slice(0, 16).replace('T', ' '); } };
 function logEvent(type, d) { const log = lsGet(LKEY, []); log.unshift(Object.assign({ t:Date.now(), type }, d || {})); lsSet(LKEY, log.slice(0, 80)); }
 function snapshot(reason) {
   const snaps = lsGet(BKEY, []), data = cleanState(), sum = sumOf(data);
@@ -360,6 +398,7 @@ function shell(title, body, opts) {
 
 function render() {
   const r = route();
+  try { document.documentElement.lang = HTML_LANG[L()] || 'en'; } catch (e) { /* no DOM */ }
   if (!S.settings.onboarded) { app.innerHTML = viewWelcome(); return; }
   let html;
   switch (r[0]) {
@@ -386,7 +425,7 @@ function render() {
 function viewWelcome() {
   return '<main class="welcome">' + ELE('hero-ele', true) + '<div class="hello" lang="th">สวัสดี</div><div class="ro" style="font-size:18px">' + roColor('sà-wàt-dii') + '</div><h1>' + esc(t('welcome')) + '</h1><p>' + esc(t('welcomeSub')) + '</p>' +
     '<p style="color:var(--ink);font-weight:600;margin-top:26px">' + esc(t('chooseLang')) + '</p><div class="stack">' +
-    '<button class="btn tea" data-act="onboard" data-v="en">English</button><button class="btn" data-act="onboard" data-v="tl">Filipino</button></div></main>';
+    LANGS.map((l, i) => '<button class="btn' + (i ? '' : ' tea') + '" data-act="onboard" data-v="' + l + '" lang="' + HTML_LANG[l] + '">' + esc(T.en['lang' + { en:'En', tl:'Tl', zh:'Zh', zht:'Zht', ja:'Ja' }[l]]) + '</button>').join('') + '</div></main>';
 }
 
 const ring = (pct, label) => { const C = 2 * Math.PI * 20; return '<span class="ring"><svg viewBox="0 0 48 48"><circle class="bg" cx="24" cy="24" r="20"/><circle class="fg" cx="24" cy="24" r="20" stroke-dasharray="' + (C * pct / 100).toFixed(1) + ' ' + C.toFixed(1) + '"/></svg><span>' + label + '</span></span>'; };
@@ -441,10 +480,10 @@ function viewUnit(u) {
   if (!unitOpen(u)) return shell(tx(u.t), '<div class="testbox" style="margin-top:20px"><p>' + esc(t('lockedMsg')) + '</p><a class="btn" href="#level-' + u.level + '">' + esc(t('level')) + ' ' + u.level + '</a></div>', { back:'level-' + u.level });
   roCur = showRo(u.level);
   S.units[u.id] = S.units[u.id] || {}; S.units[u.id].seen = 1; save();
-  const notes = u.n ? ((S.settings.lang === 'both' && NOTE_ALT) || L() === 'tl' ? u.n.tl : u.n.en) || u.n.en : [];
+  const notes = u.n ? (L() === 'zht' && u.n.zh ? (u.n.zht = u.n.zht || u.n.zh.map(toTrad)) : u.n[L()]) || u.n.en : [];
   let b = '<p class="crumb">' + esc(t('level')) + ' ' + u.level + ', ' + esc(t('unit').toLowerCase()) + ' ' + (u.idx + 1) + '</p>';
   if (u.id === '1-1') b += toneLegend();
-  if (notes.length) b += '<section class="notes">' + notes.map((p) => '<p>' + md(p) + '</p>').join('') + (S.settings.lang === 'both' ? '<button class="link" data-act="noteAlt">' + esc(NOTE_ALT ? t('readEn') : t('readTl')) + '</button>' : '') + '</section>';
+  if (notes.length) b += '<section class="notes">' + notes.map((p) => '<p>' + md(p) + '</p>').join('') + '</section>';
   if (u.kind === 'glyph') {
     b += '<h2 class="sec">' + esc(u.vow ? t('vowels') : t('consonants')) + '</h2><div class="glyphs">' + u.items.map((it) => '<div class="glyph' + (it.x ? ' c' + it.x : '') + '" data-act="say" data-say="' + esc(sayOf(it)) + '"><div class="gl" lang="th">' + esc(it.th) + '</div><div class="ro">' + roColor(it.ro) + '</div><div class="small">' + meanHTML(it) + '</div></div>').join('') + '</div>';
   } else {
@@ -641,18 +680,33 @@ function viewScript(tab) {
 }
 
 // ---------- words ----------
-let DQ = '', DICT = null;
+let DQ = '', DICT = null, WMODE = 'words', PTOPIC = '';
 const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/ʉ/g, 'ue').replace(/ɛ/g, 'ae').replace(/ɔ/g, 'aw').replace(/ə/g, 'oe');
+const srch = (it) => norm(it.th + ' ' + it.ro + ' ' + it.ro.replace(/[\s-]/g, '') + ' ' + it.en + ' ' + it.tl + ' ' + (it.zh || '') + ' ' + toTrad(it.zh || '') + ' ' + (it.ja || ''));
 function dictIndex() {
-  if (DICT) return DICT; const seen = new Set(); DICT = [];
-  ORDER.forEach((u) => u.items.concat(u.sents).forEach((it) => { const k = it.th + '|' + it.en; if (seen.has(k)) return; seen.add(k); DICT.push({ it, u, s:norm(it.th + ' ' + it.ro + ' ' + it.ro.replace(/[\s-]/g, '') + ' ' + it.en + ' ' + it.tl) }); }));
+  if (DICT) return DICT; const seen = new Set(); DICT = { words:[], phrases:[] };
+  ORDER.forEach((u) => u.items.concat(u.sents).forEach((it) => { const k = it.th + '|' + it.en; if (seen.has(k)) return; seen.add(k); DICT.words.push({ it, u, s:srch(it) }); }));
+  PHRASES.forEach((it) => DICT.phrases.push({ it, s:srch(it) }));
   return DICT;
 }
-const viewWords = () => shell(t('words'), '<input id="dq" class="search" type="search" placeholder="' + esc(t('searchPh')) + '" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="' + esc(t('searchPh')) + '"><div id="dres"></div>');
+const viewWords = () => {
+  const idx = dictIndex();
+  const seg = '<div class="wseg" role="tablist">' + [['words', t('vocabTab'), idx.words.length], ['phrases', t('phrases'), idx.phrases.length]].map((x) => '<button role="tab" aria-selected="' + (WMODE === x[0]) + '" class="' + (WMODE === x[0] ? 'on' : '') + '" data-act="wmode" data-v="' + x[0] + '">' + esc(x[1]) + '<span>' + x[2] + '</span></button>').join('') + '</div>';
+  return shell(t('words'), seg + '<input id="dq" class="search" type="search" placeholder="' + esc(t('searchPh')) + '" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="' + esc(t('searchPh')) + '"><div id="dres"></div>');
+};
+const phraseRow = (it) => '<div class="row sent" data-act="say" data-say="' + esc(it.th) + '"><div class="meta"><div class="th" lang="th">' + esc(it.tok.join(' ')) + '</div><span class="ro">' + roColor(it.ro) + '</span><div class="mn">' + meanHTML(it) + '</div></div><span class="spk">' + ic('spk') + '</span></div>';
 function wordSearch() {
   const el = document.getElementById('dres'); if (!el) return;
-  const q = norm(DQ.trim()), idx = dictIndex(), res = q ? idx.filter((d) => d.s.includes(q)) : idx.filter((d, i) => i % 23 === 0);
-  el.innerHTML = '<p class="note">' + (q ? res.length + ' ' + esc(t('results')) : idx.length + ' ' + esc(t('wordsN'))) + '</p><div class="rows">' + res.slice(0, 120).map((d) => '<div class="row" data-act="say" data-say="' + esc(d.it.tok ? d.it.th : sayOf(d.it)) + '"><div class="meta"><div class="th" lang="th" style="font-size:22px">' + esc(d.it.tok ? d.it.tok.join(' ') : d.it.th) + '</div><span class="ro">' + roColor(d.it.ro) + '</span><div class="mn">' + meanHTML(d.it) + '</div><a class="from" href="#unit-' + d.u.id + '">' + esc(t('level')) + ' ' + d.u.level + ': ' + esc(tx(d.u.t)) + '</a></div><span class="spk">' + ic('spk') + '</span></div>').join('') + '</div>';
+  const q = norm(DQ.trim()), idx = dictIndex();
+  if (WMODE === 'phrases') {
+    const chips = '<div class="ptopics">' + [['', t('allTopics')]].concat(PTOPICS.map((tp) => [tp.id, t('pt_' + tp.id)])).map((x) => '<button class="pill' + (PTOPIC === x[0] ? ' on' : '') + '" data-act="ptopic" data-v="' + x[0] + '">' + esc(x[1]) + '</button>').join('') + '</div>';
+    const res = idx.phrases.filter((d) => (!PTOPIC || d.it.topic === PTOPIC) && (!q || d.s.includes(q)));
+    let h = chips + '<p class="note">' + (q ? res.length + ' ' + esc(t('results')) : esc(t('phrasesSub'))) + '</p>';
+    PTOPICS.forEach((tp) => { const g = res.filter((d) => d.it.topic === tp.id); if (g.length) h += '<h2 class="sec">' + esc(t('pt_' + tp.id)) + ' <span class="pth2" lang="th">' + esc(tp.th) + '</span></h2><div class="rows">' + g.map((d) => phraseRow(d.it)).join('') + '</div>'; });
+    el.innerHTML = h; return;
+  }
+  const res = q ? idx.words.filter((d) => d.s.includes(q)) : idx.words.filter((d, i) => i % 23 === 0);
+  el.innerHTML = '<p class="note">' + (q ? res.length + ' ' + esc(t('results')) : idx.words.length + ' ' + esc(t('wordsN'))) + '</p><div class="rows">' + res.slice(0, 120).map((d) => '<div class="row" data-act="say" data-say="' + esc(d.it.tok ? d.it.th : sayOf(d.it)) + '"><div class="meta"><div class="th" lang="th" style="font-size:22px">' + esc(d.it.tok ? d.it.tok.join(' ') : d.it.th) + '</div><span class="ro">' + roColor(d.it.ro) + '</span><div class="mn">' + meanHTML(d.it) + '</div><a class="from" href="#unit-' + d.u.id + '">' + esc(t('level')) + ' ' + d.u.level + ': ' + esc(tx(d.u.t)) + '</a></div><span class="spk">' + ic('spk') + '</span></div>').join('') + '</div>';
 }
 
 // ---------- progress ----------
@@ -671,7 +725,7 @@ let RESET_ARM = false;
 function viewPrefs() {
   const opt = (k, v, label) => '<button class="pill' + (String(S.settings[k]) === String(v) ? ' on' : '') + '" data-act="set" data-k="' + k + '" data-v="' + v + '">' + esc(label) + '</button>';
   let b = '<section class="pref"><h2>' + esc(t('accent')) + '</h2><div class="swatches" role="radiogroup" aria-label="' + esc(t('accent')) + '">' + ACCENTS.map((a) => '<button class="sw' + ((S.settings.accent || 'elephant') === a[0] ? ' on' : '') + '" role="radio" aria-checked="' + ((S.settings.accent || 'elephant') === a[0]) + '" data-act="accent" data-v="' + a[0] + '" aria-label="' + esc(t('ac_' + a[0])) + '" title="' + esc(t('ac_' + a[0])) + '"><i style="background:' + a[1] + ';color:' + a[2] + '">' + ic('check') + '</i></button>').join('') + '</div></section>';
-  b += '<section class="pref"><h2>' + esc(t('teachLang')) + '</h2><div class="pills">' + opt('lang', 'en', t('langEn')) + opt('lang', 'tl', t('langTl')) + '</div></section>';
+  b += '<section class="pref"><h2>' + esc(t('teachLang')) + '</h2><div class="pills">' + opt('lang', 'en', t('langEn')) + opt('lang', 'tl', t('langTl')) + opt('lang', 'zh', t('langZh')) + opt('lang', 'zht', t('langZht')) + opt('lang', 'ja', t('langJa')) + '</div></section>';
   b += '<section class="pref"><h2>' + esc(t('roman')) + '</h2><div class="pills col">' + opt('roman', 'auto', t('roman_auto')) + opt('roman', 'always', t('roman_always')) + opt('roman', 'hidden', t('roman_hidden')) + '</div><p class="note">' + esc(t('toneKey')) + '</p>' + toneLegend() + '</section>';
   b += '<section class="pref"><h2>' + esc(t('speed')) + ': <span id="rv">' + S.settings.rate + '</span>×</h2><input type="range" min="0.5" max="1.2" step="0.05" value="' + S.settings.rate + '" data-in="rate" aria-label="' + esc(t('speed')) + '"><button class="btn line" data-act="say" data-say="สวัสดีค่ะ ยินดีที่ได้รู้จัก">' + ic('spk') + esc(t('testVoice')) + '</button>' +
     '<p class="note ' + (hasTTS() ? 'okc' : 'badc') + '">' + (hasTTS() ? esc(t('voiceOk')) + ' ' + esc(thVoice ? thVoice.name : 'device') : esc(t('voiceNone'))) + '</p>' + (hasTTS() ? '' : '<p class="note">' + esc(t('voiceHelp')) + '</p>') + '</section>';
@@ -737,7 +791,7 @@ function knownWords() {
   return shuffle(src).slice(0, 60).map((i) => i.th).join(', ');
 }
 function buildPrompt(sc) {
-  const lvl = curLevel(), lang = S.settings.lang === 'tl' ? 'Filipino' : 'English';
+  const lvl = curLevel(), LN = { en:'English', tl:'Filipino', zh:'Simplified Chinese', zht:'Traditional Chinese (Taiwan style)', ja:'Japanese' }, lang = LN[L()] || 'English', xk = ['zh', 'zht', 'ja'].includes(L()) ? L() : '';
   const lines = TALK.msgs.map((m) => (m.who === 'ai' ? 'Ploy: ' + m.th : 'Learner: ' + m.text)).join('\n');
   return 'You are Ploy (พลอย), a warm, patient Thai woman from Bangkok chatting with a Thai learner inside the ThaiPath app.\n' +
     'Situation: ' + sc.brief + '\n' +
@@ -747,8 +801,8 @@ function buildPrompt(sc) {
     '- Romanize in this exact style: hyphens between syllables of one word, spaces between words, tone marks on the vowel (mid: none, low: à, falling: â, high: á, rising: ǎ), long vowels doubled, special vowels ʉ ɛ ɔ ə, bp for ป, dt for ต, g for ก, k for ข/ค, p for พ/ผ, t for ท/ถ. Example: สวัสดีค่ะ = sà-wàt-dii kâ; ไปไหนมาคะ = bpai nǎi maa ká.\n' +
     '- Look at the learner’s LAST message. If it has a mistake, sounds unnatural, or is not in Thai, set ok=false and give a natural Thai version they could have said, its romanization, and one short friendly sentence in ' + lang + ' explaining why. If it was good Thai, set ok=true and leave the other fields empty.\n' +
     '- Give 3 short replies the learner could say next, at their level.\n' +
-    '- Translations: "en" in English, "tl" in Filipino (Tagalog-based, natural everyday Filipino).\n' +
-    'Return ONLY this JSON, nothing else:\n{"reply":{"th":"","ro":"","en":"","tl":""},"check":{"ok":true,"th":"","ro":"","note":""},"next":[{"th":"","ro":"","en":"","tl":""}]}\n\n' +
+    '- Translations: "en" in English, "tl" in Filipino (Tagalog-based, natural everyday Filipino)' + (xk ? ', "' + xk + '" in natural ' + lang : '') + '.\n' +
+    'Return ONLY this JSON, nothing else:\n{"reply":{"th":"","ro":"","en":"","tl":""' + (xk ? ',"' + xk + '":""' : '') + '},"check":{"ok":true,"th":"","ro":"","note":""},"next":[{"th":"","ro":"","en":"","tl":""}]}\n\n' +
     (lines ? 'Conversation so far:\n' + lines + '\n\nWrite Ploy’s next turn.' : 'Start the conversation now with a short greeting that fits the situation. Set "check" to null.');
 }
 async function askAI(prompt) {
@@ -839,7 +893,7 @@ async function aiTurn() {
     const last = TALK.msgs[TALK.msgs.length - 1];
     if (last && last.who === 'me' && out.check) last.check = out.check;
     const r = out.reply || {};
-    TALK.msgs.push({ who:'ai', th:String(r.th || ''), ro:String(r.ro || ''), en:String(r.en || ''), tl:String(r.tl || ''), next:Array.isArray(out.next) ? out.next.slice(0, 3) : [] });
+    TALK.msgs.push({ who:'ai', th:String(r.th || ''), ro:String(r.ro || ''), en:String(r.en || ''), tl:String(r.tl || ''), zh:String(r.zh || ''), zht:String(r.zht || ''), ja:String(r.ja || ''), next:Array.isArray(out.next) ? out.next.slice(0, 3) : [] });
     tally(true); save();
     TALK.reply = String(r.th || '');
   } catch (e) { TALK.err = aiErrText(e); }
@@ -924,6 +978,8 @@ document.addEventListener('click', (e) => {
   if (a === 'onboard') { S.settings.lang = el.dataset.v; S.settings.onboarded = true; save(); render(); return; }
   if (a === 'romanCycle') { const o = ['auto', 'always', 'hidden']; S.settings.roman = o[(o.indexOf(S.settings.roman) + 1) % 3]; save(); toast(t('roman') + ': ' + t('roman_' + S.settings.roman)); render(); return; }
   if (a === 'noteAlt') { NOTE_ALT = !NOTE_ALT; render(); return; }
+  if (a === 'wmode') { WMODE = el.dataset.v; PTOPIC = ''; render(); return; }
+  if (a === 'ptopic') { PTOPIC = el.dataset.v; wordSearch(); return; }
   if (a === 'set') { S.settings[el.dataset.k] = el.dataset.v; save(); DICT = null; render(); return; }
   if (a === 'flip') { REV.show = true; render(); return; }
   if (a === 'rg') { revGrade(+el.dataset.g); return; }
@@ -981,7 +1037,7 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol) && !windo
   navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadSW && !reloaded) { reloaded = true; location.reload(); } });
 }
 
-window.__TP = { snapshot, autoBackup, applyBackup, lsGet, sumOf, ORDER, ALL, toneOf, toneRule, buildQs, availTypes, startSes, buildPrompt:() => buildPrompt(SCENES[1]), parseAI, roColor };
+window.__TP = { T, toTrad, PHRASES, PTOPICS, snapshot, autoBackup, applyBackup, lsGet, sumOf, ORDER, ALL, toneOf, toneRule, buildQs, availTypes, startSes, buildPrompt:() => buildPrompt(SCENES[1]), parseAI, roColor };
 applyAccent();
 autoBackup('daily');
 render();

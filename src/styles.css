@@ -390,3 +390,20 @@ main.wrap.chatpage{position:fixed;left:0;right:0;top:var(--toph,61px);bottom:var
 .vrow .micbig{width:76px;height:76px}
 .vrow .micbig svg{width:32px;height:32px}
 .vrow .hf{justify-self:end}
+
+/* Chinese and Japanese: pick the right CJK glyphs for each language */
+html:lang(ja){--ui:"Anuphan","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Meiryo",system-ui,sans-serif}
+html:lang(zh-Hans){--ui:"Anuphan","PingFang SC","Noto Sans SC","Microsoft YaHei","Source Han Sans SC",system-ui,sans-serif}
+html:lang(zh-Hant){--ui:"Anuphan","PingFang TC","Noto Sans TC","Microsoft JhengHei","Source Han Sans TC",system-ui,sans-serif}
+html:lang(ja) .mn,html:lang(zh-Hans) .mn,html:lang(zh-Hant) .mn{line-height:1.55}
+
+/* Words tab: vocabulary / phrases switch and topic chips */
+.wseg{display:flex;gap:4px;margin:16px 0 0;padding:4px;border-radius:14px;background:var(--wash)}
+.wseg button{flex:1;padding:10px 8px;border-radius:11px;font-size:15px;font-weight:600;color:var(--soft);display:flex;justify-content:center;align-items:baseline;gap:7px}
+.wseg button span{font-size:12.5px;font-weight:500;font-variant-numeric:tabular-nums}
+.wseg button.on{background:var(--paper);color:var(--ink);box-shadow:0 1px 2px rgba(20,24,40,.12)}
+.ptopics{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 6px;margin:0 -2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.ptopics::-webkit-scrollbar{display:none}
+.ptopics .pill{flex:none;padding:8px 13px;font-size:14px;white-space:nowrap}
+.ptopics .pill.on{background:var(--tea);color:var(--tea-ink);box-shadow:none}
+.sec .pth2{font-family:var(--th);font-weight:400;color:var(--soft);font-size:.9em;margin-left:4px}

@@ -11,7 +11,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, 'src')
 WWW = os.path.join(ROOT, 'www')
 DIST = os.path.join(ROOT, 'dist')
-VERSION = '2.2.0'
+VERSION = '2.3.0'
 # A unique stamp per build, so phones notice every update.
 import time
 BUILD = (os.environ.get('GITHUB_SHA') or str(int(time.time())))[:10]
@@ -20,7 +20,8 @@ def read(p):
     with open(os.path.join(SRC, p), encoding='utf-8') as f:
         return f.read()
 
-data = '\n'.join(read(f'data/l{i}.js') for i in range(1, 7))
+DATA_FILES = [f'data/l{i}.js' for i in range(1, 7)] + [f'data/tr{i}.js' for i in range(1, 7)] + ['data/phrases.js', 'data/ui-cjk.js', 'data/zht.js']
+data = '\n'.join(read(f) for f in DATA_FILES)
 css = read('styles.css')
 app = read('app.js')
 tpl = read('index.html')
