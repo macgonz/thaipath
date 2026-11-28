@@ -513,3 +513,18 @@ html:lang(ja) .mn,html:lang(zh-Hans) .mn,html:lang(zh-Hant) .mn{line-height:1.55
 .trbtns.three{grid-template-columns:1fr 1.2fr 1.5fr}
 .gbtns a.btn,.gbtns span.btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.2}
 .trbtns.three .btn{white-space:nowrap;padding:0 8px;font-size:15px}
+
+/* Tracing: both styles required */
+.gsheet .gbtns{margin-top:4px}
+.gsheet .gbtns .btn{flex-direction:row;min-height:52px;gap:8px}
+.trprog{display:flex;justify-content:center;gap:14px;margin-top:12px;font-size:13.5px;color:var(--soft)}
+.trprog span.ok{color:var(--ok);font-weight:650}
+.trseg .ck{font-style:normal;color:var(--ok);font-weight:800}
+.trnext{max-width:440px;margin:14px auto 0;text-align:center}
+.trnext .btn{display:flex;align-items:center;justify-content:center;gap:6px}
+.trnext .locked{opacity:.55;cursor:not-allowed}
+.trnext span[lang=th],.trnextbtns span[lang=th]{font-family:var(--th);font-size:19px}
+.trnextbtns{display:grid;grid-template-columns:1fr 1.6fr;gap:10px}
+.trnextbtns .note{grid-column:1/-1;margin:2px 0 0}
+.trnextbtns .btn{display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.glyph .gst.half{color:var(--soft);font-size:11px;letter-spacing:0}

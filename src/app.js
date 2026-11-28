@@ -67,6 +67,7 @@ const T = {
     writeT:'Practise writing', clear:'Clear', done:'Done', guide:'Show the grey guide letter', accuracyL:'Accuracy', timeL:'Time', bestL:'Best', newBest:'New best!', trHelp:'Trace the letter with your finger. Thai letters usually start at the little circle (the head). Neater and faster scores higher.', trMore:'Trace the whole letter, then tap Done.', trGreat:'Beautiful writing!', trGood:'Nice! Try a little neater or a little faster.', trKeep:'Keep practising. Follow the grey letter closely.',
     showMe:'Show me', trHelpArrows:'Start at the green dot (the head) and follow the arrows. Tap Show me to watch it written. Neater and faster scores higher.',
     tradT:'Traditional', handT:'Handwriting', tradD:'Printed letter', handD:'With arrows', soon:'coming soon',
+    nextLetter:'Next letter', prevLetter:'Previous letter', trNeedBoth:'Pass both Traditional and Handwriting to earn the letter\'s stars and open the next letter.', trNow:'Now try {m}', trMessy:'Too much extra ink. Trace along the letter instead of shading it.', trOrder:'Follow the arrows in order, starting at the green dot.',
     hint:'Hint', combo:'{n} in a row!', points:'points', bestStreak:'best streak', toWork:'Words to work on', practiseMistakes:'Practise my mistakes ({n})', noMistakes:'No mistakes. Excellent!', qGap:'Choose the missing word', qLorder:'Listen, then build the sentence', sfx:'Quiz sounds', mistakesDone:'Mistakes practised. Well done.', soundOn:'Sound on', soundOff:'Sound off',
     phrases:'Phrases', phrasesN:'phrases', allTopics:'All', phrasesSub:'Everyday Thai for travel and daily life. Tap any phrase to hear it.', fromPhrasebook:'Phrasebook',
     pt_greet:'Greetings & manners', pt_chat:'Small talk', pt_food:'Eating out', pt_shop:'Shopping', pt_travel:'Getting around', pt_hotel:'Hotels', pt_time:'Time & plans', pt_help:'Emergencies', pt_feel:'Feelings & reactions', pt_work:'At work', pt_phone:'Phone & internet', pt_love:'Friends & dating'
@@ -133,6 +134,7 @@ const T = {
     writeT:'Magsanay sumulat', clear:'Burahin', done:'Tapos', guide:'Ipakita ang abong gabay na titik', accuracyL:'Katumpakan', timeL:'Oras', bestL:'Pinakamataas', newBest:'Bagong record!', trHelp:'Bakatin ang titik gamit ang daliri. Karaniwang nagsisimula ang titik Thai sa maliit na bilog (ulo). Mas mataas ang marka kapag mas maayos at mas mabilis.', trMore:'Bakatin ang buong titik, tapos pindutin ang Tapos.', trGreat:'Ang ganda ng sulat mo!', trGood:'Magaling! Subukang mas maayos o mas mabilis pa.', trKeep:'Magsanay pa. Sundan nang mabuti ang abong titik.',
     showMe:'Ipakita', trHelpArrows:'Magsimula sa berdeng tuldok (ang ulo) at sundan ang mga palaso. Pindutin ang Ipakita para makita kung paano isulat. Mas mataas ang marka kapag mas maayos at mas mabilis.',
     tradT:'Tradisyonal', handT:'Sulat-kamay', tradD:'Nakalimbag na titik', handD:'May mga palaso', soon:'malapit na',
+    nextLetter:'Susunod na titik', prevLetter:'Naunang titik', trNeedBoth:'Ipasa ang Tradisyonal at Sulat-kamay para makuha ang mga bituin at mabuksan ang susunod na titik.', trNow:'Subukan ang {m}', trMessy:'Sobra ang tinta. Bakatin ang titik, huwag kulayan.', trOrder:'Sundan ang mga palaso nang sunod-sunod, simula sa berdeng tuldok.',
     hint:'Pahiwatig', combo:'{n} sunod-sunod!', points:'puntos', bestStreak:'pinakamahabang sunod-sunod', toWork:'Mga salitang pag-aaralan pa', practiseMistakes:'Sanayin ang mga mali ko ({n})', noMistakes:'Walang mali. Napakahusay!', qGap:'Piliin ang nawawalang salita', qLorder:'Makinig, tapos buuin ang pangungusap', sfx:'Tunog sa pagsusulit', mistakesDone:'Tapos ang pagsasanay sa mga mali. Magaling.', soundOn:'May tunog', soundOff:'Walang tunog',
     phrases:'Mga parirala', phrasesN:'parirala', allTopics:'Lahat', phrasesSub:'Thai na pang-araw-araw at pambiyahe. Pindutin ang parirala para marinig.', fromPhrasebook:'Mga parirala',
     pt_greet:'Pagbati at magandang asal', pt_chat:'Kuwentuhan', pt_food:'Pagkain sa labas', pt_shop:'Pamimili', pt_travel:'Pagbibiyahe', pt_hotel:'Hotel', pt_time:'Oras at plano', pt_help:'Emergency', pt_feel:'Damdamin at reaksyon', pt_work:'Sa trabaho', pt_phone:'Telepono at internet', pt_love:'Kaibigan at pag-ibig'
@@ -763,9 +765,7 @@ function viewScript(tab) {
   const gp = GPOP != null && glyphList()[GPOP];
   if (gp) b += '<div class="gsheet-bg" data-act="gclose"></div><div class="gsheet" role="dialog" aria-modal="true" aria-label="' + esc(gp.th) + '"><button class="ib gx" data-act="gclose" aria-label="close">' + ic('x') + '</button>' +
     '<div class="gbig' + (gp.x ? ' c' + gp.x : '') + '" lang="th">' + esc(gp.th) + '</div><div class="ro">' + roColor(gp.ro) + '</div><div class="gmean">' + meanHTML(gp) + (gp.x ? ' · ' + esc(t('cls_' + gp.x)) : '') + '</div>' +
-    '<button class="btn line wide glisten" data-act="say" data-say="' + esc(sayOf(gp)) + '">' + ic('spk') + esc(t('listen')) + '</button><p class="gwlbl">✍️ ' + esc(t('writeT')) + '</p>' +
-    '<div class="gbtns"><a class="btn tea" href="#trace-' + GPOP + '"><b>' + esc(t('tradT')) + '</b><small>' + esc(t('tradD')) + '</small></a>' +
-    (hasStrokes(gp) ? '<a class="btn tea" href="#trace-' + GPOP + '-h"><b>' + esc(t('handT')) + '</b><small>' + esc(t('handD')) + '</small></a>' : '<span class="btn line off"><b>' + esc(t('handT')) + '</b><small>' + esc(t('soon')) + '</small></span>') + '</div></div>';
+    '<div class="gbtns"><button class="btn line" data-act="say" data-say="' + esc(sayOf(gp)) + '">' + ic('spk') + esc(t('listen')) + '</button><a class="btn tea" href="#trace-' + GPOP + (trPass(gp, false) && !trPass(gp, true) ? '-h' : '') + '">✍️ ' + esc(t('writeT')) + '</a></div>' + trProg(gp) + '</div>';
   return shell(t('script'), b);
 }
 
@@ -774,19 +774,26 @@ let GPOP = null, GLIST = null, TRS = null, TR_SPOKE = null;
 const glyphList = () => GLIST || (GLIST = scriptCons().concat(ORDER.filter((u) => u.vow).flatMap((u) => u.items)));
 const glyphText = (it) => (it.x ? it.th : sayOf(it));
 const hasStrokes = (it) => !!(window.THAI_STROKES || {})[glyphText(it)];
-const trStars = (it) => { const T0 = S.trace || {}, b = Math.max(T0[it.th] == null ? -1 : T0[it.th], T0['h:' + it.th] == null ? -1 : T0['h:' + it.th]); if (b < 0) return ''; if (b == null) return ''; const n = b >= 90 ? 3 : b >= 75 ? 2 : b >= 55 ? 1 : 0; return '<span class="gst" aria-label="' + n + '/3">' + '★'.repeat(n) + '<i>' + '★'.repeat(3 - n) + '</i></span>'; };
+const TR_PASS = 55;
+const trBest = (it, hand) => (S.trace || {})[(hand ? 'h:' : '') + it.th];
+const trPass = (it, hand) => (trBest(it, hand) || 0) >= TR_PASS;
+const trDone = (it) => trPass(it, false) && trPass(it, true);
+const starsOf = (sc) => (sc >= 90 ? 3 : sc >= 75 ? 2 : sc >= TR_PASS ? 1 : 0);
+const trProg = (it) => '<div class="trprog">' + [false, true].map((h) => '<span class="' + (trPass(it, h) ? 'ok' : '') + '">' + (trPass(it, h) ? '✓ ' : '○ ') + esc(t(h ? 'handT' : 'tradT')) + (trBest(it, h) != null ? ' · ' + trBest(it, h) : '') + '</span>').join('') + '</div>';
+const trStars = (it) => { if (!trDone(it)) return (trBest(it, false) != null || trBest(it, true) != null) ? '<span class="gst half" aria-hidden="true">½</span>' : ''; const b = Math.min(trBest(it, false), trBest(it, true)); if (b == null) return ''; const n = b >= 90 ? 3 : b >= 75 ? 2 : b >= 55 ? 1 : 0; return '<span class="gst" aria-label="' + n + '/3">' + '★'.repeat(n) + '<i>' + '★'.repeat(3 - n) + '</i></span>'; };
 function viewTrace(i, hand) {
   const GL = glyphList(), it = GL[i]; if (!it) return viewScript('cons');
-  const hasSK = hasStrokes(it); if (!hasSK) hand = false;
-  const best = (S.trace || {})[(hand ? 'h:' : '') + it.th], guide = S.settings.trGuide !== false;
-  let b = '<nav class="seg trseg"><a href="#trace-' + i + '" class="' + (hand ? '' : 'on') + '">' + esc(t('tradT')) + '</a>' + (hasSK ? '<a href="#trace-' + i + '-h" class="' + (hand ? 'on' : '') + '">' + esc(t('handT')) + '</a>' : '<span class="off">' + esc(t('handT')) + ' · ' + esc(t('soon')) + '</span>') + '</nav>';
+  const guide = S.settings.trGuide !== false, done = trDone(it), nx = GL[i + 1];
+  const tab = (h) => '<a href="#trace-' + i + (h ? '-h' : '') + '" class="' + (!!hand === h ? 'on' : '') + '">' + (trPass(it, h) ? '<i class="ck">✓</i> ' : '') + esc(t(h ? 'handT' : 'tradT')) + '</a>';
+  let b = '<nav class="seg trseg">' + tab(false) + tab(true) + '</nav>';
   b += '<div class="trhead"><div><div class="ro">' + roColor(it.ro) + '</div><div class="mn">' + meanHTML(it) + '</div></div>' + spkBtn(sayOf(it)) + '</div>';
   b += '<p class="note">' + esc(t(hand ? 'trHelpArrows' : 'trHelp')) + '</p>';
   b += '<div class="trpad"><canvas id="trc" aria-label="' + esc(t('writeT')) + ' ' + esc(glyphText(it)) + '"></canvas><span id="trtime" class="trtime">0.0 s</span></div>';
   b += '<div class="trbtns' + (hand ? ' three' : '') + '"><button class="btn line" data-act="trClear">' + esc(t('clear')) + '</button>' + (hand ? '<button class="btn line" data-act="trDemo">▶ ' + esc(t('showMe')) + '</button>' : '') + '<button class="btn tea" data-act="trDone">' + esc(t('done')) + '</button></div>';
-  b += '<label class="toggle small" style="margin-top:12px"><input type="checkbox" data-chk="trGuide" data-rerender="1"' + (guide ? ' checked' : '') + '> ' + esc(t('guide')) + '</label>';
-  b += '<div id="trres">' + (best != null ? '<p class="note">' + esc(t('bestL')) + ': ' + best + '/100</p>' : '') + '</div>';
-  b += '<div class="trnav">' + (i > 0 ? '<a class="btn line" href="#trace-' + (i - 1) + (hand && hasStrokes(GL[i - 1]) ? '-h' : '') + '">‹ <span lang="th">' + esc(GL[i - 1].th) + '</span></a>' : '<span></span>') + (i < GL.length - 1 ? '<a class="btn line" href="#trace-' + (i + 1) + (hand && hasStrokes(GL[i + 1]) ? '-h' : '') + '"><span lang="th">' + esc(GL[i + 1].th) + '</span> ›</a>' : '') + '</div>';
+  b += '<div id="trres"></div>';
+  b += '<div class="trnext">' + (nx ? (done ? '<a class="btn tea wide" href="#trace-' + (i + 1) + '">' + esc(t('nextLetter')) + ' <span lang="th">' + esc(nx.th) + '</span> ›</a>' : '<span class="btn line wide locked" aria-disabled="true">🔒 ' + esc(t('nextLetter')) + ' <span lang="th">' + esc(nx.th) + '</span></span><p class="note">' + esc(t('trNeedBoth')) + '</p>') : '') + trProg(it) + '</div>';
+  b += '<label class="toggle small" style="margin-top:14px"><input type="checkbox" data-chk="trGuide" data-rerender="1"' + (guide ? ' checked' : '') + '> ' + esc(t('guide')) + '</label>';
+  if (i > 0) b += '<p style="margin-top:14px"><a class="link" href="#trace-' + (i - 1) + '">‹ ' + esc(t('prevLetter')) + ' <span lang="th">' + esc(GL[i - 1].th) + '</span></a></p>';
   return shell(t('writeT') + ': ' + it.th, b, { back:'script-' + (it.x ? 'cons' : 'vowels') });
 }
 const TR_FONT = (px) => '400 ' + px + 'px "Noto Sans Thai Looped","Noto Sans Thai","Thonburi","Leelawadee UI",Tahoma,sans-serif';
@@ -819,8 +826,8 @@ function setupTrace(cv, i, hand) {
   else { ox.fillStyle = '#000'; ox.font = TR_FONT(L.px * N / size); ox.textBaseline = 'alphabetic'; ox.fillText(txt, L.x * N / size, L.y * N / size); }
   const grid = (c) => { const d = c.getContext('2d').getImageData(0, 0, N, N).data, g = new Uint8Array(N * N); for (let k = 0; k < N * N; k++) g[k] = d[k * 4 + 3] > 60 ? 1 : 0; return g; };
   const dil = (g, r) => { const o = new Uint8Array(N * N); for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (g[y * N + x]) for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) { const X = x + dx, Y = y + dy; if (X >= 0 && Y >= 0 && X < N && Y < N) o[Y * N + X] = 1; } return o; };
-  const M = grid(oc), Mok = dil(M, 3), mCount = M.reduce((a, v) => a + v, 0);
-  TRS = { i, hand:!!hand, strokes:[], t0:0, t1:0, done:false, size, pen, L, N, M, Mok, mCount, txt, raf:0, SP, demo:null };
+  const M = grid(oc), Mok = dil(M, 3), Mtight = dil(M, 1), mCount = M.reduce((a, v) => a + v, 0);
+  TRS = { i, hand:!!hand, strokes:[], t0:0, t1:0, done:false, size, pen, L, N, M, Mok, Mtight, mCount, txt, raf:0, SP, demo:null };
   const arrow = (x, y, a, r) => { ctx.beginPath(); ctx.moveTo(x - Math.cos(a - 0.6) * r, y - Math.sin(a - 0.6) * r); ctx.lineTo(x, y); ctx.lineTo(x - Math.cos(a + 0.6) * r, y - Math.sin(a + 0.6) * r); ctx.stroke(); };
   const drawGuide = () => {
     if (!SP) { ctx.font = TR_FONT(L.px); ctx.textBaseline = 'alphabetic'; ctx.fillText(txt, L.x, L.y); return; }
@@ -865,6 +872,14 @@ function setupTrace(cv, i, hand) {
   const up = () => { if (cur) { cur = null; TRS.t1 = performance.now(); } };
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up); cv.addEventListener('pointerleave', up);
 }
+function trNextBtns(it, i, hand, stars) {
+  const GL = glyphList(), nx = GL[i + 1], other = !trPass(it, !hand);
+  let h = '<button class="btn line" data-act="trClear">' + esc(t('tryAgain')) + '</button>';
+  if (stars >= 1 && other) h += '<a class="btn tea" href="#trace-' + i + (hand ? '' : '-h') + '">' + esc(t('trNow', { m:t(hand ? 'tradT' : 'handT') })) + ' ›</a>';
+  else if (trDone(it) && nx) h += '<a class="btn tea" href="#trace-' + (i + 1) + '">' + esc(t('nextLetter')) + ' <span lang="th">' + esc(nx.th) + '</span> ›</a>';
+  else if (trDone(it)) h += '<a class="btn tea" href="#script-' + (it.x ? 'cons' : 'vowels') + '">' + esc(t('next')) + '</a>';
+  return h + (trDone(it) ? '' : '<p class="note">' + esc(t('trNeedBoth')) + '</p>');
+}
 function traceScore() {
   if (!TRS || TRS.done) return;
   const R = document.getElementById('trres');
@@ -874,22 +889,40 @@ function traceScore() {
   u.lineCap = u.lineJoin = 'round'; u.lineWidth = pen * N / size; u.strokeStyle = u.fillStyle = '#000';
   TRS.strokes.forEach((st) => { u.beginPath(); st.forEach((p, k) => (k ? u.lineTo(p.x * N / size, p.y * N / size) : u.moveTo(p.x * N / size, p.y * N / size))); if (st.length === 1) u.arc(st[0].x * N / size, st[0].y * N / size, u.lineWidth / 2, 0, 7); st.length === 1 ? u.fill() : u.stroke(); });
   const d = u.getImageData(0, 0, N, N).data, U = new Uint8Array(N * N); for (let k = 0; k < N * N; k++) U[k] = d[k * 4 + 3] > 60 ? 1 : 0;
-  const Ud = new Uint8Array(N * N); for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (U[y * N + x]) for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) { const X = x + dx, Y = y + dy; if (X >= 0 && Y >= 0 && X < N && Y < N) Ud[Y * N + X] = 1; }
-  let cov = 0, uIn = 0, uAll = 0; for (let k = 0; k < N * N; k++) { if (M[k] && Ud[k]) cov++; if (U[k]) { uAll++; if (Mok[k]) uIn++; } }
-  const coverage = cov / Math.max(1, mCount), precision = uIn / Math.max(1, uAll), acc = Math.max(0, Math.min(1, 0.6 * coverage + 0.4 * precision));
+  const Ud = new Uint8Array(N * N); for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (U[y * N + x]) for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const X = x + dx, Y = y + dy; if (X >= 0 && Y >= 0 && X < N && Y < N) Ud[Y * N + X] = 1; }
+  // coverage: how much of the letter was traced; precision: how much ink stayed on the letter (tight margin);
+  // excess: scribbling or shading puts down far more ink than the letter has; order (handwriting): follows the guide from start to end
+  let cov = 0, uIn = 0, uAll = 0; for (let k = 0; k < N * N; k++) { if (M[k] && Ud[k]) cov++; if (U[k]) { uAll++; if (TRS.Mtight[k]) uIn++; } }
+  const coverage = cov / Math.max(1, mCount), precision = uIn / Math.max(1, uAll);
+  const inkRatio = uAll / Math.max(1, mCount * 1.25), excessF = inkRatio > 1 ? Math.pow(1 / inkRatio, 1.6) : 1;
+  const userLen = TRS.strokes.reduce((a, st) => a + st.reduce((b2, p, k) => b2 + (k ? Math.hypot(p.x - st[k - 1].x, p.y - st[k - 1].y) : 0), 0), 0) * 100 / size;
+  let order = 1, lenF = 1;
+  if (TRS.SP) {
+    const guideLen = TRS.SP.reduce((a, st) => a + st.len, 0); lenF = userLen > guideLen * 1.5 ? Math.pow(guideLen * 1.5 / userLen, 1.4) : 1;
+    const up = []; TRS.strokes.forEach((st) => st.forEach((p) => up.push({ x:p.x * 100 / size, y:p.y * 100 / size })));
+    const gp = []; TRS.SP.forEach((st) => { for (let l = 0; l < st.pts.length; l += 4) gp.push(st.pts[l]); });
+    let prev = -1, good = 0, seen = 0;
+    gp.forEach((g) => { let bi = -1, bd = 1e9; for (let k = 0; k < up.length; k++) { const dd = (up[k].x - g.x) ** 2 + (up[k].y - g.y) ** 2; if (dd < bd) { bd = dd; bi = k; } } if (bd > 100) return; seen++; if (bi >= prev - 3) good++; prev = Math.max(prev, bi); });
+    order = seen ? good / seen : 0;
+    const s0 = TRS.SP[0].pts[0], u0 = up[0]; if (Math.hypot(s0.x - u0.x, s0.y - u0.y) > 16) order *= 0.75;
+  }
+  const base = TRS.SP ? 0.4 * coverage + 0.3 * precision + 0.3 * order : 0.55 * coverage + 0.45 * precision;
+  const acc = Math.max(0, Math.min(1, base * excessF * lenF));
   const secs = Math.max(0.3, ((TRS.t1 || performance.now()) - TRS.t0) / 1000);
   const thick = Math.max(1, TRS.L.px * 0.09 * N / size), pathPx = mCount / thick * size / N, ref = pathPx / 260 + 1;
   const speed = Math.max(0, Math.min(1, (1.6 * ref - secs) / ref));
-  const score = Math.round(acc * 80 + (acc >= 0.6 ? speed * 20 : 0)), stars = score >= 90 ? 3 : score >= 75 ? 2 : score >= 55 ? 1 : 0;
+  const score = Math.round(acc * 80 + (acc >= 0.7 ? speed * 20 : 0)), stars = starsOf(score);
   TRS.done = true; cancelAnimationFrame(TRS.raf); TRS.draw();
   const it = glyphList()[TRS.i]; S.trace = S.trace || {}; const bk = (TRS.hand ? 'h:' : '') + it.th, prevBest = S.trace[bk]; const isBest = prevBest == null || score > prevBest; if (isBest) S.trace[bk] = score; tally(stars >= 2); save();
   sfx(stars >= 2); try { if (navigator.vibrate) navigator.vibrate(stars >= 2 ? 15 : [30, 40, 30]); } catch (e) { /* ignore */ }
-  const msg = coverage < 0.5 ? t('trMore') : stars === 3 ? t('trGreat') : stars >= 1 ? t('trGood') : t('trKeep');
+  const msg = coverage < 0.5 ? t('trMore') : (excessF < 0.8 || lenF < 0.8) ? t('trMessy') : (TRS.SP && order < 0.7) ? t('trOrder') : stars === 3 ? t('trGreat') : stars >= 1 ? t('trGood') : t('trKeep');
   const tm = document.getElementById('trtime'); if (tm) tm.textContent = secs.toFixed(1) + ' s';
   if (R) R.innerHTML = '<div class="trscore"><div class="stars">' + [0, 1, 2].map((k) => '<span class="' + (k < stars ? 'on' : '') + '" style="animation-delay:' + (0.1 + k * 0.15) + 's">★</span>').join('') + '</div>' +
     '<div class="trnum">' + score + '<small>/100</small></div><p>' + esc(msg) + (isBest && prevBest != null ? ' <b class="newbest">' + esc(t('newBest')) + '</b>' : '') + '</p>' +
     '<dl><div><dt>' + esc(t('accuracyL')) + '</dt><dd>' + Math.round(acc * 100) + '%</dd></div><div><dt>' + esc(t('timeL')) + '</dt><dd>' + secs.toFixed(1) + ' s</dd></div><div><dt>' + esc(t('bestL')) + '</dt><dd>' + Math.max(score, prevBest || 0) + '</dd></div></dl>' +
-    '<button class="btn tea wide" data-act="trClear">' + esc(t('tryAgain')) + '</button></div>';
+    '<div class="trnextbtns">' + trNextBtns(it, TRS.i, TRS.hand, stars) + '</div></div>';
+  const nb = document.querySelector('.trnext'); if (nb) nb.outerHTML = '';
+  const tabs = document.querySelectorAll('.trseg a'); tabs.forEach((a, k) => { if (trPass(it, k === 1) && !a.querySelector('.ck')) a.insertAdjacentHTML('afterbegin', '<i class="ck">✓</i> '); });
   const box = R && R.firstChild; if (box && box.scrollIntoView) setTimeout(() => box.scrollIntoView({ behavior:'smooth', block:'nearest' }), 60);
 }
 

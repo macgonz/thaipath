@@ -11,7 +11,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, 'src')
 WWW = os.path.join(ROOT, 'www')
 DIST = os.path.join(ROOT, 'dist')
-VERSION = '2.5.0'
+VERSION = '2.6.0'
 # A unique stamp per build, so phones notice every update.
 import time
 BUILD = (os.environ.get('GITHUB_SHA') or str(int(time.time())))[:10]
