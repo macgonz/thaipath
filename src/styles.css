@@ -178,9 +178,19 @@ svg.ct{width:26px;height:16px;fill:none;stroke-width:2.4;stroke-linecap:round}
 .result .stack{display:grid;gap:10px;margin-top:26px}
 .flash{margin-top:22px;min-height:320px;border-radius:22px;background:var(--wash);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px;text-align:center;cursor:pointer}
 .flash .pth{font-family:var(--th);font-size:60px;line-height:1.3}
-.grades{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
-.grades .btn{padding:0 4px;font-size:14.5px}
-.grades .g0{background:var(--bad);color:#fff}.grades .g1{background:var(--wash);color:var(--ink)}.grades .g3{background:var(--ok);color:#fff}
+.rvq{text-align:center;color:var(--soft);font-weight:600;margin:18px 0 10px}
+.grades{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.gr{--c:var(--soft);position:relative;display:grid;gap:3px;place-items:center;min-height:56px;padding:8px 4px;border-radius:16px;background:color-mix(in srgb,var(--c) 11%,var(--paper));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 45%,transparent);color:var(--c);transition:transform .12s}
+.gr:active{transform:scale(.96)}
+.gr b{font-size:15px;line-height:1.2}
+.gr small{font-size:12.5px;font-weight:500;color:var(--soft)}
+.gr .key{position:absolute;top:5px;right:8px;font-size:10.5px;opacity:.5}
+.gr.g0{--c:#d23b3b}.gr.g1{--c:#d97706}.gr.g2{--c:var(--tea-deep)}.gr.g3{--c:#1d8a5f}
+:root[data-theme=dark] .gr.g0{--c:#ff7b7b}:root[data-theme=dark] .gr.g1{--c:#ffb44d}:root[data-theme=dark] .gr.g3{--c:#5fd49e}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .gr.g0{--c:#ff7b7b}:root:not([data-theme=light]) .gr.g1{--c:#ffb44d}:root:not([data-theme=light]) .gr.g3{--c:#5fd49e}}
+.rvtip{margin-top:18px;padding:16px 16px 14px;border-radius:16px;background:var(--lotus);color:var(--lotus-ink)}
+.rvtip p{margin:6px 0 12px;line-height:1.5}
+.rvtip .btn{min-height:40px;padding:0 16px;color:var(--lotus-ink);box-shadow:inset 0 0 0 1.5px currentColor}
 
 /* review */
 .big{font-size:72px;font-weight:750;line-height:1;color:var(--tea)}
@@ -461,3 +471,4 @@ html:lang(ja) .mn,html:lang(zh-Hans) .mn,html:lang(zh-Hant) .mn{line-height:1.55
 .aboutlist small{color:var(--soft);font-weight:400}
 .about .note{margin-top:18px}
 .about .copy{color:var(--soft);font-size:13.5px;margin-top:22px}
+@media (hover:none){.gr .key,.opt .key{display:none}}

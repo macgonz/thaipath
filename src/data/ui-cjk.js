@@ -57,6 +57,7 @@ zh: {
   handsFree:'免提：Ploy 说完后自动继续听', handsFreeShort:'免提', speakIn:'我要说', noMic:'这个页面不能使用语音输入。在已安装的应用中可以使用：Android 的 Chrome、iPhone 和 iPad 的 Safari，或电脑上的 Chrome。',
   micDenied:'麦克风权限被拒绝。请在浏览器或手机设置中允许，然后再点一次麦克风。', notHeard:'没听清。点击麦克风再试一次。', dictate:'用说话代替打字',
   about:'关于', aboutApp:'关于 ThaiPath', version:'版本', build:'构建', creator:'开发者', course:'课程', courseStat:'{l} 个级别、{u} 个单元、{w} 个词、{p} 个短语', langsLbl:'讲解语言', platforms:'适用设备', offlineNote:'课程、复习和词表可离线使用。和 Ploy 对话需要联网。', rights:'保留所有权利。',
+  rvAsk:'还记得它的意思吗？', rvRate:'你记得有多熟？', rForgot:'忘了', rHard:'有点难', rGood:'记得', rEasy:'很简单', rNow:'稍后', day1:'1 天', daysN:'{n} 天', month1:'1 个月', monthsN:'{n} 个月', rvTipT:'复习怎么用', rvTip:'学过的词会在你快要忘记之前再次出现。先看泰语，回想意思，点“显示答案”，再如实评价自己。越熟悉的词，下次出现的间隔就越长。', rvTipOk:'知道了',
   hint:'提示', combo:'连对 {n} 题！', points:'分', bestStreak:'最长连对', toWork:'需要加强的词', practiseMistakes:'练习我的错题（{n}）', noMistakes:'全对，太棒了！', qGap:'选出缺少的词', qLorder:'听一听，然后拼出句子', sfx:'测验音效', mistakesDone:'错题练习完成，做得好。', soundOn:'声音开', soundOff:'声音关',
   vocabTab:'词汇', phrases:'常用短语', phrasesN:'个短语', allTopics:'全部', phrasesSub:'旅行和日常生活中最常用的泰语。点击收听。', fromPhrasebook:'常用短语',
   pt_greet:'问候与礼貌', pt_chat:'闲聊', pt_food:'餐厅与美食', pt_shop:'购物', pt_travel:'交通与问路', pt_hotel:'住宿', pt_time:'时间与约定', pt_help:'紧急与求助', pt_feel:'情感与反应', pt_work:'工作与办公室', pt_phone:'手机与网络', pt_love:'朋友与恋爱'
@@ -118,6 +119,7 @@ ja: {
   handsFree:'ハンズフリー：Ploy が話し終えたら自動で聞き取る', handsFreeShort:'ハンズフリー', speakIn:'話す言語', noMic:'この画面では音声入力を使えません。インストールしたアプリで使えます：Android の Chrome、iPhone・iPad の Safari、パソコンの Chrome。',
   micDenied:'マイクの使用が拒否されました。ブラウザか端末の設定で許可してから、もう一度マイクをタップしてください。', notHeard:'聞き取れませんでした。マイクをタップしてもう一度どうぞ。', dictate:'入力の代わりに話す',
   about:'このアプリについて', aboutApp:'ThaiPath について', version:'バージョン', build:'ビルド', creator:'作成者', course:'コース', courseStat:'{l}レベル・{u}ユニット・{w}語・{p}フレーズ', langsLbl:'説明の言語', platforms:'対応端末', offlineNote:'レッスン・復習・単語リストはオフラインで使えます。Ploy との会話にはインターネットが必要です。', rights:'All rights reserved.',
+  rvAsk:'意味を覚えていますか？', rvRate:'どのくらい覚えていましたか？', rForgot:'忘れた', rHard:'難しい', rGood:'覚えてた', rEasy:'簡単', rNow:'このあと', day1:'1日後', daysN:'{n}日後', month1:'1か月後', monthsN:'{n}か月後', rvTipT:'復習の使い方', rvTip:'練習した単語は、忘れかけたころにもう一度出てきます。タイ語を見て意味を思い出し、「答えを見る」をタップして、正直に自己評価してください。よく覚えている単語ほど、次に出てくるまでの間隔が長くなります。', rvTipOk:'わかった',
   hint:'ヒント', combo:'{n}問連続正解！', points:'ポイント', bestStreak:'最高連続正解', toWork:'もう一度確認したい単語', practiseMistakes:'間違えた問題を練習（{n}）', noMistakes:'全問正解！すばらしい！', qGap:'抜けている単語を選んでください', qLorder:'聞いて、文を組み立ててください', sfx:'クイズの効果音', mistakesDone:'間違えた問題の練習が終わりました。よくできました。', soundOn:'音あり', soundOff:'音なし',
   vocabTab:'単語', phrases:'フレーズ集', phrasesN:'フレーズ', allTopics:'すべて', phrasesSub:'旅行や毎日の生活でよく使うタイ語。タップすると聞けます。', fromPhrasebook:'フレーズ集',
   pt_greet:'あいさつとマナー', pt_chat:'雑談', pt_food:'レストランと食事', pt_shop:'買い物', pt_travel:'交通と道案内', pt_hotel:'宿泊', pt_time:'時間と約束', pt_help:'緊急・助けを求める', pt_feel:'気持ちと反応', pt_work:'仕事とオフィス', pt_phone:'携帯とネット', pt_love:'友達と恋愛'

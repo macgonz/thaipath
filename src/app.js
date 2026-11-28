@@ -63,6 +63,7 @@ const T = {
     micDenied:'Microphone access was refused. Allow it in your browser or phone settings, then tap the mic again.', notHeard:'Didn’t catch that. Tap the mic and try again.', dictate:'Speak instead of typing',
     langZh:'简体中文', langZht:'繁體中文', langJa:'日本語', vocabTab:'Vocabulary',
     about:'About', aboutApp:'About ThaiPath', version:'Version', build:'build', creator:'Created by', course:'Course', courseStat:'{l} levels, {u} units, {w} words, {p} phrases', langsLbl:'Teaching languages', platforms:'Works on', offlineNote:'Lessons, review and the word list work offline. Talk with Ploy needs internet.', rights:'All rights reserved.',
+    rvAsk:'Do you remember what it means?', rvRate:'How well did you know it?', rForgot:'Forgot', rHard:'Hard', rGood:'Got it', rEasy:'Easy', rNow:'soon', day1:'1 day', daysN:'{n} days', month1:'1 month', monthsN:'{n} months', rvTipT:'How Review works', rvTip:'Words you practise come back just before you would forget them. Look at the Thai, try to recall the meaning, tap Show answer, then rate yourself honestly. The better you know a word, the longer until you see it again.', rvTipOk:'OK, got it',
     hint:'Hint', combo:'{n} in a row!', points:'points', bestStreak:'best streak', toWork:'Words to work on', practiseMistakes:'Practise my mistakes ({n})', noMistakes:'No mistakes. Excellent!', qGap:'Choose the missing word', qLorder:'Listen, then build the sentence', sfx:'Quiz sounds', mistakesDone:'Mistakes practised. Well done.', soundOn:'Sound on', soundOff:'Sound off',
     phrases:'Phrases', phrasesN:'phrases', allTopics:'All', phrasesSub:'Everyday Thai for travel and daily life. Tap any phrase to hear it.', fromPhrasebook:'Phrasebook',
     pt_greet:'Greetings & manners', pt_chat:'Small talk', pt_food:'Eating out', pt_shop:'Shopping', pt_travel:'Getting around', pt_hotel:'Hotels', pt_time:'Time & plans', pt_help:'Emergencies', pt_feel:'Feelings & reactions', pt_work:'At work', pt_phone:'Phone & internet', pt_love:'Friends & dating'
@@ -125,6 +126,7 @@ const T = {
     micDenied:'Hindi pinayagan ang mikropono. Payagan ito sa settings ng browser o telepono, tapos pindutin ulit ang mic.', notHeard:'Hindi kita narinig. Pindutin ang mic at subukan ulit.', dictate:'Magsalita sa halip na mag-type',
     langZh:'简体中文', langZht:'繁體中文', langJa:'日本語', vocabTab:'Bokabularyo',
     about:'Tungkol', aboutApp:'Tungkol sa ThaiPath', version:'Bersyon', build:'build', creator:'Ginawa ni', course:'Kurso', courseStat:'{l} antas, {u} yunit, {w} salita, {p} parirala', langsLbl:'Wika ng pagtuturo', platforms:'Gumagana sa', offlineNote:'Gumagana offline ang aralin, repaso at listahan ng salita. Kailangan ng internet para makipag-usap kay Ploy.', rights:'Nakalaan ang lahat ng karapatan.',
+    rvAsk:'Naaalala mo ba ang ibig sabihin?', rvRate:'Gaano mo ito kakilala?', rForgot:'Nakalimutan', rHard:'Mahirap', rGood:'Alam ko', rEasy:'Madali', rNow:'maya-maya', day1:'1 araw', daysN:'{n} araw', month1:'1 buwan', monthsN:'{n} buwan', rvTipT:'Paano gumagana ang Repaso', rvTip:'Bumabalik ang mga salitang napag-aralan mo bago mo pa ito makalimutan. Tingnan ang Thai, alalahanin ang kahulugan, pindutin ang Ipakita ang sagot, at markahan nang tapat ang sarili mo. Kapag mas kilala mo ang salita, mas matagal bago ito bumalik.', rvTipOk:'Sige, gets ko',
     hint:'Pahiwatig', combo:'{n} sunod-sunod!', points:'puntos', bestStreak:'pinakamahabang sunod-sunod', toWork:'Mga salitang pag-aaralan pa', practiseMistakes:'Sanayin ang mga mali ko ({n})', noMistakes:'Walang mali. Napakahusay!', qGap:'Piliin ang nawawalang salita', qLorder:'Makinig, tapos buuin ang pangungusap', sfx:'Tunog sa pagsusulit', mistakesDone:'Tapos ang pagsasanay sa mga mali. Magaling.', soundOn:'May tunog', soundOff:'Walang tunog',
     phrases:'Mga parirala', phrasesN:'parirala', allTopics:'Lahat', phrasesSub:'Thai na pang-araw-araw at pambiyahe. Pindutin ang parirala para marinig.', fromPhrasebook:'Mga parirala',
     pt_greet:'Pagbati at magandang asal', pt_chat:'Kuwentuhan', pt_food:'Pagkain sa labas', pt_shop:'Pamimili', pt_travel:'Pagbibiyahe', pt_hotel:'Hotel', pt_time:'Oras at plano', pt_help:'Emergency', pt_feel:'Damdamin at reaksyon', pt_work:'Sa trabaho', pt_phone:'Telepono at internet', pt_love:'Kaibigan at pag-ibig'
@@ -697,7 +699,8 @@ function viewResult() {
 let REV = null;
 function viewReview() {
   const dk = dueKeys(), deck = Object.keys(S.srs).filter((k) => KEY[k]), mastered = deck.filter((k) => S.srs[k].b >= 5).length;
-  let b = '<div style="padding-top:22px"><div class="big">' + dk.length + '</div><p style="margin:4px 0 16px;color:var(--soft)">' + esc(t('due')) + '</p>';
+  let b = S.settings.revTip ? '' : '<div class="rvtip"><b>' + esc(t('rvTipT')) + '</b><p>' + esc(t('rvTip')) + '</p><button class="btn line" data-act="revTip">' + esc(t('rvTipOk')) + '</button></div>';
+  b += '<div style="padding-top:22px"><div class="big">' + dk.length + '</div><p style="margin:4px 0 16px;color:var(--soft)">' + esc(t('due')) + '</p>';
   if (!deck.length) b += '<p>' + esc(t('deckEmpty')) + '</p>';
   else if (dk.length) b += '<a class="btn tea" href="#rev-due">' + esc(t('reviewNow')) + '</a>';
   else b += '<p>' + esc(t('noDue')) + '</p><a class="btn line" href="#rev-extra">' + esc(t('reviewExtra')) + '</a>';
@@ -718,7 +721,8 @@ function viewRev(kind) {
   let b = '<div class="runbar"><a class="ib" href="#review" aria-label="close">' + ic('x') + '</a><div class="bar"><i style="width:' + Math.round(100 * REV.i / REV.keys.length) + '%"></i></div><span style="font-size:14px;color:var(--soft)">' + (REV.i + 1) + '/' + REV.keys.length + '</span></div>';
   b += '<div class="flash" data-act="' + (REV.show ? 'say' : 'flip') + '" data-say="' + esc(sayOf(it)) + '"><div class="pth" lang="th">' + esc(it.th) + '</div>';
   b += REV.show ? '<span class="ro">' + roColor(it.ro) + '</span><div class="prompt" style="border:0;padding:6px 0"><div class="pmean">' + meanHTML(it) + '</div></div>' : roHTML(it.ro, lvl);
-  b += '</div>' + (REV.show ? '<div class="grades"><button class="btn g0" data-act="rg" data-g="0">' + esc(t('again')) + '</button><button class="btn g1" data-act="rg" data-g="1">' + esc(t('hard')) + '</button><button class="btn" data-act="rg" data-g="2">' + esc(t('good')) + '</button><button class="btn g3" data-act="rg" data-g="3">' + esc(t('easy')) + '</button></div>' : '<button class="btn tea wide" style="margin-top:16px" data-act="flip">' + esc(t('showAnswer')) + '</button>');
+  b += '</div><p class="rvq">' + esc(REV.show ? t('rvRate') : t('rvAsk')) + '</p>';
+  b += REV.show ? '<div class="grades">' + [['rForgot', 0], ['rHard', 1], ['rGood', 2], ['rEasy', 3]].map(([k, g]) => '<button class="gr g' + g + '" data-act="rg" data-g="' + g + '"><b>' + esc(t(k)) + '</b><span class="key" aria-hidden="true">' + (g + 1) + '</span></button>').join('') + '</div>' : '<button class="btn tea wide" data-act="flip">' + esc(t('showAnswer')) + '</button>';
   return '<main class="run">' + b + '</main>';
 }
 function revGrade(g) {
@@ -805,7 +809,6 @@ function viewPrefs() {
     (AI.sample ? '' : '<label class="note" for="aik">' + esc(t('aiKey')) + '</label><input id="aik" class="txt" type="password" autocomplete="off" value="' + esc(S.settings.aiKey) + '" placeholder="sk-ant-…"><p class="note">' + esc(t('aiKeyHelp')) + '</p><button class="btn line" data-act="saveKey">' + esc(t('save')) + '</button>') + '</section>';
   b += '<section class="pref"><label class="toggle"><input type="checkbox" data-chk="sfx"' + (S.settings.sfx !== false ? ' checked' : '') + '> ' + esc(t('sfx')) + '</label><label class="toggle" style="margin-top:14px"><input type="checkbox" data-chk="unlockAll"' + (S.settings.unlockAll ? ' checked' : '') + '> ' + esc(t('unlockAll')) + '</label></section>';
   b += backupSection();
-  b += '<section class="pref"><h2>' + esc(t('install')) + '</h2><p class="note">' + esc(t('installText')) + '</p></section>';
   b += '<section class="pref"><a class="aboutrow" href="#about">' + ELE('mini', true) + '<span><b>' + esc(t('aboutApp')) + '</b><small>' + esc(t('version')) + ' ' + esc(APP_VER) + '</small></span><span class="chev">' + ic('chev') + '</span></a></section>';
   b += '<section class="pref"><button class="btn bad wide" data-act="reset">' + esc(RESET_ARM ? t('resetConfirm') : t('reset')) + '</button></section>';
   return shell(t('prefs'), b, { back:'' });
@@ -1071,6 +1074,7 @@ document.addEventListener('click', (e) => {
   if (a === 'set') { S.settings[el.dataset.k] = el.dataset.v; save(); DICT = null; render(); return; }
   if (a === 'flip') { REV.show = true; render(); return; }
   if (a === 'rg') { revGrade(+el.dataset.g); return; }
+  if (a === 'revTip') { S.settings.revTip = true; save(); render(); return; }
   if (a === 'retry') { SES = startSes(SES.mode, SES.id); render(); window.scrollTo(0, 0); return; }
   if (a === 'next') { SES.i++; SES.state = 'ask'; SES.played = false; SES.chosen = null; render(); window.scrollTo(0, 0); return; }
   // talk
@@ -1121,6 +1125,10 @@ document.addEventListener('input', (e) => {
   if (e.target.dataset.in === 'rate') { S.settings.rate = +e.target.value; const rv = document.getElementById('rv'); if (rv) rv.textContent = S.settings.rate; save(); }
 });
 document.addEventListener('keydown', (e) => {
+  if (REV && route()[0] === 'rev' && !/INPUT|TEXTAREA/.test(e.target.tagName)) {
+    if (!REV.show && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); REV.show = true; render(); return; }
+    if (REV.show && /^[1-4]$/.test(e.key)) { revGrade(+e.key - 1); return; }
+  }
   if (SES && route()[0] === 'run' && !/INPUT|TEXTAREA/.test(e.target.tagName)) {
     if (SES.state === 'fb' && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); const n = document.querySelector('[data-act=next]'); if (n) n.click(); return; }
     if (SES.state === 'ask' && /^[1-6]$/.test(e.key)) { const o = document.querySelectorAll('.opt')[+e.key - 1]; if (o && !o.disabled) o.click(); return; }
