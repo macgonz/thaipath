@@ -64,6 +64,9 @@ const T = {
     langZh:'简体中文', langZht:'繁體中文', langJa:'日本語', vocabTab:'Vocabulary',
     about:'About', aboutApp:'About ThaiPath', version:'Version', build:'build', creator:'Created by', course:'Course', courseStat:'{l} levels, {u} units, {w} words, {p} phrases', langsLbl:'Teaching languages', platforms:'Works on', offlineNote:'Lessons, review and the word list work offline. Talk with Ploy needs internet.', rights:'All rights reserved.',
     rvAsk:'Do you remember what it means?', rvRate:'How well did you know it?', rForgot:'Forgot', rHard:'Hard', rGood:'Got it', rEasy:'Easy', rNow:'soon', day1:'1 day', daysN:'{n} days', month1:'1 month', monthsN:'{n} months', rvTipT:'How Review works', rvTip:'Words you practise come back just before you would forget them. Look at the Thai, try to recall the meaning, tap Show answer, then rate yourself honestly. The better you know a word, the longer until you see it again.', rvTipOk:'OK, got it',
+    writeT:'Practise writing', clear:'Clear', done:'Done', guide:'Show the grey guide letter', accuracyL:'Accuracy', timeL:'Time', bestL:'Best', newBest:'New best!', trHelp:'Trace the letter with your finger. Thai letters usually start at the little circle (the head). Neater and faster scores higher.', trMore:'Trace the whole letter, then tap Done.', trGreat:'Beautiful writing!', trGood:'Nice! Try a little neater or a little faster.', trKeep:'Keep practising. Follow the grey letter closely.',
+    showMe:'Show me', trHelpArrows:'Start at the green dot (the head) and follow the arrows. Tap Show me to watch it written. Neater and faster scores higher.',
+    tradT:'Traditional', handT:'Handwriting', tradD:'Printed letter', handD:'With arrows', soon:'coming soon',
     hint:'Hint', combo:'{n} in a row!', points:'points', bestStreak:'best streak', toWork:'Words to work on', practiseMistakes:'Practise my mistakes ({n})', noMistakes:'No mistakes. Excellent!', qGap:'Choose the missing word', qLorder:'Listen, then build the sentence', sfx:'Quiz sounds', mistakesDone:'Mistakes practised. Well done.', soundOn:'Sound on', soundOff:'Sound off',
     phrases:'Phrases', phrasesN:'phrases', allTopics:'All', phrasesSub:'Everyday Thai for travel and daily life. Tap any phrase to hear it.', fromPhrasebook:'Phrasebook',
     pt_greet:'Greetings & manners', pt_chat:'Small talk', pt_food:'Eating out', pt_shop:'Shopping', pt_travel:'Getting around', pt_hotel:'Hotels', pt_time:'Time & plans', pt_help:'Emergencies', pt_feel:'Feelings & reactions', pt_work:'At work', pt_phone:'Phone & internet', pt_love:'Friends & dating'
@@ -127,6 +130,9 @@ const T = {
     langZh:'简体中文', langZht:'繁體中文', langJa:'日本語', vocabTab:'Bokabularyo',
     about:'Tungkol', aboutApp:'Tungkol sa ThaiPath', version:'Bersyon', build:'build', creator:'Ginawa ni', course:'Kurso', courseStat:'{l} antas, {u} yunit, {w} salita, {p} parirala', langsLbl:'Wika ng pagtuturo', platforms:'Gumagana sa', offlineNote:'Gumagana offline ang aralin, repaso at listahan ng salita. Kailangan ng internet para makipag-usap kay Ploy.', rights:'Nakalaan ang lahat ng karapatan.',
     rvAsk:'Naaalala mo ba ang ibig sabihin?', rvRate:'Gaano mo ito kakilala?', rForgot:'Nakalimutan', rHard:'Mahirap', rGood:'Alam ko', rEasy:'Madali', rNow:'maya-maya', day1:'1 araw', daysN:'{n} araw', month1:'1 buwan', monthsN:'{n} buwan', rvTipT:'Paano gumagana ang Repaso', rvTip:'Bumabalik ang mga salitang napag-aralan mo bago mo pa ito makalimutan. Tingnan ang Thai, alalahanin ang kahulugan, pindutin ang Ipakita ang sagot, at markahan nang tapat ang sarili mo. Kapag mas kilala mo ang salita, mas matagal bago ito bumalik.', rvTipOk:'Sige, gets ko',
+    writeT:'Magsanay sumulat', clear:'Burahin', done:'Tapos', guide:'Ipakita ang abong gabay na titik', accuracyL:'Katumpakan', timeL:'Oras', bestL:'Pinakamataas', newBest:'Bagong record!', trHelp:'Bakatin ang titik gamit ang daliri. Karaniwang nagsisimula ang titik Thai sa maliit na bilog (ulo). Mas mataas ang marka kapag mas maayos at mas mabilis.', trMore:'Bakatin ang buong titik, tapos pindutin ang Tapos.', trGreat:'Ang ganda ng sulat mo!', trGood:'Magaling! Subukang mas maayos o mas mabilis pa.', trKeep:'Magsanay pa. Sundan nang mabuti ang abong titik.',
+    showMe:'Ipakita', trHelpArrows:'Magsimula sa berdeng tuldok (ang ulo) at sundan ang mga palaso. Pindutin ang Ipakita para makita kung paano isulat. Mas mataas ang marka kapag mas maayos at mas mabilis.',
+    tradT:'Tradisyonal', handT:'Sulat-kamay', tradD:'Nakalimbag na titik', handD:'May mga palaso', soon:'malapit na',
     hint:'Pahiwatig', combo:'{n} sunod-sunod!', points:'puntos', bestStreak:'pinakamahabang sunod-sunod', toWork:'Mga salitang pag-aaralan pa', practiseMistakes:'Sanayin ang mga mali ko ({n})', noMistakes:'Walang mali. Napakahusay!', qGap:'Piliin ang nawawalang salita', qLorder:'Makinig, tapos buuin ang pangungusap', sfx:'Tunog sa pagsusulit', mistakesDone:'Tapos ang pagsasanay sa mga mali. Magaling.', soundOn:'May tunog', soundOff:'Walang tunog',
     phrases:'Mga parirala', phrasesN:'parirala', allTopics:'Lahat', phrasesSub:'Thai na pang-araw-araw at pambiyahe. Pindutin ang parirala para marinig.', fromPhrasebook:'Mga parirala',
     pt_greet:'Pagbati at magandang asal', pt_chat:'Kuwentuhan', pt_food:'Pagkain sa labas', pt_shop:'Pamimili', pt_travel:'Pagbibiyahe', pt_hotel:'Hotel', pt_time:'Oras at plano', pt_help:'Emergency', pt_feel:'Damdamin at reaksyon', pt_work:'Sa trabaho', pt_phone:'Telepono at internet', pt_love:'Kaibigan at pag-ibig'
@@ -386,7 +392,7 @@ function route() {
   return rest ? [head, rest] : [head];
 }
 const go = (h) => { location.hash = h ? '#' + h : '#home'; };
-window.addEventListener('hashchange', () => { const r = route()[0]; if (r !== 'run') SES = null; if (r !== 'rev') REV = null; render(); window.scrollTo(0, 0); });
+window.addEventListener('hashchange', () => { const r = route()[0]; GPOP = null; TR_SPOKE = null; if (TRS) cancelAnimationFrame(TRS.raf); TRS = null; if (r !== 'run') SES = null; if (r !== 'rev') REV = null; render(); window.scrollTo(0, 0); });
 
 function shell(title, body, opts) {
   opts = opts || {};
@@ -414,6 +420,7 @@ function render() {
     case 'review': html = viewReview(); break;
     case 'rev': html = viewRev(r[1]); break;
     case 'script': html = viewScript(r[1] || 'cons'); break;
+    case 'trace': html = viewTrace(parseInt(r[1], 10), /-h$/.test(r[1])); break;
     case 'words': html = viewWords(); break;
     case 'progress': html = viewProgress(); break;
     case 'prefs': html = viewPrefs(); break;
@@ -424,6 +431,7 @@ function render() {
   app.innerHTML = html;
   const q = document.getElementById('dq'); if (q) { q.value = DQ; wordSearch(); }
   if (SES && SES.autoplay) { SES.autoplay = false; setTimeout(() => speak(SES.autoplayText), 250); }
+  if (r[0] === 'trace') { const ti = parseInt(r[1], 10); initTrace(ti, /-h$/.test(r[1])); if (TR_SPOKE !== ti) { TR_SPOKE = ti; const it = glyphList()[ti]; if (it) setTimeout(() => speak(sayOf(it)), 300); } }
   const sc = document.querySelector('.score[data-to]');
   if (sc && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { const to = +sc.dataset.to, t0 = performance.now(); sc.removeAttribute('data-to'); const step = (now) => { const k = Math.min(1, (now - t0) / 700); sc.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))) + '%'; if (k < 1) requestAnimationFrame(step); }; sc.textContent = '0%'; requestAnimationFrame(step); }
   const swOn = document.querySelector('.swatches .sw.on'); if (swOn) { const box = swOn.parentElement; box.scrollLeft = Math.max(0, swOn.offsetLeft - (box.clientWidth - swOn.offsetWidth) / 2); }
@@ -740,9 +748,9 @@ function viewScript(tab) {
   if (tab === 'cons') {
     const cons = scriptCons();
     b += '<div class="cls-key"><span><i style="background:var(--t-low)"></i>' + esc(t('cls_M')) + '</span><span><i style="background:var(--t-falling)"></i>' + esc(t('cls_H')) + '</span><span><i style="background:var(--t-rising)"></i>' + esc(t('cls_L')) + '</span></div>';
-    ['M', 'H', 'L'].forEach((c) => { const g = cons.filter((i) => i.x === c); b += '<h2 class="sec">' + esc(t('cls_' + c)) + ', ' + g.length + '</h2><div class="glyphs">' + g.map((it) => '<div class="glyph c' + c + '" data-act="say" data-say="' + esc(sayOf(it)) + '"><div class="gl" lang="th">' + esc(it.th) + '</div><div class="ro">' + roColor(it.ro) + '</div><div class="small">' + meanHTML(it) + '</div></div>').join('') + '</div>'; });
+    ['M', 'H', 'L'].forEach((c) => { const g = cons.filter((i) => i.x === c); b += '<h2 class="sec">' + esc(t('cls_' + c)) + ', ' + g.length + '</h2><div class="glyphs">' + g.map((it) => '<div class="glyph c' + c + '" data-act="gpop" data-g="' + glyphList().indexOf(it) + '" role="button" tabindex="0">' + trStars(it) + '<div class="gl" lang="th">' + esc(it.th) + '</div><div class="ro">' + roColor(it.ro) + '</div><div class="small">' + meanHTML(it) + '</div></div>').join('') + '</div>'; });
   } else if (tab === 'vowels') {
-    ORDER.filter((u) => u.vow).forEach((u) => { b += '<h2 class="sec">' + esc(tx(u.t)) + '</h2><div class="glyphs">' + u.items.map((it) => '<div class="glyph" data-act="say" data-say="' + esc(sayOf(it)) + '"><div class="gl" lang="th">' + esc(it.th) + '</div><div class="ro">' + esc(it.ro) + '</div><div class="small">' + meanHTML(it) + '</div></div>').join('') + '</div>'; });
+    ORDER.filter((u) => u.vow).forEach((u) => { b += '<h2 class="sec">' + esc(tx(u.t)) + '</h2><div class="glyphs">' + u.items.map((it) => '<div class="glyph" data-act="gpop" data-g="' + glyphList().indexOf(it) + '" role="button" tabindex="0">' + trStars(it) + '<div class="gl" lang="th">' + esc(it.th) + '</div><div class="ro">' + esc(it.ro) + '</div><div class="small">' + meanHTML(it) + '</div></div>').join('') + '</div>'; });
   } else if (tab === 'rules') {
     const cell = (c, live, short, m) => { const x = toneRule(c, live, short, m); return '<td class="tn ' + x + '">' + esc(t('tone_' + x).split(' ')[0]) + '</td>'; };
     b += '<p class="lead">' + esc(t('rulesIntro')) + '</p>' + toneLegend() + '<div class="tablewrap"><table class="rules"><thead><tr><th></th><th style="font-family:var(--ui)">' + esc(t('liveH')) + '</th><th style="font-family:var(--ui)">' + esc(t('deadSH')) + '</th><th style="font-family:var(--ui)">' + esc(t('deadLH')) + '</th><th>ก่</th><th>ก้</th><th>ก๊</th><th>ก๋</th></tr></thead><tbody>';
@@ -752,7 +760,137 @@ function viewScript(tab) {
     b += '<div class="drill"><div><h3>' + esc(t('ruleDrill')) + '</h3><p>' + esc(t('drillDesc')) + '</p></div><a class="btn tea" href="#run-rule-0">' + esc(t('start')) + '</a></div>';
     b += '<div class="drill"><div><h3>' + esc(t('clsDrill')) + '</h3><p>' + esc(t('drillDesc')) + '</p></div><a class="btn tea" href="#run-cls-0">' + esc(t('start')) + '</a></div>';
   }
+  const gp = GPOP != null && glyphList()[GPOP];
+  if (gp) b += '<div class="gsheet-bg" data-act="gclose"></div><div class="gsheet" role="dialog" aria-modal="true" aria-label="' + esc(gp.th) + '"><button class="ib gx" data-act="gclose" aria-label="close">' + ic('x') + '</button>' +
+    '<div class="gbig' + (gp.x ? ' c' + gp.x : '') + '" lang="th">' + esc(gp.th) + '</div><div class="ro">' + roColor(gp.ro) + '</div><div class="gmean">' + meanHTML(gp) + (gp.x ? ' · ' + esc(t('cls_' + gp.x)) : '') + '</div>' +
+    '<button class="btn line wide glisten" data-act="say" data-say="' + esc(sayOf(gp)) + '">' + ic('spk') + esc(t('listen')) + '</button><p class="gwlbl">✍️ ' + esc(t('writeT')) + '</p>' +
+    '<div class="gbtns"><a class="btn tea" href="#trace-' + GPOP + '"><b>' + esc(t('tradT')) + '</b><small>' + esc(t('tradD')) + '</small></a>' +
+    (hasStrokes(gp) ? '<a class="btn tea" href="#trace-' + GPOP + '-h"><b>' + esc(t('handT')) + '</b><small>' + esc(t('handD')) + '</small></a>' : '<span class="btn line off"><b>' + esc(t('handT')) + '</b><small>' + esc(t('soon')) + '</small></span>') + '</div></div>';
   return shell(t('script'), b);
+}
+
+// ---------- tracing ----------
+let GPOP = null, GLIST = null, TRS = null, TR_SPOKE = null;
+const glyphList = () => GLIST || (GLIST = scriptCons().concat(ORDER.filter((u) => u.vow).flatMap((u) => u.items)));
+const glyphText = (it) => (it.x ? it.th : sayOf(it));
+const hasStrokes = (it) => !!(window.THAI_STROKES || {})[glyphText(it)];
+const trStars = (it) => { const T0 = S.trace || {}, b = Math.max(T0[it.th] == null ? -1 : T0[it.th], T0['h:' + it.th] == null ? -1 : T0['h:' + it.th]); if (b < 0) return ''; if (b == null) return ''; const n = b >= 90 ? 3 : b >= 75 ? 2 : b >= 55 ? 1 : 0; return '<span class="gst" aria-label="' + n + '/3">' + '★'.repeat(n) + '<i>' + '★'.repeat(3 - n) + '</i></span>'; };
+function viewTrace(i, hand) {
+  const GL = glyphList(), it = GL[i]; if (!it) return viewScript('cons');
+  const hasSK = hasStrokes(it); if (!hasSK) hand = false;
+  const best = (S.trace || {})[(hand ? 'h:' : '') + it.th], guide = S.settings.trGuide !== false;
+  let b = '<nav class="seg trseg"><a href="#trace-' + i + '" class="' + (hand ? '' : 'on') + '">' + esc(t('tradT')) + '</a>' + (hasSK ? '<a href="#trace-' + i + '-h" class="' + (hand ? 'on' : '') + '">' + esc(t('handT')) + '</a>' : '<span class="off">' + esc(t('handT')) + ' · ' + esc(t('soon')) + '</span>') + '</nav>';
+  b += '<div class="trhead"><div><div class="ro">' + roColor(it.ro) + '</div><div class="mn">' + meanHTML(it) + '</div></div>' + spkBtn(sayOf(it)) + '</div>';
+  b += '<p class="note">' + esc(t(hand ? 'trHelpArrows' : 'trHelp')) + '</p>';
+  b += '<div class="trpad"><canvas id="trc" aria-label="' + esc(t('writeT')) + ' ' + esc(glyphText(it)) + '"></canvas><span id="trtime" class="trtime">0.0 s</span></div>';
+  b += '<div class="trbtns' + (hand ? ' three' : '') + '"><button class="btn line" data-act="trClear">' + esc(t('clear')) + '</button>' + (hand ? '<button class="btn line" data-act="trDemo">▶ ' + esc(t('showMe')) + '</button>' : '') + '<button class="btn tea" data-act="trDone">' + esc(t('done')) + '</button></div>';
+  b += '<label class="toggle small" style="margin-top:12px"><input type="checkbox" data-chk="trGuide" data-rerender="1"' + (guide ? ' checked' : '') + '> ' + esc(t('guide')) + '</label>';
+  b += '<div id="trres">' + (best != null ? '<p class="note">' + esc(t('bestL')) + ': ' + best + '/100</p>' : '') + '</div>';
+  b += '<div class="trnav">' + (i > 0 ? '<a class="btn line" href="#trace-' + (i - 1) + (hand && hasStrokes(GL[i - 1]) ? '-h' : '') + '">‹ <span lang="th">' + esc(GL[i - 1].th) + '</span></a>' : '<span></span>') + (i < GL.length - 1 ? '<a class="btn line" href="#trace-' + (i + 1) + (hand && hasStrokes(GL[i + 1]) ? '-h' : '') + '"><span lang="th">' + esc(GL[i + 1].th) + '</span> ›</a>' : '') + '</div>';
+  return shell(t('writeT') + ': ' + it.th, b, { back:'script-' + (it.x ? 'cons' : 'vowels') });
+}
+const TR_FONT = (px) => '400 ' + px + 'px "Noto Sans Thai Looped","Noto Sans Thai","Thonburi","Leelawadee UI",Tahoma,sans-serif';
+function initTrace(i, hand) {
+  const cv = document.getElementById('trc'); if (!cv || cv.dataset.ready) return; cv.dataset.ready = '1';
+  const txt0 = glyphText(glyphList()[i]);
+  // wait for the looped Thai font so the guide matches the letters on screen
+  if (document.fonts && document.fonts.load) document.fonts.load(TR_FONT(64), txt0).then(() => setupTrace(cv, i, hand), () => setupTrace(cv, i, hand)); else setupTrace(cv, i, hand);
+}
+function setupTrace(cv, i, hand) {
+  if (!document.body.contains(cv)) return;
+  const it = glyphList()[i], txt = glyphText(it), size = Math.min(cv.parentElement.clientWidth || 340, 440), dpr = window.devicePixelRatio || 1, N = 110;
+  cv.style.width = cv.style.height = size + 'px'; cv.width = cv.height = Math.round(size * dpr); cv.style.touchAction = 'none';
+  const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const css = getComputedStyle(document.documentElement), col = (v, d) => (css.getPropertyValue(v) || d).trim() || d;
+  // fit the letter inside the pad
+  const fit = (c, sz) => { let px = sz * 0.7; c.font = TR_FONT(px); let m = c.measureText(txt); const w = (m.actualBoundingBoxLeft + m.actualBoundingBoxRight) || m.width, h = (m.actualBoundingBoxAscent + m.actualBoundingBoxDescent) || px; const k = Math.min(sz * 0.74 / w, sz * 0.74 / h); px *= k; c.font = TR_FONT(px); m = c.measureText(txt); const x = (sz - ((m.actualBoundingBoxRight || m.width) - (m.actualBoundingBoxLeft || 0))) / 2 + (m.actualBoundingBoxLeft || 0), y = (sz - ((m.actualBoundingBoxAscent || px * 0.7) + (m.actualBoundingBoxDescent || 0))) / 2 + (m.actualBoundingBoxAscent || px * 0.7); return { px, x, y }; };
+  const SK = hand ? (window.THAI_STROKES || {})[txt] : null, GW = 5.5, HR = 7, sc = size / 100;
+  const L = SK ? { px:GW / 0.09 * sc } : fit(ctx, size), pen = SK ? GW * sc : Math.max(7, L.px * 0.085);
+  // stroke guides: sampled points (box units) for arrows and the demo
+  let SP = null;
+  if (SK) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('style', 'position:absolute;width:0;height:0;overflow:hidden'); document.body.appendChild(svg);
+    SP = SK.map((st) => { const pe = document.createElementNS('http://www.w3.org/2000/svg', 'path'); pe.setAttribute('d', st.d); svg.appendChild(pe); const len = pe.getTotalLength(), pts = []; for (let l = 0; l <= len; l += 1) { const q = pe.getPointAtLength(l); pts.push({ x:q.x, y:q.y, l }); } return { d:st.d, h:st.h, len, pts, path:new Path2D(st.d) }; });
+    svg.remove();
+  }
+  // letter mask on a small grid
+  const oc = document.createElement('canvas'); oc.width = oc.height = N; const ox = oc.getContext('2d');
+  if (SP) { ox.setTransform(N / 100, 0, 0, N / 100, 0, 0); ox.lineCap = ox.lineJoin = 'round'; ox.lineWidth = GW; ox.strokeStyle = '#000'; SP.forEach((st) => ox.stroke(st.path)); ox.setTransform(1, 0, 0, 1, 0, 0); }
+  else { ox.fillStyle = '#000'; ox.font = TR_FONT(L.px * N / size); ox.textBaseline = 'alphabetic'; ox.fillText(txt, L.x * N / size, L.y * N / size); }
+  const grid = (c) => { const d = c.getContext('2d').getImageData(0, 0, N, N).data, g = new Uint8Array(N * N); for (let k = 0; k < N * N; k++) g[k] = d[k * 4 + 3] > 60 ? 1 : 0; return g; };
+  const dil = (g, r) => { const o = new Uint8Array(N * N); for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (g[y * N + x]) for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) { const X = x + dx, Y = y + dy; if (X >= 0 && Y >= 0 && X < N && Y < N) o[Y * N + X] = 1; } return o; };
+  const M = grid(oc), Mok = dil(M, 3), mCount = M.reduce((a, v) => a + v, 0);
+  TRS = { i, hand:!!hand, strokes:[], t0:0, t1:0, done:false, size, pen, L, N, M, Mok, mCount, txt, raf:0, SP, demo:null };
+  const arrow = (x, y, a, r) => { ctx.beginPath(); ctx.moveTo(x - Math.cos(a - 0.6) * r, y - Math.sin(a - 0.6) * r); ctx.lineTo(x, y); ctx.lineTo(x - Math.cos(a + 0.6) * r, y - Math.sin(a + 0.6) * r); ctx.stroke(); };
+  const drawGuide = () => {
+    if (!SP) { ctx.font = TR_FONT(L.px); ctx.textBaseline = 'alphabetic'; ctx.fillText(txt, L.x, L.y); return; }
+    ctx.save(); ctx.scale(sc, sc); ctx.lineCap = ctx.lineJoin = 'round'; ctx.lineWidth = GW; ctx.strokeStyle = ctx.fillStyle; SP.forEach((st) => ctx.stroke(st.path)); ctx.restore();
+  };
+  const drawArrows = () => {
+    const tea = col('--tea', '#1f7fc4'), okc = col('--ok', '#1d8a5f');
+    SP.forEach((st, si) => {
+      ctx.strokeStyle = tea; ctx.lineWidth = Math.max(1.6, sc * 0.75); ctx.lineCap = ctx.lineJoin = 'round';
+      for (let l = st.h ? Math.round(2 * Math.PI * HR) + 4 : 8; l < st.len - 5; l += 13) { const a = st.pts[Math.max(0, l - 2)], b = st.pts[Math.min(st.pts.length - 1, l + 2)]; arrow(st.pts[l].x * sc, st.pts[l].y * sc, Math.atan2(b.y - a.y, b.x - a.x), 2.6 * sc); }
+      const p0 = st.pts[0], hx = st.h ? st.pts[Math.round(Math.PI * HR)] : p0, cx = st.h ? (p0.x + hx.x) / 2 : p0.x, cy = st.h ? (p0.y + hx.y) / 2 : p0.y, many = SP.length > 1;
+      ctx.fillStyle = okc; ctx.beginPath(); ctx.arc(cx * sc, cy * sc, (many ? 4.2 : 2.3) * sc, 0, 7); ctx.fill();
+      if (many) { ctx.fillStyle = '#fff'; ctx.font = '700 ' + Math.round(5.2 * sc) + 'px system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(si + 1), cx * sc, cy * sc + 0.5); ctx.textAlign = 'start'; }
+    });
+  };
+  const drawDemo = () => {
+    const D = TRS.demo; if (!D) return; let left = (performance.now() - D.t0) / 1000 * 70;
+    ctx.save(); ctx.scale(sc, sc); ctx.lineCap = ctx.lineJoin = 'round'; ctx.lineWidth = GW; ctx.strokeStyle = col('--tea', '#1f7fc4'); ctx.globalAlpha = 0.55;
+    let tip = null;
+    for (const st of SP) { const n = Math.min(st.pts.length, Math.floor(left)); if (n > 1) { ctx.beginPath(); st.pts.slice(0, n).forEach((q, k) => (k ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y))); ctx.stroke(); tip = st.pts[n - 1]; } left -= st.pts.length + 25; if (left <= 0) break; }
+    ctx.globalAlpha = 1; if (tip) { ctx.fillStyle = col('--tea', '#1f7fc4'); ctx.beginPath(); ctx.arc(tip.x, tip.y, GW * 0.75, 0, 7); ctx.fill(); }
+    ctx.restore();
+    if (left > 0) { TRS.demo = null; setTimeout(draw, 500); } else requestAnimationFrame(draw);
+  };
+  const draw = () => {
+    ctx.clearRect(0, 0, size, size);
+    ctx.strokeStyle = col('--line', '#e6e3ea'); ctx.lineWidth = 1; ctx.setLineDash([6, 6]);
+    ctx.beginPath(); ctx.moveTo(size / 2, 0); ctx.lineTo(size / 2, size); ctx.moveTo(0, size / 2); ctx.lineTo(size, size / 2); ctx.stroke(); ctx.setLineDash([]);
+    if (S.settings.trGuide !== false || TRS.done) { ctx.globalAlpha = TRS.done ? 0.22 : 0.16; ctx.fillStyle = col('--ink', '#1c2031'); drawGuide(); ctx.globalAlpha = 1; if (SP && !TRS.done) drawArrows(); }
+    if (SP && TRS.demo) drawDemo();
+    ctx.lineCap = ctx.lineJoin = 'round'; ctx.lineWidth = pen;
+    const ok = col('--ok', '#1d8a5f'), bad = col('--bad', '#cf3a3a'), ink = col('--tea', '#1f7fc4');
+    TRS.strokes.forEach((st) => { for (let k = 1; k < st.length; k++) { const a = st[k - 1], c = st[k]; let sc = ink; if (TRS.done) { const gx = Math.min(N - 1, Math.max(0, Math.round((a.x + c.x) / 2 * N / size))), gy = Math.min(N - 1, Math.max(0, Math.round((a.y + c.y) / 2 * N / size))); sc = Mok[gy * N + gx] ? ok : bad; } ctx.strokeStyle = sc; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(c.x, c.y); ctx.stroke(); } if (st.length === 1) { ctx.fillStyle = TRS.done ? ok : ink; ctx.beginPath(); ctx.arc(st[0].x, st[0].y, pen / 2, 0, 7); ctx.fill(); } });
+  };
+  TRS.draw = draw; draw();
+  TRS.startDemo = () => { if (!SP || TRS.done) return; TRS.demo = { t0:performance.now() }; draw(); };
+  const pos = (e) => { const r = cv.getBoundingClientRect(); return { x:(e.clientX - r.left) * size / r.width, y:(e.clientY - r.top) * size / r.height }; };
+  const tick = () => { const el = document.getElementById('trtime'); if (!el || !TRS || TRS.done) return; el.textContent = ((performance.now() - TRS.t0) / 1000).toFixed(1) + ' s'; TRS.raf = requestAnimationFrame(tick); };
+  let cur = null;
+  cv.addEventListener('pointerdown', (e) => { if (TRS.done) return; e.preventDefault(); cv.setPointerCapture(e.pointerId); if (!TRS.t0) { TRS.t0 = performance.now(); tick(); } cur = [pos(e)]; TRS.strokes.push(cur); draw(); });
+  cv.addEventListener('pointermove', (e) => { if (!cur) return; e.preventDefault(); const p = pos(e), l = cur[cur.length - 1]; if (Math.hypot(p.x - l.x, p.y - l.y) > 1.5) { cur.push(p); draw(); } });
+  const up = () => { if (cur) { cur = null; TRS.t1 = performance.now(); } };
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up); cv.addEventListener('pointerleave', up);
+}
+function traceScore() {
+  if (!TRS || TRS.done) return;
+  const R = document.getElementById('trres');
+  if (!TRS.strokes.length) { if (R) R.innerHTML = '<p class="note badc">' + esc(t('trMore')) + '</p>'; return; }
+  const { N, size, pen, M, Mok, mCount } = TRS;
+  const uc = document.createElement('canvas'); uc.width = uc.height = N; const u = uc.getContext('2d');
+  u.lineCap = u.lineJoin = 'round'; u.lineWidth = pen * N / size; u.strokeStyle = u.fillStyle = '#000';
+  TRS.strokes.forEach((st) => { u.beginPath(); st.forEach((p, k) => (k ? u.lineTo(p.x * N / size, p.y * N / size) : u.moveTo(p.x * N / size, p.y * N / size))); if (st.length === 1) u.arc(st[0].x * N / size, st[0].y * N / size, u.lineWidth / 2, 0, 7); st.length === 1 ? u.fill() : u.stroke(); });
+  const d = u.getImageData(0, 0, N, N).data, U = new Uint8Array(N * N); for (let k = 0; k < N * N; k++) U[k] = d[k * 4 + 3] > 60 ? 1 : 0;
+  const Ud = new Uint8Array(N * N); for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (U[y * N + x]) for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) { const X = x + dx, Y = y + dy; if (X >= 0 && Y >= 0 && X < N && Y < N) Ud[Y * N + X] = 1; }
+  let cov = 0, uIn = 0, uAll = 0; for (let k = 0; k < N * N; k++) { if (M[k] && Ud[k]) cov++; if (U[k]) { uAll++; if (Mok[k]) uIn++; } }
+  const coverage = cov / Math.max(1, mCount), precision = uIn / Math.max(1, uAll), acc = Math.max(0, Math.min(1, 0.6 * coverage + 0.4 * precision));
+  const secs = Math.max(0.3, ((TRS.t1 || performance.now()) - TRS.t0) / 1000);
+  const thick = Math.max(1, TRS.L.px * 0.09 * N / size), pathPx = mCount / thick * size / N, ref = pathPx / 260 + 1;
+  const speed = Math.max(0, Math.min(1, (1.6 * ref - secs) / ref));
+  const score = Math.round(acc * 80 + (acc >= 0.6 ? speed * 20 : 0)), stars = score >= 90 ? 3 : score >= 75 ? 2 : score >= 55 ? 1 : 0;
+  TRS.done = true; cancelAnimationFrame(TRS.raf); TRS.draw();
+  const it = glyphList()[TRS.i]; S.trace = S.trace || {}; const bk = (TRS.hand ? 'h:' : '') + it.th, prevBest = S.trace[bk]; const isBest = prevBest == null || score > prevBest; if (isBest) S.trace[bk] = score; tally(stars >= 2); save();
+  sfx(stars >= 2); try { if (navigator.vibrate) navigator.vibrate(stars >= 2 ? 15 : [30, 40, 30]); } catch (e) { /* ignore */ }
+  const msg = coverage < 0.5 ? t('trMore') : stars === 3 ? t('trGreat') : stars >= 1 ? t('trGood') : t('trKeep');
+  const tm = document.getElementById('trtime'); if (tm) tm.textContent = secs.toFixed(1) + ' s';
+  if (R) R.innerHTML = '<div class="trscore"><div class="stars">' + [0, 1, 2].map((k) => '<span class="' + (k < stars ? 'on' : '') + '" style="animation-delay:' + (0.1 + k * 0.15) + 's">★</span>').join('') + '</div>' +
+    '<div class="trnum">' + score + '<small>/100</small></div><p>' + esc(msg) + (isBest && prevBest != null ? ' <b class="newbest">' + esc(t('newBest')) + '</b>' : '') + '</p>' +
+    '<dl><div><dt>' + esc(t('accuracyL')) + '</dt><dd>' + Math.round(acc * 100) + '%</dd></div><div><dt>' + esc(t('timeL')) + '</dt><dd>' + secs.toFixed(1) + ' s</dd></div><div><dt>' + esc(t('bestL')) + '</dt><dd>' + Math.max(score, prevBest || 0) + '</dd></div></dl>' +
+    '<button class="btn tea wide" data-act="trClear">' + esc(t('tryAgain')) + '</button></div>';
+  const box = R && R.firstChild; if (box && box.scrollIntoView) setTimeout(() => box.scrollIntoView({ behavior:'smooth', block:'nearest' }), 60);
 }
 
 // ---------- words ----------
@@ -1074,6 +1212,11 @@ document.addEventListener('click', (e) => {
   if (a === 'set') { S.settings[el.dataset.k] = el.dataset.v; save(); DICT = null; render(); return; }
   if (a === 'flip') { REV.show = true; render(); return; }
   if (a === 'rg') { revGrade(+el.dataset.g); return; }
+  if (a === 'gpop') { GPOP = +el.dataset.g; render(); const it = glyphList()[GPOP]; if (it) speak(sayOf(it)); return; }
+  if (a === 'gclose') { GPOP = null; render(); return; }
+  if (a === 'trDone') { traceScore(); return; }
+  if (a === 'trDemo') { if (TRS && TRS.startDemo) TRS.startDemo(); return; }
+  if (a === 'trClear') { if (TRS) cancelAnimationFrame(TRS.raf); TRS = null; render(); return; }
   if (a === 'revTip') { S.settings.revTip = true; save(); render(); return; }
   if (a === 'retry') { SES = startSes(SES.mode, SES.id); render(); window.scrollTo(0, 0); return; }
   if (a === 'next') { SES.i++; SES.state = 'ask'; SES.played = false; SES.chosen = null; render(); window.scrollTo(0, 0); return; }
@@ -1125,6 +1268,8 @@ document.addEventListener('input', (e) => {
   if (e.target.dataset.in === 'rate') { S.settings.rate = +e.target.value; const rv = document.getElementById('rv'); if (rv) rv.textContent = S.settings.rate; save(); }
 });
 document.addEventListener('keydown', (e) => {
+  if (GPOP != null && e.key === 'Escape') { GPOP = null; render(); return; }
+  if (e.key === 'Enter' && e.target.dataset && e.target.dataset.act === 'gpop') { e.target.click(); return; }
   if (REV && route()[0] === 'rev' && !/INPUT|TEXTAREA/.test(e.target.tagName)) {
     if (!REV.show && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); REV.show = true; render(); return; }
     if (REV.show && /^[1-4]$/.test(e.key)) { revGrade(+e.key - 1); return; }
@@ -1133,7 +1278,7 @@ document.addEventListener('keydown', (e) => {
     if (SES.state === 'fb' && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); const n = document.querySelector('[data-act=next]'); if (n) n.click(); return; }
     if (SES.state === 'ask' && /^[1-6]$/.test(e.key)) { const o = document.querySelectorAll('.opt')[+e.key - 1]; if (o && !o.disabled) o.click(); return; }
   } if (e.target.id === 'msgin' && e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); TALK.draft = ''; sendMsg(e.target.value); } });
-document.addEventListener('change', (e) => { if (e.target.id === 'bkin') { openFile(e.target.files && e.target.files[0]); e.target.value = ''; return; } if (e.target.dataset.chk) { S.settings[e.target.dataset.chk] = e.target.checked; save(); } });
+document.addEventListener('change', (e) => { if (e.target.id === 'bkin') { openFile(e.target.files && e.target.files[0]); e.target.value = ''; return; } if (e.target.dataset.chk) { S.settings[e.target.dataset.chk] = e.target.checked; save(); if (e.target.dataset.rerender && TRS) { TRS.draw(); } } });
 window.addEventListener('hashchange', () => { if (route()[0] !== 'talk' || !route()[1]) { if (STT.state === 'listening') sttStop(); TALK.speaking = false; } });
 
 try { const CA = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App; if (CA) CA.addListener('backButton', () => { if (location.hash && location.hash !== '#home') history.back(); else CA.exitApp(); }); } catch (e) { /* ignore */ }
@@ -1144,7 +1289,7 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol) && !windo
   navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadSW && !reloaded) { reloaded = true; location.reload(); } });
 }
 
-window.__TP = { get ses() { return SES; }, T, toTrad, PHRASES, PTOPICS, snapshot, autoBackup, applyBackup, lsGet, sumOf, ORDER, ALL, toneOf, toneRule, buildQs, availTypes, startSes, buildPrompt:() => buildPrompt(SCENES[1]), parseAI, roColor };
+window.__TP = { glyphList, get ses() { return SES; }, get trs() { return TRS; }, T, toTrad, PHRASES, PTOPICS, snapshot, autoBackup, applyBackup, lsGet, sumOf, ORDER, ALL, toneOf, toneRule, buildQs, availTypes, startSes, buildPrompt:() => buildPrompt(SCENES[1]), parseAI, roColor };
 applyAccent();
 autoBackup('daily');
 render();

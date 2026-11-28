@@ -13,7 +13,7 @@ const ctx = {
 };
 ctx.window = ctx; ctx.addEventListener = (t, f) => { listeners['w' + t] = f; };
 vm.createContext(ctx);
-const DATA = [1, 2, 3, 4, 5, 6].map((i) => 'l' + i).concat([1, 2, 3, 4, 5, 6].map((i) => 'tr' + i), ['phrases', 'ui-cjk', 'zht']);
+const DATA = [1, 2, 3, 4, 5, 6].map((i) => 'l' + i).concat([1, 2, 3, 4, 5, 6].map((i) => 'tr' + i), ['phrases', 'ui-cjk', 'zht', 'strokes']);
 DATA.forEach((f) => vm.runInContext(fs.readFileSync(path.join(root, 'src/data/' + f + '.js'), 'utf8'), ctx, { filename: f + '.js' }));
 vm.runInContext(fs.readFileSync(path.join(root, 'src/app.js'), 'utf8'), ctx, { filename: 'app.js' });
 
@@ -93,7 +93,7 @@ gq.forEach((q) => { if (q.opts.filter((o) => o.ok).length !== 1 || new Set(q.opt
 console.log('gap questions checked', gq.length);
 
 // render every route
-const routes = ['', 'level-1', 'level-6', 'unit-1-1', 'unit-2-5', 'unit-6-3', 'review', 'script-cons', 'script-vowels', 'script-rules', 'script-drill', 'words', 'progress', 'prefs', 'talk', 'talk-market', 'about', 'rev-extra', 'run-practice-1-1', 'run-quiz-1-10', 'run-test-1', 'run-rule-0', 'run-cls-0'];
+const routes = ['', 'level-1', 'level-6', 'unit-1-1', 'unit-2-5', 'unit-6-3', 'review', 'script-cons', 'script-vowels', 'script-rules', 'script-drill', 'words', 'progress', 'prefs', 'talk', 'talk-market', 'about', 'rev-extra', 'trace-0', 'trace-50', 'run-practice-1-1', 'run-quiz-1-10', 'run-test-1', 'run-rule-0', 'run-cls-0'];
 const st = JSON.parse(store['thaipath.v1'] || '{}');
 store['thaipath.v1'] = JSON.stringify(Object.assign(st, { settings: { lang: 'both', roman: 'auto', rate: 0.8, onboarded: true, unlockAll: true } }));
 ['en', 'tl', 'zh', 'zht', 'ja'].forEach((lang) => {
