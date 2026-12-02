@@ -16,7 +16,7 @@ Both download links always point to the latest build.
 ## What's inside (v2.1)
 
 * **Course:** 6 levels and 60 units, with about 1,050 words and 187 example sentences. Every entry has Thai script, romanization, English and Filipino.
-  The levels are Foundations, The Thai Script, Elementary, Intermediate, Upper-Intermediate and Advanced/Expert. Advanced covers royal vocabulary, the Isan and Northern dialects, slang and proverbs.
+  The levels are Foundations, The Thai Script, Elementary, Intermediate, Upper-Intermediate and Advanced. Advanced covers royal vocabulary, the Isan and Northern dialects, slang and proverbs.
 * **Tone colours:** every romanized syllable is coloured by its tone (mid, low, falling, high, rising), with pitch-shape icons.
 * **Exercises:** meaning ↔ Thai, listening, naming the tone, consonant class, working out a tone from the rules, building sentences and matching.
 * **Progress:** you unlock the next unit by scoring 80% or more on its quiz. You can skip a whole level by scoring 85% or more on its level test.

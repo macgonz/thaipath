@@ -1,6 +1,6 @@
 (window.THAI_LEVELS = window.THAI_LEVELS || []).push({
 id: 6,
-t: { en: 'Advanced / Expert', tl: 'Advanced / Eksperto' },
+t: { en: 'Advanced', tl: 'Advanced' },
 d: { en: 'Royal & literary Thai, dialects, proverbs, abstract ideas', tl: 'Pangharì at pampanitikang Thai, diyalekto, kasabihan, abstraktong ideya' },
 units: [
 { id: '6-1', t: { en: 'Royal & monastic vocabulary', tl: 'Bokabularyong pangharì at pangmonghe' },

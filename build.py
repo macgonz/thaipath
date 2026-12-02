@@ -11,7 +11,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, 'src')
 WWW = os.path.join(ROOT, 'www')
 DIST = os.path.join(ROOT, 'dist')
-VERSION = '2.6.0'
+VERSION = '2.7.0'
 # A unique stamp per build, so phones notice every update.
 import time
 BUILD = (os.environ.get('GITHUB_SHA') or str(int(time.time())))[:10]
@@ -20,7 +20,7 @@ def read(p):
     with open(os.path.join(SRC, p), encoding='utf-8') as f:
         return f.read()
 
-DATA_FILES = [f'data/l{i}.js' for i in range(1, 7)] + [f'data/tr{i}.js' for i in range(1, 7)] + ['data/phrases.js', 'data/ui-cjk.js', 'data/zht.js', 'data/strokes.js']
+DATA_FILES = [f'data/l{i}.js' for i in range(1, 7)] + [f'data/tr{i}.js' for i in range(1, 7)] + ['data/phrases.js', 'data/ui-cjk.js', 'data/zht.js', 'data/strokes.js', 'data/pics.js']
 data = '\n'.join(read(f) for f in DATA_FILES)
 css = read('styles.css')
 app = read('app.js')
@@ -76,6 +76,9 @@ with open(os.path.join(WWW, 'index.html'), 'w', encoding='utf-8') as f:
 with open(os.path.join(DIST, 'ThaiPath.html'), 'w', encoding='utf-8') as f:
     f.write(page(False))
 
+# ---- privacy policy page (linked from Settings › About and Talk; also needed for the Play Store) ----
+shutil.copy(os.path.join(ROOT, 'src', 'privacy.html'), os.path.join(WWW, 'privacy.html'))
+
 # ---- icons (elephant artwork, pre-rendered in assets/) ----
 ASSETS = os.path.join(ROOT, 'assets')
 for name in ['icon-192.png', 'icon-512.png', 'maskable-192.png', 'maskable-512.png', 'apple-touch-icon.png']:
@@ -85,7 +88,7 @@ for name in ['icon-192.png', 'icon-512.png', 'maskable-192.png', 'maskable-512.p
 manifest = {
     'name': 'ThaiPath – Learn Thai', 'short_name': 'ThaiPath', 'id': '/', 'start_url': './index.html', 'scope': './',
     'display': 'standalone', 'orientation': 'any', 'background_color': '#ffffff', 'theme_color': '#1f7fc4',
-    'description': 'Learn Thai step by step, from beginner to expert. English & Tagalog. Works offline.',
+    'description': 'Learn Thai step by step, from beginner to upper-intermediate. Explained in English, Filipino, Chinese or Japanese. Works offline.',
     'lang': 'en', 'categories': ['education'],
     'icons': [
         {'src': 'icons/icon-192.png', 'sizes': '192x192', 'type': 'image/png', 'purpose': 'any'},

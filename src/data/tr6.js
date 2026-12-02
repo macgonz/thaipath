@@ -1,6 +1,6 @@
 // Chinese (Simplified) and Japanese for Level 6. Lines match l6.js: "中文|日本語".
 (window.THAI_TR = window.THAI_TR || {})[6] = {
-t: { zh: '高级 / 专家', ja: '上級 / エキスパート' },
+t: { zh: '高级', ja: '上級' },
 d: { zh: '王室与文学泰语、方言、谚语、抽象概念', ja: '王室語・文学的なタイ語・方言・ことわざ・抽象的な考え' },
 u: {
 '6-1': { t: ['王室与僧侣用语', '王室語と僧侶の言葉'],

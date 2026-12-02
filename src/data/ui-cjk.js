@@ -62,6 +62,8 @@ zh: {
   showMe:'示范', trHelpArrows:'从绿点（字头）开始，沿着箭头写。点“示范”可以看书写过程。写得越工整、越快，分数越高。',
   tradT:'传统字体', handT:'手写体', tradD:'印刷字母', handD:'带箭头', soon:'即将推出',
   nextLetter:'下一个字母', prevLetter:'上一个字母', trNeedBoth:'传统字体和手写体都通过后，才能获得这个字母的星星并解锁下一个字母。', trNow:'接下来试试{m}', trMessy:'多余的笔迹太多了。请沿着字母描写，不要涂满。', trOrder:'从绿点开始，按箭头顺序写。',
+  aiUpdate:'对话功能需要最新版 ThaiPath。请更新应用后再试。',
+  talkNoteT:'开始之前', talkNote:'对话功能会把你的消息发送到 ThaiPath 服务器和 Google 的 Gemini AI，由它来写 Ploy 的回复。Google 可能会用这些消息改进其产品，审核人员也可能会阅读，所以请不要分享个人信息。对话功能仅供 18 岁及以上用户使用。', talkOk:'我已年满 18 岁，并已了解', talkFoot:'Ploy 的回复由 Google Gemini 生成。请不要分享个人信息。', privacyL:'隐私政策',
   hint:'提示', combo:'连对 {n} 题！', points:'分', bestStreak:'最长连对', toWork:'需要加强的词', practiseMistakes:'练习我的错题（{n}）', noMistakes:'全对，太棒了！', qGap:'选出缺少的词', qLorder:'听一听，然后拼出句子', sfx:'测验音效', mistakesDone:'错题练习完成，做得好。', soundOn:'声音开', soundOff:'声音关',
   vocabTab:'词汇', phrases:'常用短语', phrasesN:'个短语', allTopics:'全部', phrasesSub:'旅行和日常生活中最常用的泰语。点击收听。', fromPhrasebook:'常用短语',
   pt_greet:'问候与礼貌', pt_chat:'闲聊', pt_food:'餐厅与美食', pt_shop:'购物', pt_travel:'交通与问路', pt_hotel:'住宿', pt_time:'时间与约定', pt_help:'紧急与求助', pt_feel:'情感与反应', pt_work:'工作与办公室', pt_phone:'手机与网络', pt_love:'朋友与恋爱'
@@ -128,6 +130,8 @@ ja: {
   showMe:'お手本', trHelpArrows:'緑の点（頭）から書き始めて、矢印に沿ってなぞってください。「お手本」で書き順を見られます。きれいに速く書くほど高得点です。',
   tradT:'活字体', handT:'手書き', tradD:'印刷の文字', handD:'矢印つき', soon:'近日公開',
   nextLetter:'次の文字', prevLetter:'前の文字', trNeedBoth:'活字体と手書きの両方に合格すると、この文字の星がもらえて次の文字に進めます。', trNow:'次は{m}', trMessy:'余分な線が多すぎます。塗りつぶさずに文字に沿ってなぞってください。', trOrder:'緑の点から、矢印の順番どおりに書いてください。',
+  aiUpdate:'会話を使うには最新版の ThaiPath が必要です。アプリを更新してから、もう一度お試しください。',
+  talkNoteT:'はじめる前に', talkNote:'会話機能は、あなたのメッセージを ThaiPath のサーバーと Google の Gemini AI に送り、Ploy の返事を作ります。Google がサービス改善に使ったり、担当者が読んだりすることがあるので、個人情報は送らないでください。会話機能は 18 歳以上の方が対象です。', talkOk:'18 歳以上で、内容を理解しました', talkFoot:'Ploy の返事は Google Gemini が作成しています。個人情報は送らないでください。', privacyL:'プライバシーポリシー',
   hint:'ヒント', combo:'{n}問連続正解！', points:'ポイント', bestStreak:'最高連続正解', toWork:'もう一度確認したい単語', practiseMistakes:'間違えた問題を練習（{n}）', noMistakes:'全問正解！すばらしい！', qGap:'抜けている単語を選んでください', qLorder:'聞いて、文を組み立ててください', sfx:'クイズの効果音', mistakesDone:'間違えた問題の練習が終わりました。よくできました。', soundOn:'音あり', soundOff:'音なし',
   vocabTab:'単語', phrases:'フレーズ集', phrasesN:'フレーズ', allTopics:'すべて', phrasesSub:'旅行や毎日の生活でよく使うタイ語。タップすると聞けます。', fromPhrasebook:'フレーズ集',
   pt_greet:'あいさつとマナー', pt_chat:'雑談', pt_food:'レストランと食事', pt_shop:'買い物', pt_travel:'交通と道案内', pt_hotel:'宿泊', pt_time:'時間と約束', pt_help:'緊急・助けを求める', pt_feel:'気持ちと反応', pt_work:'仕事とオフィス', pt_phone:'携帯とネット', pt_love:'友達と恋愛'

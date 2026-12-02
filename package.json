@@ -1,7 +1,7 @@
 {
   "name": "thaipath",
-  "version": "2.6.0",
-  "description": "ThaiPath \u2013 learn Thai from beginner to expert (English & Tagalog). Fully offline.",
+  "version": "2.7.0",
+  "description": "ThaiPath \u2013 learn Thai from beginner to upper-intermediate (English, Filipino, Chinese, Japanese). Lessons work offline.",
   "private": true,
   "scripts": {
     "build": "python3 build.py",

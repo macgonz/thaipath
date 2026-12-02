@@ -528,3 +528,16 @@ html:lang(ja) .mn,html:lang(zh-Hans) .mn,html:lang(zh-Hant) .mn{line-height:1.55
 .trnextbtns .note{grid-column:1/-1;margin:2px 0 0}
 .trnextbtns .btn{display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
 .glyph .gst.half{color:var(--soft);font-size:11px;letter-spacing:0}
+
+/* Talk notice */
+.talknote{margin-top:16px;padding:18px;border-radius:18px;background:var(--lotus);color:var(--lotus-ink)}
+.talknote h3{margin:0 0 6px;font-size:17px}.talknote p{margin:0 0 10px;line-height:1.55}
+.talknote .link{display:inline-block;margin-bottom:14px;color:inherit;font-weight:650}
+.talkfoot{margin-top:18px}
+
+/* Script panel: picture of the letter's name word */
+.gpic{display:flex;flex-direction:column;align-items:center;gap:2px;margin:0 auto 2px}
+.gpic svg{width:132px;height:132px;display:block;animation:pop .45s cubic-bezier(.3,1.6,.5,1);filter:drop-shadow(0 4px 10px rgba(60,40,20,.12))}
+.gword{font-family:var(--th);font-size:18px;color:var(--soft)}
+.gsheet .gbig{font-size:84px;margin-top:0}
+@media (prefers-reduced-motion:reduce){.gpic svg{animation:none}}

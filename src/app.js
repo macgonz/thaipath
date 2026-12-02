@@ -68,6 +68,8 @@ const T = {
     showMe:'Show me', trHelpArrows:'Start at the green dot (the head) and follow the arrows. Tap Show me to watch it written. Neater and faster scores higher.',
     tradT:'Traditional', handT:'Handwriting', tradD:'Printed letter', handD:'With arrows', soon:'coming soon',
     nextLetter:'Next letter', prevLetter:'Previous letter', trNeedBoth:'Pass both Traditional and Handwriting to earn the letter\'s stars and open the next letter.', trNow:'Now try {m}', trMessy:'Too much extra ink. Trace along the letter instead of shading it.', trOrder:'Follow the arrows in order, starting at the green dot.',
+    aiUpdate:'Talk needs the latest version of ThaiPath. Update the app, then try again.',
+    talkNoteT:'Before you start', talkNote:'Talk sends your messages to the ThaiPath server and to Google\u2019s Gemini AI, which writes Ploy\u2019s replies. Google may use them to improve its products, and its reviewers may read them, so don\u2019t share personal details. Talk is for users aged 18 and over.', talkOk:'I\u2019m 18 or older and I understand', talkFoot:'Ploy\u2019s replies are written by Google Gemini. Don\u2019t share personal details.', privacyL:'Privacy policy',
     hint:'Hint', combo:'{n} in a row!', points:'points', bestStreak:'best streak', toWork:'Words to work on', practiseMistakes:'Practise my mistakes ({n})', noMistakes:'No mistakes. Excellent!', qGap:'Choose the missing word', qLorder:'Listen, then build the sentence', sfx:'Quiz sounds', mistakesDone:'Mistakes practised. Well done.', soundOn:'Sound on', soundOff:'Sound off',
     phrases:'Phrases', phrasesN:'phrases', allTopics:'All', phrasesSub:'Everyday Thai for travel and daily life. Tap any phrase to hear it.', fromPhrasebook:'Phrasebook',
     pt_greet:'Greetings & manners', pt_chat:'Small talk', pt_food:'Eating out', pt_shop:'Shopping', pt_travel:'Getting around', pt_hotel:'Hotels', pt_time:'Time & plans', pt_help:'Emergencies', pt_feel:'Feelings & reactions', pt_work:'At work', pt_phone:'Phone & internet', pt_love:'Friends & dating'
@@ -135,6 +137,8 @@ const T = {
     showMe:'Ipakita', trHelpArrows:'Magsimula sa berdeng tuldok (ang ulo) at sundan ang mga palaso. Pindutin ang Ipakita para makita kung paano isulat. Mas mataas ang marka kapag mas maayos at mas mabilis.',
     tradT:'Tradisyonal', handT:'Sulat-kamay', tradD:'Nakalimbag na titik', handD:'May mga palaso', soon:'malapit na',
     nextLetter:'Susunod na titik', prevLetter:'Naunang titik', trNeedBoth:'Ipasa ang Tradisyonal at Sulat-kamay para makuha ang mga bituin at mabuksan ang susunod na titik.', trNow:'Subukan ang {m}', trMessy:'Sobra ang tinta. Bakatin ang titik, huwag kulayan.', trOrder:'Sundan ang mga palaso nang sunod-sunod, simula sa berdeng tuldok.',
+    aiUpdate:'Kailangan ng pinakabagong bersyon ng ThaiPath para sa Talk. I-update ang app, tapos subukan ulit.',
+    talkNoteT:'Bago ka magsimula', talkNote:'Ipinapadala ng Talk ang mga mensahe mo sa ThaiPath server at sa Gemini AI ng Google, na sumusulat ng mga sagot ni Ploy. Maaaring gamitin ito ng Google para pagandahin ang mga produkto nito at maaaring basahin ito ng mga tagasuri nila, kaya huwag magbahagi ng personal na detalye. Para sa edad 18 pataas ang Talk.', talkOk:'18 pataas ako at naiintindihan ko', talkFoot:'Ang Gemini ng Google ang sumusulat ng mga sagot ni Ploy. Huwag magbahagi ng personal na detalye.', privacyL:'Patakaran sa privacy',
     hint:'Pahiwatig', combo:'{n} sunod-sunod!', points:'puntos', bestStreak:'pinakamahabang sunod-sunod', toWork:'Mga salitang pag-aaralan pa', practiseMistakes:'Sanayin ang mga mali ko ({n})', noMistakes:'Walang mali. Napakahusay!', qGap:'Piliin ang nawawalang salita', qLorder:'Makinig, tapos buuin ang pangungusap', sfx:'Tunog sa pagsusulit', mistakesDone:'Tapos ang pagsasanay sa mga mali. Magaling.', soundOn:'May tunog', soundOff:'Walang tunog',
     phrases:'Mga parirala', phrasesN:'parirala', allTopics:'Lahat', phrasesSub:'Thai na pang-araw-araw at pambiyahe. Pindutin ang parirala para marinig.', fromPhrasebook:'Mga parirala',
     pt_greet:'Pagbati at magandang asal', pt_chat:'Kuwentuhan', pt_food:'Pagkain sa labas', pt_shop:'Pamimili', pt_travel:'Pagbibiyahe', pt_hotel:'Hotel', pt_time:'Oras at plano', pt_help:'Emergency', pt_feel:'Damdamin at reaksyon', pt_work:'Sa trabaho', pt_phone:'Telepono at internet', pt_love:'Kaibigan at pag-ibig'
@@ -433,7 +437,7 @@ function render() {
   app.innerHTML = html;
   const q = document.getElementById('dq'); if (q) { q.value = DQ; wordSearch(); }
   if (SES && SES.autoplay) { SES.autoplay = false; setTimeout(() => speak(SES.autoplayText), 250); }
-  if (r[0] === 'trace') { const ti = parseInt(r[1], 10); initTrace(ti, /-h$/.test(r[1])); if (TR_SPOKE !== ti) { TR_SPOKE = ti; const it = glyphList()[ti]; if (it) setTimeout(() => speak(sayOf(it)), 300); } }
+  if (r[0] === 'trace') { const ti = parseInt(r[1], 10); initTrace(ti, /-h$/.test(r[1]));  }
   const sc = document.querySelector('.score[data-to]');
   if (sc && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { const to = +sc.dataset.to, t0 = performance.now(); sc.removeAttribute('data-to'); const step = (now) => { const k = Math.min(1, (now - t0) / 700); sc.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))) + '%'; if (k < 1) requestAnimationFrame(step); }; sc.textContent = '0%'; requestAnimationFrame(step); }
   const swOn = document.querySelector('.swatches .sw.on'); if (swOn) { const box = swOn.parentElement; box.scrollLeft = Math.max(0, swOn.offsetLeft - (box.clientWidth - swOn.offsetWidth) / 2); }
@@ -764,13 +768,15 @@ function viewScript(tab) {
   }
   const gp = GPOP != null && glyphList()[GPOP];
   if (gp) b += '<div class="gsheet-bg" data-act="gclose"></div><div class="gsheet" role="dialog" aria-modal="true" aria-label="' + esc(gp.th) + '"><button class="ib gx" data-act="gclose" aria-label="close">' + ic('x') + '</button>' +
-    '<div class="gbig' + (gp.x ? ' c' + gp.x : '') + '" lang="th">' + esc(gp.th) + '</div><div class="ro">' + roColor(gp.ro) + '</div><div class="gmean">' + meanHTML(gp) + (gp.x ? ' · ' + esc(t('cls_' + gp.x)) : '') + '</div>' +
+    letterPic(gp) + '<div class="gbig' + (gp.x ? ' c' + gp.x : '') + '" lang="th">' + esc(gp.th) + '</div><div class="ro">' + roColor(gp.ro) + '</div><div class="gmean">' + meanHTML(gp) + (gp.x ? ' · ' + esc(t('cls_' + gp.x)) : '') + '</div>' +
     '<div class="gbtns"><button class="btn line" data-act="say" data-say="' + esc(sayOf(gp)) + '">' + ic('spk') + esc(t('listen')) + '</button><a class="btn tea" href="#trace-' + GPOP + (trPass(gp, false) && !trPass(gp, true) ? '-h' : '') + '">✍️ ' + esc(t('writeT')) + '</a></div>' + trProg(gp) + '</div>';
   return shell(t('script'), b);
 }
 
 // ---------- tracing ----------
 let GPOP = null, GLIST = null, TRS = null, TR_SPOKE = null;
+// Illustration of each consonant's name word (ก ไก่ = chicken), shown above the letter in the Script panel.
+const letterPic = (it) => { const svg = it.x && typeof letterSVG === 'function' ? letterSVG(it.th) : ''; if (!svg) return ''; const word = (sayOf(it).split(' ')[1] || ''); return '<div class="gpic" aria-hidden="true">' + svg + (word ? '<span class="gword" lang="th">' + esc(word) + '</span>' : '') + '</div>'; };
 const glyphList = () => GLIST || (GLIST = scriptCons().concat(ORDER.filter((u) => u.vow).flatMap((u) => u.items)));
 const glyphText = (it) => (it.x ? it.th : sayOf(it));
 const hasStrokes = (it) => !!(window.THAI_STROKES || {})[glyphText(it)];
@@ -996,7 +1002,7 @@ function viewAbout() {
     row(t('course'), esc(t('courseStat', { l:LEVELS.length, u:ORDER.length, w:ALL.length.toLocaleString(), p:PHRASES.length }))) +
     row(t('langsLbl'), 'English, Filipino, 简体中文, 繁體中文, 日本語') +
     row(t('platforms'), 'Android, iPhone, iPad') + '</dl>';
-  b += '<p class="note">' + esc(t('offlineNote')) + '</p><p class="copy">© ' + new Date().getFullYear() + ' macgon. ' + esc(t('rights')) + '</p></div>';
+  b += '<p class="note">' + esc(t('offlineNote')) + '</p><p><a class="link" href="privacy.html">' + esc(t('privacyL')) + '</a></p><p class="copy">© ' + new Date().getFullYear() + ' macgon. ' + esc(t('rights')) + '</p></div>';
   return shell(t('about'), b, { back:'prefs' });
 }
 
@@ -1045,7 +1051,7 @@ try {
 } catch (e) { AI.state = 'none'; }
 const aiReady = () => !!AI.sample || viaServer();
 const AI_ERR = { not_granted:'aiNotGranted', sampling_disabled:'aiDisabled', session_expired:'aiSignIn', capability_disabled:'aiNoView', not_declared:'aiNoView' };
-function aiErrText(e) { const c = e && e.code; if (c === 'offline') return t('aiOffline'); if (c === 'rate_limited') return t(e.reason === 'usage_limit' ? 'aiLimit' : e.reason === 'daily' ? 'aiDaily' : 'aiBusy'); if (AI_ERR[c]) { if (c !== 'session_expired') AI.blocked = c; return t(AI_ERR[c]); } return t('aiErr'); }
+function aiErrText(e) { const c = e && e.code; if (c === 'offline') return t('aiOffline'); if (c === 'update_app') return t('aiUpdate'); if (c === 'rate_limited') return t(e.reason === 'usage_limit' ? 'aiLimit' : e.reason === 'daily' ? 'aiDaily' : 'aiBusy'); if (AI_ERR[c]) { if (c !== 'session_expired') AI.blocked = c; return t(AI_ERR[c]); } return t('aiErr'); }
 const TALK = { sc:null, msgs:[], busy:false, err:'' };
 function curLevel() { if (TALK.lvl) return TALK.lvl; const nu = nextUnit(); return nu ? nu.level : 6; }
 function knownWords() {
@@ -1067,14 +1073,23 @@ function buildPrompt(sc) {
     'Return ONLY this JSON, nothing else:\n{"reply":{"th":"","ro":"","en":"","tl":""' + (xk ? ',"' + xk + '":""' : '') + '},"check":{"ok":true,"th":"","ro":"","note":""},"next":[{"th":"","ro":"","en":"","tl":""}]}\n\n' +
     (lines ? 'Conversation so far:\n' + lines + '\n\nWrite Ploy’s next turn.' : 'Start the conversation now with a short greeting that fits the situation. Set "check" to null.');
 }
-async function askAI(prompt) {
+// A random ID for this install, so the server can apply a fair daily limit per device. It identifies nothing else.
+function deviceId() {
+  try { let id = localStorage.getItem('thaipath.dev'); if (!id || !/^[a-zA-Z0-9-]{16,64}$/.test(id)) { id = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + '-' + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2)); localStorage.setItem('thaipath.dev', id); } return id; } catch (e) { return 'tmp-' + Date.now().toString(36) + '-000000000000'; }
+}
+// What the server needs to write Ploy's turn: the situation, level, language and the chat. Ploy's instructions live on the server.
+function talkPayload(sc) {
+  return { scene:sc.id, level:curLevel(), lang:L(), known:knownWords().split(', ').filter(Boolean), msgs:TALK.msgs.map((m) => ({ who:m.who === 'ai' ? 'ai' : 'me', text:String(m.who === 'ai' ? m.th : m.text || '').slice(0, 280) })), device:deviceId() };
+}
+async function askAI(prompt, payload) {
   if (AI.sample) { const r = await AI.sample(prompt, { cache:false, modelTier:'default' }); return r.text; }
   if (viaServer()) {
     if (navigator.onLine === false) throw { code:'offline' };
     let res;
-    try { res = await fetch(TALK_SERVER + '/chat', { method:'POST', headers:{ 'content-type':'application/json', 'x-thaipath':'v2' }, body:JSON.stringify({ prompt }) }); }
+    try { res = await fetch(TALK_SERVER + '/chat', { method:'POST', headers:{ 'content-type':'application/json', 'x-thaipath':'v3' }, body:JSON.stringify(payload) }); }
     catch (e) { throw { code:'offline' }; }
-    if (res.status === 429) throw { code:'rate_limited', reason:'daily' };
+    if (res.status === 429) { let d = {}; try { d = await res.json(); } catch (e) { /* no body */ } throw { code:'rate_limited', reason:d.scope === 'burst' ? 'busy' : 'daily' }; }
+    if (res.status === 410) throw { code:'update_app' };
     if (!res.ok) throw { code:'upstream_error' };
     const d = await res.json(); if (!d.text) throw { code:'upstream_error' };
     return d.text;
@@ -1151,7 +1166,7 @@ async function aiTurn() {
   if (TALK.busy || !TALK.sc) return;
   TALK.busy = true; TALK.err = ''; render();
   try {
-    const out = parseAI(await askAI(buildPrompt(TALK.sc)));
+    const out = parseAI(await askAI(buildPrompt(TALK.sc), talkPayload(TALK.sc)));
     const last = TALK.msgs[TALK.msgs.length - 1];
     if (last && last.who === 'me' && out.check) last.check = out.check;
     const r = out.reply || {};
@@ -1173,7 +1188,10 @@ function viewTalk() {
   const here = inClaude() || viaServer();
   let b = '<section class="ploy"><div class="face" lang="th">พ</div><div><b>' + esc(t('talkTitle')) + '</b><p>' + esc(t('talkSub')) + '</p></div></section>';
   if (!here) b += claudeCard();
+  // Talk sends messages to an AI service: say so plainly, and ask once before the first chat (the AI's terms require adult users).
+  if (viaServer() && !AI.sample && !S.settings.talkOk) return shell(t('talk'), b + '<section class="talknote" role="note"><h3>' + esc(t('talkNoteT')) + '</h3><p>' + esc(t('talkNote')) + '</p><a class="link" href="privacy.html">' + esc(t('privacyL')) + '</a><button class="btn tea wide" data-act="talkOk">' + esc(t('talkOk')) + '</button></section>');
   b += '<h2 class="sec">' + esc(t('pickScene')) + '</h2><div class="scen">' + SCENES.map((s) => '<a href="' + (here ? '#talk-' + s.id : claudeLink(s)) + '"' + (here ? '' : ' target="_blank" rel="noopener"') + '><span class="ico" lang="th">' + esc(s.th) + '</span><div><div class="t">' + esc(tx(s.t)) + '</div><div class="d">' + esc(tx(s.d)) + '</div></div><span class="chev">' + ic('chev') + '</span></a>').join('') + '</div>';
+  if (viaServer() && !AI.sample) b += '<p class="note talkfoot">' + esc(t('talkFoot')) + ' <a class="link" href="privacy.html">' + esc(t('privacyL')) + '</a></p>';
   return shell(t('talk'), b);
 }
 function msgHTML(m, i) {
@@ -1188,6 +1206,7 @@ function msgHTML(m, i) {
     '<span class="acts"><button data-act="say" data-say="' + esc(m.th) + '">' + ic('spk') + esc(t('listen')) + '</button><button data-act="aiMean" data-i="' + i + '">' + ic('eye') + esc(t('showMeaning')) + '</button>' + (lvl > 2 && S.settings.roman !== 'always' && !m.showRo ? '<button data-act="aiRo" data-i="' + i + '">Aa</button>' : '') + '</span></div></div>';
 }
 function viewChat(id) {
+  if (viaServer() && !AI.sample && !S.settings.talkOk) return viewTalk();
   const parts = String(id).split('-'); const sc = SCENES.find((s) => s.id === parts[0]); if (!sc) return viewTalk();
   if (+parts[1] >= 1 && +parts[1] <= 6) TALK.lvl = +parts[1];
   if (!inClaude() && !viaServer()) return shell(tx(sc.t), claudeCard().replace(claudeLink(null), claudeLink(sc)), { back:'talk' });
@@ -1250,6 +1269,7 @@ document.addEventListener('click', (e) => {
   if (a === 'trDone') { traceScore(); return; }
   if (a === 'trDemo') { if (TRS && TRS.startDemo) TRS.startDemo(); return; }
   if (a === 'trClear') { if (TRS) cancelAnimationFrame(TRS.raf); TRS = null; render(); return; }
+  if (a === 'talkOk') { S.settings.talkOk = true; save(); render(); return; }
   if (a === 'revTip') { S.settings.revTip = true; save(); render(); return; }
   if (a === 'retry') { SES = startSes(SES.mode, SES.id); render(); window.scrollTo(0, 0); return; }
   if (a === 'next') { SES.i++; SES.state = 'ask'; SES.played = false; SES.chosen = null; render(); window.scrollTo(0, 0); return; }

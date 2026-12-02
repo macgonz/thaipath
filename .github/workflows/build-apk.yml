@@ -1,4 +1,4 @@
-# Builds an installable Android APK in the cloud (no Android Studio needed).
+# Builds a signed Android APK (to install directly) and AAB (for the Play Store) in the cloud.
 # Push this project to GitHub, then open the Actions tab → "Build APK" → Run workflow.
 # When it finishes, download "ThaiPath-apk" from the run's Artifacts section.
 name: Build APK
@@ -43,23 +43,54 @@ jobs:
           cat $M
           npx @capacitor/assets generate --android --assetPath assets --iconBackgroundColor '#1f7fc4' --iconBackgroundColorDark '#1f7fc4' --splashBackgroundColor '#ffffff' --splashBackgroundColorDark '#171a2b'
           npx cap sync android
-      - name: Build debug APK
+      - name: Build signed release APK and Play Store bundle
         working-directory: android
+        env:
+          RELEASE_PASSWORD: ${{ secrets.RELEASE_PASSWORD }}
         run: |
-          # same test key every build, so new versions install over old ones
-          printf '\nandroid {\n  signingConfigs {\n    debug {\n      storeFile file("%s/../signing/debug.keystore")\n      storePassword "android"\n      keyAlias "androiddebugkey"\n      keyPassword "android"\n    }\n  }\n}\n' '${rootDir}' >> app/build.gradle
-          tail -12 app/build.gradle
+          # The release key is stored encrypted in signing/release.jks.enc; only the RELEASE_PASSWORD secret (yours) can open it.
           chmod +x gradlew
-          ./gradlew assembleDebug
-          mv app/build/outputs/apk/debug/app-debug.apk ../ThaiPath.apk
+          if [ -z "$RELEASE_PASSWORD" ]; then
+            # No release secret yet: keep signing with the old test key so this version installs over the current app.
+            echo "::warning::RELEASE_PASSWORD is not set, so this APK uses the old test key and no Play Store bundle is made."
+            printf '\nandroid {\n  signingConfigs {\n    debug {\n      storeFile file("%s/../signing/debug.keystore")\n      storePassword "android"\n      keyAlias "androiddebugkey"\n      keyPassword "android"\n    }\n  }\n}\n' '${rootDir}' >> app/build.gradle
+            ./gradlew assembleDebug
+            mv app/build/outputs/apk/debug/app-debug.apk ../ThaiPath.apk
+            exit 0
+          fi
+          if [ ${#RELEASE_PASSWORD} -lt 12 ]; then echo "::error::RELEASE_PASSWORD must be at least 12 characters"; exit 1; fi
+          if [ ! -f ../signing/release.jks.enc ]; then
+            # First build with the secret: create the key from your password, keep only the encrypted copy in the repo.
+            keytool -genkeypair -keystore app/release.jks -storetype PKCS12 -alias thaipath -keyalg RSA -keysize 4096 -validity 10950 \
+              -storepass "$RELEASE_PASSWORD" -keypass "$RELEASE_PASSWORD" -dname "CN=macgon, O=ThaiPath, C=TH"
+            openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -in app/release.jks -out ../signing/release.jks.enc -pass env:RELEASE_PASSWORD
+            ( cd .. && git add signing/release.jks.enc \
+              && git -c user.name=github-actions -c user.email=actions@github.com commit -qm "Add encrypted release signing key" \
+              && git push "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" HEAD:${GITHUB_REF_NAME} ) \
+              || { echo "::error::Could not save the new signing key to the repository"; exit 1; }
+          else
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in ../signing/release.jks.enc -out app/release.jks -pass env:RELEASE_PASSWORD
+          fi
+          keytool -list -v -keystore app/release.jks -storepass "$RELEASE_PASSWORD" | grep -m1 SHA256
+          VNAME=$(node -p "require('../package.json').version")
+          VCODE=$((GITHUB_RUN_NUMBER + 100))
+          printf '\nandroid {\n  defaultConfig {\n    versionCode %s\n    versionName "%s"\n  }\n  signingConfigs {\n    release {\n      storeFile file("release.jks")\n      storePassword System.getenv("RELEASE_PASSWORD")\n      keyAlias "thaipath"\n      keyPassword System.getenv("RELEASE_PASSWORD")\n    }\n  }\n  buildTypes {\n    release {\n      signingConfig signingConfigs.release\n    }\n  }\n}\n' "$VCODE" "$VNAME" >> app/build.gradle
+          tail -22 app/build.gradle
+          chmod +x gradlew
+          ./gradlew assembleRelease bundleRelease
+          mv app/build/outputs/apk/release/app-release.apk ../ThaiPath.apk
+          mv app/build/outputs/bundle/release/app-release.aab ../ThaiPath.aab
+          rm -f app/release.jks
       - uses: actions/upload-artifact@v4
         with:
           name: ThaiPath-apk
-          path: ThaiPath.apk
+          path: |
+            ThaiPath.apk
+            ThaiPath.aab
       - name: Save APK to the "apk" branch (easy download)
         run: |
-          mkdir out && cp ThaiPath.apk out/ && cd out
+          mkdir out && cp ThaiPath.apk out/ && { [ ! -f ThaiPath.aab ] || cp ThaiPath.aab out/; } && cd out
           B=apk; [ "${GITHUB_REF_NAME}" != "main" ] && B="apk-${GITHUB_REF_NAME}"
-          git init -q -b "$B" && git add ThaiPath.apk
+          git init -q -b "$B" && git add .
           git -c user.name=github-actions -c user.email=actions@github.com commit -qm "APK from ${GITHUB_SHA::7}"
           git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" "$B"
