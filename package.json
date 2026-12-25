@@ -1,6 +1,6 @@
 {
   "name": "thaipath",
-  "version": "2.7.0",
+  "version": "2.8.0",
   "description": "ThaiPath \u2013 learn Thai from beginner to upper-intermediate (English, Filipino, Chinese, Japanese). Lessons work offline.",
   "private": true,
   "scripts": {

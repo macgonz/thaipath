@@ -11,7 +11,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, 'src')
 WWW = os.path.join(ROOT, 'www')
 DIST = os.path.join(ROOT, 'dist')
-VERSION = '2.7.0'
+VERSION = '2.8.0'
 # A unique stamp per build, so phones notice every update.
 import time
 BUILD = (os.environ.get('GITHUB_SHA') or str(int(time.time())))[:10]
@@ -22,7 +22,7 @@ def read(p):
 
 DATA_FILES = [f'data/l{i}.js' for i in range(1, 7)] + [f'data/tr{i}.js' for i in range(1, 7)] + ['data/phrases.js', 'data/ui-cjk.js', 'data/zht.js', 'data/strokes.js', 'data/pics.js']
 data = '\n'.join(read(f) for f in DATA_FILES)
-css = read('styles.css')
+css = read('styles.css') + '\n' + read('glass.css')
 app = read('app.js')
 tpl = read('index.html')
 
@@ -87,7 +87,7 @@ for name in ['icon-192.png', 'icon-512.png', 'maskable-192.png', 'maskable-512.p
 # ---- manifest ----
 manifest = {
     'name': 'ThaiPath – Learn Thai', 'short_name': 'ThaiPath', 'id': '/', 'start_url': './index.html', 'scope': './',
-    'display': 'standalone', 'orientation': 'any', 'background_color': '#ffffff', 'theme_color': '#1f7fc4',
+    'display': 'standalone', 'orientation': 'any', 'background_color': '#e4e7eb', 'theme_color': '#e4e7eb',
     'description': 'Learn Thai step by step, from beginner to upper-intermediate. Explained in English, Filipino, Chinese or Japanese. Works offline.',
     'lang': 'en', 'categories': ['education'],
     'icons': [

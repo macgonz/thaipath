@@ -41,7 +41,7 @@ jobs:
           grep -q RECORD_AUDIO $M || sed -i 's#</manifest>#    <uses-permission android:name="android.permission.RECORD_AUDIO" />\n</manifest>#' $M
           grep -q RecognitionService $M || sed -i 's#</manifest>#    <queries><intent><action android:name="android.speech.RecognitionService" /></intent></queries>\n</manifest>#' $M
           cat $M
-          npx @capacitor/assets generate --android --assetPath assets --iconBackgroundColor '#1f7fc4' --iconBackgroundColorDark '#1f7fc4' --splashBackgroundColor '#ffffff' --splashBackgroundColorDark '#171a2b'
+          npx @capacitor/assets generate --android --assetPath assets --iconBackgroundColor '#1f7fc4' --iconBackgroundColorDark '#1f7fc4' --splashBackgroundColor '#e4e7eb' --splashBackgroundColorDark '#1b1f24'
           npx cap sync android
       - name: Build signed release APK and Play Store bundle
         working-directory: android

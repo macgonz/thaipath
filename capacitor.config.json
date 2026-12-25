@@ -2,6 +2,6 @@
   "appId": "com.thaipath.app",
   "appName": "ThaiPath",
   "webDir": "www",
-  "android": { "backgroundColor": "#ffffff" },
-  "ios": { "backgroundColor": "#ffffff", "contentInset": "never" }
+  "android": { "backgroundColor": "#e4e7eb" },
+  "ios": { "backgroundColor": "#e4e7eb", "contentInset": "never" }
 }

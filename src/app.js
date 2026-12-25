@@ -266,7 +266,11 @@ const P = {
   flame:'<path d="M12 21c-3.9 0-6.5-2.6-6.5-6 0-3.2 2.3-5 3.5-7.5.6 1.7 1.6 2.6 2.6 3C12 7.8 13 5 15 3c.5 3.5 3.5 5.7 3.5 10.5 0 4.4-2.8 7.5-6.5 7.5z"/>',
   cards:'<rect x="3.5" y="6.5" width="13" height="14" rx="2"/><path d="M8 3.5h10.5a2 2 0 0 1 2 2V17"/>', send:'<path d="M4.5 12 20 4.5 15.5 20l-3.5-6.5z"/><path d="m12 13.5 8-9"/>',
   mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>',
-  eye:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>', chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'
+  eye:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>', chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  pen:'<path d="M4 20l1-4.5L16.5 4a2 2 0 0 1 2.8 0l.7.7a2 2 0 0 1 0 2.8L8.500 19z"/><path d="m14.500 6 3.500 3.500"/>',
+  star:'<path fill="currentColor" d="m12 3.500 2.600 5.300 5.900.9-4.300 4.100 1 5.800-5.200-2.700-5.200 2.700 1-5.800L3.500 9.700l5.900-.9z"/>',
+  bulb:'<path d="M9 17.500h6M10 20.500h4M8.500 14.500a6 6 0 1 1 7 0c-.6.5-.9 1.200-.9 2H9.400c0-.8-.3-1.500-.9-2z"/>',
+  play:'<path fill="currentColor" d="M8 5.500v13l10.500-6.500z"/>'
 };
 const ELE = (cls, full) => '<svg class="' + cls + '" viewBox="0 0 512 512" aria-hidden="true">' + (full ? '<rect width="512" height="512" rx="112" fill="#1f7fc4"/>' : '') +
   '<ellipse cx="160" cy="290" rx="86" ry="104" fill="#bcdcf5"/><ellipse cx="352" cy="290" rx="86" ry="104" fill="#bcdcf5"/><circle cx="256" cy="282" r="104" fill="#eef6fd"/>' +
@@ -453,24 +457,39 @@ function viewWelcome() {
 
 const ring = (pct, label) => { const C = 2 * Math.PI * 20; return '<span class="ring"><svg viewBox="0 0 48 48"><circle class="bg" cx="24" cy="24" r="20"/><circle class="fg" cx="24" cy="24" r="20" stroke-dasharray="' + (C * pct / 100).toFixed(1) + ' ' + C.toFixed(1) + '"/></svg><span>' + label + '</span></span>'; };
 
+// The last seven days as dots, today last.
+function weekDots() {
+  let h = '';
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(); d.setDate(d.getDate() - i);
+    let n = ''; try { n = d.toLocaleDateString(LOCALE[L()] || 'en-GB', { weekday:'narrow' }); } catch (e) { /* no locale */ }
+    h += '<span class="' + (S.stats.days[dkey(d)] ? 'on' : '') + (i ? '' : ' now') + '"><i></i>' + esc(n) + '</span>';
+  }
+  return '<div class="week" aria-hidden="true">' + h + '</div>';
+}
+const unitRow = (u, nu) => {
+  const done = unitDone(u), open = unitOpen(u), best = S.units[u.id] && S.units[u.id].best, cur = nu === u;
+  return '<a class="' + (done ? 'done' : !open ? 'lock' : cur ? 'cur' : '') + '" href="#unit-' + u.id + '"><span class="dot">' + (done ? ic('check') : cur ? ic('play') : !open ? ic('lock') : u.idx + 1) + '</span><div><div class="t">' + esc(tx(u.t)) + '</div><div class="d">' + u.items.length + ' ' + esc(t('wordsN')) + (u.sents.length ? ', ' + u.sents.length + ' ' + esc(t('sentencesN')) : '') + (best ? ', ' + esc(t('best')) + ' ' + best + '%' : '') + '</div></div><span class="chev">' + ic('chev') + '</span></a>';
+};
 function viewHome() {
   const nu = nextUnit(), dk = dueKeys().length, st = streak();
   let b = '';
   if (nu) {
     const pool = nu.items.filter((i) => !i.x && i.th.length > 1 && !/[–]/.test(i.th));
     const w = (pool.length ? pool : nu.items)[Math.floor(Date.now() / DAY) % Math.max(1, (pool.length ? pool : nu.items).length)];
-    b += '<section class="field">' + ELE('ele', false) + '<div class="lbl">' + esc(t('level')) + ' ' + nu.level + ', ' + esc(t('unit').toLowerCase()) + ' ' + (nu.idx + 1) + ': ' + esc(tx(nu.t)) + '</div>' +
+    b += '<section class="field">' + ELE('ele', false) + '<div class="lbl">' + esc(t('level')) + ' ' + nu.level + ', ' + esc(t('unit').toLowerCase()) + ' ' + (nu.idx + 1) + '<b>' + esc(tx(nu.t)) + '</b></div>' +
       '<div class="word" lang="th" data-act="say" data-say="' + esc(sayOf(w)) + '">' + esc(w.th) + '</div><span class="ro">' + roColor(w.ro) + '</span><div class="mean">' + meanHTML(w) + '</div>' +
-      '<div class="acts"><a class="btn onfield" href="#unit-' + nu.id + '">' + esc(nu.g === 0 && !S.units[nu.id] ? t('startHere') : t('continue')) + '</a>' +
-      '<button class="btn ghostfield" data-act="say" data-say="' + esc(sayOf(w)) + '">' + ic('spk') + esc(t('listen')) + '</button></div></section>';
+      '<div class="acts"><a class="btn tea" href="#unit-' + nu.id + '">' + ic('play') + esc(nu.g === 0 && !S.units[nu.id] ? t('startHere') : t('continue')) + '</a>' +
+      '<button class="btn line rnd" data-act="say" data-say="' + esc(sayOf(w)) + '" aria-label="' + esc(t('listen')) + '">' + ic('spk') + '</button></div></section>';
   }
-  b += '<div class="stats"><span>' + ic('flame') + '<b>' + st + '</b> ' + esc(t('streak')) + '</span><span>' + ic('cards') + '<b>' + Object.keys(S.srs).length + '</b> ' + esc(t('inDeck')) + '</span><a href="#progress">' + esc(t('seeProgress')) + '</a></div>';
-  if (dk) b += '<a class="due" href="#rev-due">' + ic('review') + '<span>' + dk + ' ' + esc(t('due')) + '</span><span style="margin-left:auto">' + ic('chev') + '</span></a>';
-  b += '<h2 class="sec">' + esc(t('yourPath')) + '</h2><ol class="path">';
-  LEVELS.forEach((lv) => {
-    const d = lv.units.filter(unitDone).length;
-    b += '<li><a href="#level-' + lv.id + '">' + ring(Math.round(100 * d / lv.units.length), lv.id) + '<div><div class="t">' + esc(tx(lv.t)) + '</div><div class="d">' + esc(tx(lv.d)) + ' · ' + d + '/' + lv.units.length + '</div></div><span class="chev">' + ic('chev') + '</span></a></li>';
-  });
+  b += '<div class="tiles"><a class="gtile" href="#progress" aria-label="' + st + ' ' + esc(t('streak')) + '. ' + esc(t('seeProgress')) + '"><span class="tn2">' + ic('flame') + '<b>' + st + '</b></span><span class="tl2">' + esc(t('streak')) + '</span>' + weekDots() + '</a>' +
+    '<a class="gtile" href="#' + (dk ? 'rev-due' : 'review') + '"><span class="tn2">' + ic('cards') + '<b>' + (dk || Object.keys(S.srs).length) + '</b></span><span class="tl2">' + esc(dk ? t('due') : t('inDeck')) + '</span><span class="tgo">' + esc(dk ? t('reviewNow') : t('review')) + ic('chev') + '</span></a></div>';
+  // The level in progress opens on Home, so the next lessons are one tap away.
+  const lvRow = (lv) => { const d = lv.units.filter(unitDone).length; return '<a href="#level-' + lv.id + '">' + ring(Math.round(100 * d / lv.units.length), lv.id) + '<div><div class="t">' + esc(tx(lv.t)) + '</div><div class="d">' + esc(tx(lv.d)) + '</div></div><span class="cnt">' + d + '/' + lv.units.length + '</span><span class="chev">' + ic('chev') + '</span></a>'; };
+  const cur = nu && LEVELS.find((l) => l.id === nu.level);
+  b += '<h2 class="sec">' + esc(t('yourPath')) + '</h2>';
+  if (cur) { const k = Math.max(0, Math.min(nu.idx - 1, cur.units.length - 4)); b += '<div class="panel now"><div class="path">' + lvRow(cur) + '</div><div class="units">' + cur.units.slice(k, k + 4).map((u) => unitRow(u, nu)).join('') + '</div></div>'; }
+  b += '<ol class="path panel">' + LEVELS.filter((l) => l !== cur).map((lv) => '<li>' + lvRow(lv) + '</li>').join('');
   return shell('', b + '</ol>');
 }
 
@@ -478,11 +497,7 @@ function viewLevel(lv) {
   if (!lv) return viewHome();
   const nu = nextUnit();
   let b = '<p class="lead">' + esc(tx(lv.d)) + '</p><div class="units">';
-  lv.units.forEach((u) => {
-    const done = unitDone(u), open = unitOpen(u), best = S.units[u.id] && S.units[u.id].best;
-    const cls = done ? 'done' : !open ? 'lock' : nu === u ? 'cur' : '';
-    b += '<a class="' + cls + '" href="#unit-' + u.id + '"><span class="dot">' + (done ? ic('check') : !open ? ic('lock') : u.idx + 1) + '</span><div><div class="t">' + esc(tx(u.t)) + '</div><div class="d">' + u.items.length + ' ' + esc(t('wordsN')) + (u.sents.length ? ', ' + u.sents.length + ' ' + esc(t('sentencesN')) : '') + (best ? ', ' + esc(t('best')) + ' ' + best + '%' : '') + '</div></div><span class="chev">' + ic('chev') + '</span></a>';
-  });
+  lv.units.forEach((u) => { b += unitRow(u, nu); });
   b += '</div>';
   if (!S.tested[lv.id] && !levelDone(lv)) b += '<div class="testbox"><h3>' + esc(t('levelTest')) + '</h3><p>' + esc(levelTestOpen(lv) ? t('levelTestDesc') : t('levelTestLocked')) + '</p>' + (levelTestOpen(lv) ? '<a class="btn" href="#run-test-' + lv.id + '">' + esc(t('takeTest')) + '</a>' : '') + '</div>';
   return shell(t('level') + ' ' + lv.id + ': ' + tx(lv.t), b, { back:'' });
@@ -616,10 +631,10 @@ function viewRun(mode, id) {
   const fb = SES.state === 'fb', bump = fb && SES.lastOk ? ' bump' : '', done = SES.i + (fb ? 1 : 0);
   let b = '<div class="runbar"><a class="ib" href="#' + SES.back + '" aria-label="close">' + ic('x') + '</a><div class="bar"><i style="width:' + Math.round(100 * done / SES.qs.length) + '%"></i></div><span class="qn">' + (SES.i + 1) + '/' + SES.qs.length + '</span>' +
     '<button class="ib sfx' + (S.settings.sfx === false ? ' off' : '') + '" data-act="sfx" aria-label="' + esc(S.settings.sfx === false ? t('soundOff') : t('soundOn')) + '" aria-pressed="' + (S.settings.sfx !== false) + '">' + ic('spk') + '</button></div>';
-  b += '<div class="score2"><span class="pts' + bump + '" aria-label="' + esc(t('points')) + '">★ ' + SES.pts + '</span>' + (SES.streak >= 2 ? '<span class="streak' + bump + '">🔥 ' + SES.streak + '</span>' : '') + '</div>';
+  b += '<div class="score2"><span class="pts' + bump + '" aria-label="' + esc(t('points')) + '">' + ic('star') + SES.pts + '</span>' + (SES.streak >= 2 ? '<span class="streak' + bump + '">' + ic('flame') + SES.streak + '</span>' : '') + '</div>';
   b += '<section class="qcard' + (fb ? '' : ' enter') + '">' + renderQ(q) + '</section>';
-  if (!fb && SES.mode !== 'test' && q.type !== 'match' && !q.hinted) b += '<button class="hint" data-act="hint">💡 ' + esc(t('hint')) + '</button>';
-  if (fb) b += '<div class="fb ' + (SES.lastOk ? 'ok' : 'bad') + '" role="status"><div class="fbt">' + esc(SES.lastOk ? t('correct') : t('incorrect')) + (SES.lastOk && SES.gain ? '<span class="gain">+' + SES.gain + '</span>' : '') + '</div>' + (SES.comboMsg ? '<div class="combo">🔥 ' + esc(SES.comboMsg) + '</div>' : '') + (SES.fbHTML || '') + '<button class="btn wide" data-act="next">' + esc(t('next')) + '</button></div>';
+  if (!fb && SES.mode !== 'test' && q.type !== 'match' && !q.hinted) b += '<button class="hint" data-act="hint">' + ic('bulb') + esc(t('hint')) + '</button>';
+  if (fb) b += '<div class="fb ' + (SES.lastOk ? 'ok' : 'bad') + '" role="status"><div class="fbt">' + esc(SES.lastOk ? t('correct') : t('incorrect')) + (SES.lastOk && SES.gain ? '<span class="gain">+' + SES.gain + '</span>' : '') + '</div>' + (SES.comboMsg ? '<div class="combo">' + ic('flame') + esc(SES.comboMsg) + '</div>' : '') + (SES.fbHTML || '') + '<button class="btn wide" data-act="next">' + esc(t('next')) + '</button></div>';
   return '<main class="run">' + b + '</main>';
 }
 const optBtn = (i, label, cls) => '<button class="opt ' + (cls || '') + '" data-act="ans" data-i="' + i + '"' + (SES.state === 'fb' || cls === 'gone' ? ' disabled' : '') + '><span class="key" aria-hidden="true">' + (i + 1) + '</span>' + label + '</button>';
@@ -703,7 +718,7 @@ function viewResult() {
   const seen = new Set(), miss = s.missed.filter((q) => q.it && !seen.has(qid(q.it)) && seen.add(qid(q.it))).map((q) => q.it);
   let b = '<main class="result"><div class="stars" aria-label="' + stars + '/3">' + [0, 1, 2].map((i) => '<span class="' + (i < stars ? 'on' : '') + '" style="animation-delay:' + (0.35 + i * 0.18) + 's">★</span>').join('') + '</div>' +
     '<div class="score" data-to="' + pct + '">' + pct + '%</div><p style="color:var(--soft)">' + s.ok + ' / ' + base + '</p>' +
-    '<div class="rstats"><span><b>★ ' + s.pts + '</b> ' + esc(t('points')) + '</span><span><b>🔥 ' + s.best + '</b> ' + esc(t('bestStreak')) + '</span></div>' +
+    '<div class="rstats"><span><b>★ ' + s.pts + '</b> ' + esc(t('points')) + '</span><span><b>' + ic('flame') + s.best + '</b> ' + esc(t('bestStreak')) + '</span></div>' +
     '<p style="font-size:18px">' + esc(s.missed.length ? msg : (msg ? msg + ' ' : '') + t('noMistakes')) + '</p><div class="stack">' + btns + '</div>';
   if (miss.length) b += '<h2 class="sec" style="text-align:left;margin-top:30px">' + esc(t('toWork')) + '</h2><div class="rows" style="text-align:left">' + miss.map((it) => '<div class="row" data-act="say" data-say="' + esc(it.tok ? it.th : sayOf(it)) + '"><div class="meta"><div class="th" lang="th">' + esc(it.tok ? it.tok.join(' ') : it.th) + '</div><span class="ro">' + roColor(it.ro) + '</span><div class="mn">' + meanHTML(it) + '</div></div><span class="spk">' + ic('spk') + '</span></div>').join('') + '</div>';
   return b + '</main>';
@@ -769,7 +784,7 @@ function viewScript(tab) {
   const gp = GPOP != null && glyphList()[GPOP];
   if (gp) b += '<div class="gsheet-bg" data-act="gclose"></div><div class="gsheet" role="dialog" aria-modal="true" aria-label="' + esc(gp.th) + '"><button class="ib gx" data-act="gclose" aria-label="close">' + ic('x') + '</button>' +
     letterPic(gp) + '<div class="gbig' + (gp.x ? ' c' + gp.x : '') + '" lang="th">' + esc(gp.th) + '</div><div class="ro">' + roColor(gp.ro) + '</div><div class="gmean">' + meanHTML(gp) + (gp.x ? ' · ' + esc(t('cls_' + gp.x)) : '') + '</div>' +
-    '<div class="gbtns"><button class="btn line" data-act="say" data-say="' + esc(sayOf(gp)) + '">' + ic('spk') + esc(t('listen')) + '</button><a class="btn tea" href="#trace-' + GPOP + (trPass(gp, false) && !trPass(gp, true) ? '-h' : '') + '">✍️ ' + esc(t('writeT')) + '</a></div>' + trProg(gp) + '</div>';
+    '<div class="gbtns"><button class="btn line" data-act="say" data-say="' + esc(sayOf(gp)) + '">' + ic('spk') + esc(t('listen')) + '</button><a class="btn tea" href="#trace-' + GPOP + (trPass(gp, false) && !trPass(gp, true) ? '-h' : '') + '">' + ic('pen') + esc(t('writeT')) + '</a></div>' + trProg(gp) + '</div>';
   return shell(t('script'), b);
 }
 
@@ -797,7 +812,7 @@ function viewTrace(i, hand) {
   b += '<div class="trpad"><canvas id="trc" aria-label="' + esc(t('writeT')) + ' ' + esc(glyphText(it)) + '"></canvas><span id="trtime" class="trtime">0.0 s</span></div>';
   b += '<div class="trbtns' + (hand ? ' three' : '') + '"><button class="btn line" data-act="trClear">' + esc(t('clear')) + '</button>' + (hand ? '<button class="btn line" data-act="trDemo">▶ ' + esc(t('showMe')) + '</button>' : '') + '<button class="btn tea" data-act="trDone">' + esc(t('done')) + '</button></div>';
   b += '<div id="trres"></div>';
-  b += '<div class="trnext">' + (nx ? (done ? '<a class="btn tea wide" href="#trace-' + (i + 1) + '">' + esc(t('nextLetter')) + ' <span lang="th">' + esc(nx.th) + '</span> ›</a>' : '<span class="btn line wide locked" aria-disabled="true">🔒 ' + esc(t('nextLetter')) + ' <span lang="th">' + esc(nx.th) + '</span></span><p class="note">' + esc(t('trNeedBoth')) + '</p>') : '') + trProg(it) + '</div>';
+  b += '<div class="trnext">' + (nx ? (done ? '<a class="btn tea wide" href="#trace-' + (i + 1) + '">' + esc(t('nextLetter')) + ' <span lang="th">' + esc(nx.th) + '</span> ›</a>' : '<span class="btn line wide locked" aria-disabled="true">' + ic('lock') + esc(t('nextLetter')) + ' <span lang="th">' + esc(nx.th) + '</span></span><p class="note">' + esc(t('trNeedBoth')) + '</p>') : '') + trProg(it) + '</div>';
   b += '<label class="toggle small" style="margin-top:14px"><input type="checkbox" data-chk="trGuide" data-rerender="1"' + (guide ? ' checked' : '') + '> ' + esc(t('guide')) + '</label>';
   if (i > 0) b += '<p style="margin-top:14px"><a class="link" href="#trace-' + (i - 1) + '">‹ ' + esc(t('prevLetter')) + ' <span lang="th">' + esc(GL[i - 1].th) + '</span></a></p>';
   return shell(t('writeT') + ': ' + it.th, b, { back:'script-' + (it.x ? 'cons' : 'vowels') });
